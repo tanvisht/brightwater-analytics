@@ -344,6 +344,65 @@ body.navhide #subtabs2{opacity:0;transform:translate(-50%,-16px);pointer-events:
 .v3 #covList .crow.h{padding:8px 24px!important;font:600 10.5px Helvetica,Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--grey);border-bottom:1px solid #E8EAED;position:sticky;top:0;background:#fff;z-index:2}
 .v3 #covList .crow .cv{gap:3px}.v3 #covList .crow .bar{height:6px}
 .v3 .covNote{padding:8px 24px 12px;margin:0}
+
+/* ===== V3 LP dashboard ===== */
+.v3 .lpbody{flex:1;min-height:0;overflow-y:auto;padding:18px 24px 22px;background:#FAFBFC;display:flex;flex-direction:column;gap:14px}
+.v3 .lpk{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.v3 .kpi{position:relative;background:#fff;border:1px solid #E8EAED;border-radius:16px;padding:13px 14px}
+.v3 .kpi .l{font:500 12.5px var(--h);color:var(--mid);display:flex;align-items:center;gap:8px}.v3 .kpi .l i:not(.pin){width:22px;height:22px;border-radius:7px;display:grid;place-items:center;font-style:normal;font-size:12px}
+.v3 .kpi .l .pin{position:relative;top:auto;right:auto;margin-left:auto}
+.v3 .kpi .v{font:500 26px var(--h);margin:6px 0 2px;font-variant-numeric:tabular-nums}.v3 .kpi .v small{font-size:13px;color:var(--grey);font-weight:400;margin-left:5px}
+.v3 .kpi .d{font-size:11.5px;color:var(--grey);line-height:1.35}
+.v3 .lp2{display:grid;grid-template-columns:1.15fr 1fr;gap:10px}
+.v3 .lpc{background:#fff;border:1px solid #E8EAED;border-radius:16px;padding:14px 16px}
+.v3 .lpc h4{font:500 15px var(--h);display:flex;justify-content:space-between;align-items:center;gap:10px}.v3 .lpc h4 span{font:400 12px Helvetica,Arial,sans-serif;color:var(--grey)}
+.v3 .lpbars{margin-top:10px;display:flex;flex-direction:column;gap:8px}
+.v3 .lpbars div{display:grid;grid-template-columns:16px 86px 1fr 46px;align-items:center;gap:10px;font-size:13px}
+.v3 .lpbars em{font-style:normal;color:var(--grey)}.v3 .lpbars .tr{height:8px;border-radius:6px;background:#EEF0F3;position:relative;overflow:hidden}.v3 .lpbars .tr i{position:absolute;left:0;top:0;bottom:0;border-radius:6px}
+.v3 .lpbars b{text-align:right;font-weight:500;font-variant-numeric:tabular-nums}
+.v3 .lpdn{display:flex;align-items:center;gap:18px;margin-top:8px}.v3 .lpdn svg text{font-family:var(--h)}
+.v3 .lpleg{display:flex;flex-direction:column;gap:8px;font-size:13px;flex:1}.v3 .lpleg div{display:grid;grid-template-columns:12px 1fr auto auto;gap:8px;align-items:center}.v3 .lpleg s{width:10px;height:10px;border-radius:50%;text-decoration:none}.v3 .lpleg em{font-style:normal;color:var(--grey);font-size:12px;width:36px;text-align:right}.v3 .lpleg b{font-weight:500;font-variant-numeric:tabular-nums}
+.v3 .lptbl{padding:0;overflow:hidden}.v3 .lpth{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid #E8EAED;flex-wrap:wrap}.v3 .lpth h4{margin-right:auto;justify-content:flex-start}
+.v3 .lpth .covF{padding:0;margin:0}.v3 .lpth .covF button{padding:6px 12px;font-size:12.5px;min-height:32px}
+.v3 .lptw{overflow-x:auto}.v3 .lptbl table{width:100%;border-collapse:collapse;font-size:13px;min-width:760px}
+.v3 .lptbl th{font:600 10px Helvetica,Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--grey);text-align:right;padding:9px 10px;border-bottom:1px solid #E8EAED;white-space:nowrap;position:sticky;top:0;background:#fff}
+.v3 .lptbl th .pin{position:relative;top:auto;right:auto;margin-left:4px;vertical-align:middle}
+.v3 .lptbl td{padding:9px 10px;border-bottom:1px solid #E8EAED;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.v3 .lptbl th:first-child,.v3 .lptbl td:first-child{text-align:left;padding-left:16px}.v3 .lptbl th:last-child,.v3 .lptbl td:last-child{padding-right:16px}
+.v3 .lptbl td.s b{font-weight:500}.v3 .lptbl td.s span{color:var(--grey);margin-left:6px}.v3 .lptbl .dim{color:var(--grey)}
+.v3 .lptbl td.cmsg{text-align:center;color:var(--mid);font-style:italic}
+.v3 .pct{display:inline-flex;align-items:center;gap:8px;justify-content:flex-end}.v3 .pct i{display:inline-block;width:52px;height:6px;border-radius:4px;background:#EEF0F3;position:relative;overflow:hidden}.v3 .pct i u{position:absolute;left:0;top:0;bottom:0;background:var(--blue)}
+.v3 .pct .low{color:#B3261E;font-weight:600}
+.v3 .lptbl .rsw{min-height:28px;padding:2px 0}.v3 .lptbl .rsw i{width:30px;height:17px}.v3 .lptbl .rsw i::after{width:13px;height:13px}.v3 .lptbl .rsw[aria-checked=true] i::after{transform:translateX(13px)}
+.v3 .lptbl tbody{display:table-row-group}.v3 .lptw{max-height:420px;overflow-y:auto}
+.v3 .lptbl .covNote{padding:9px 16px 12px;margin:0;font-size:12px}
+@media(max-width:900px){.v3 .lpk{grid-template-columns:repeat(2,1fr)}.v3 .lp2{grid-template-columns:1fr}.v3 .lpbody{padding:14px}}
+
+/* ===== liquid glass for the exception review app ===== */
+.v3 #paneCov{overflow-y:auto}
+.appStage{position:relative;isolation:isolate}
+.appStage::before{content:"";position:absolute;inset:4% 6%;z-index:-1;pointer-events:none;background:radial-gradient(38% 45% at 18% 28%,rgba(26,115,232,.13),transparent 70%),radial-gradient(40% 50% at 82% 72%,rgba(140,147,155,.18),transparent 70%),radial-gradient(30% 35% at 60% 18%,rgba(174,203,250,.22),transparent 70%);filter:blur(24px)}
+#appFrame{background:rgb(255 255 255/.22)!important;-webkit-backdrop-filter:blur(20px) saturate(1.4);backdrop-filter:blur(20px) saturate(1.4);border:1px solid rgb(255 255 255/.4)!important;box-shadow:0 0 0 .5px rgba(18,19,23,.10),0 24px 60px rgba(18,19,23,.10),inset 0 1px 1px rgba(255,255,255,.9)!important;color:#111114}
+#appFrame .abar{background:rgb(255 255 255/.30)!important;border-color:rgb(255 255 255/.45)!important}
+#appFrame .aurl{background:rgb(255 255 255/.55)!important}
+#appFrame .app,#appFrame .amain,#appFrame .pane,#appFrame .alist{background:transparent!important}
+#appFrame .vtop{background:rgb(255 255 255/.18);border-color:rgb(18 19 23/.06)!important}
+#appFrame .vchip,#appFrame .tsh{background:rgb(255 255 255/.38)!important;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+#appFrame .tsh,#appFrame .arow,#appFrame .vth,#appFrame .empty{border-color:rgb(18 19 23/.06)!important}
+#appFrame .arow{background:rgb(255 255 255/.30)!important}#appFrame .arow:hover{background:rgb(255 255 255/.62)!important}
+#appFrame .anav{background:rgb(255 255 255/.30)!important;border:1px solid rgb(255 255 255/.5)}
+#appFrame .anav button.on{background:rgb(255 255 255/.78)!important}
+#appFrame .roleSeg button:not([aria-pressed=true]),#appFrame .covF button:not([aria-pressed=true]){background:rgb(255 255 255/.5)!important;border:1px solid rgb(18 19 23/.14)!important}
+#appFrame .kpi,#appFrame .lpc,#appFrame .card{background:rgb(255 255 255/.42)!important;-webkit-backdrop-filter:blur(14px) saturate(1.3);backdrop-filter:blur(14px) saturate(1.3);border:1px solid rgb(255 255 255/.6)!important;box-shadow:0 0 0 .5px rgba(18,19,23,.07),inset 0 1px 1px rgba(255,255,255,.9)}
+#appFrame .lpBody,#appFrame .vsum{background:transparent!important}
+#appFrame .drawer{background:rgb(255 255 255/.74)!important;-webkit-backdrop-filter:blur(24px) saturate(1.4);backdrop-filter:blur(24px) saturate(1.4);border-left:1px solid rgb(255 255 255/.6)!important}
+#appFrame .drawer .da .bno{background:rgb(255 255 255/.6)}
+#appFrame .ic{background:rgb(26 115 232/.10)}
+@media (prefers-reduced-transparency: reduce){#appFrame,#appFrame .kpi,#appFrame .card,#appFrame .lpCard,#appFrame .drawer,#appFrame .tsh,#appFrame .vchip{background:rgb(242 242 247)!important;-webkit-backdrop-filter:none;backdrop-filter:none}#appFrame .arow{background:#fff!important}.appStage::before{display:none}}
+@media (prefers-contrast: more){#appFrame,#appFrame .kpi,#appFrame .card,#appFrame .lpCard,#appFrame .drawer,#appFrame .arow{background:rgb(255 255 255/.94)!important;border-color:#000!important}}
+@media (forced-colors: active){#appFrame,#appFrame .kpi,#appFrame .card,#appFrame .lpCard,#appFrame .drawer{background:Canvas!important;color:CanvasText;border:1px solid CanvasText!important;-webkit-backdrop-filter:none;backdrop-filter:none}.appStage::before{display:none}}
+@media (prefers-reduced-motion: reduce){#appFrame,#appFrame *{transition:none!important}}
+#appFrame .lpbody>*{flex:none}#appFrame .lpbody{background:transparent!important}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -420,13 +479,16 @@ body.navhide #subtabs2{opacity:0;transform:translate(-50%,-16px);pointer-events:
             <div class="alist" id="aList" data-lenis-prevent></div>
           </div>
           <div class="pane" id="paneCov" hidden>
-            <div class="ahead v3h"><div><h3>On-time coverage by store</h3><p>High-risk alerts (manual card entries, no-receipt refunds) · Aug 31 – Oct 26</p></div>
-              <div class="astats"><div><b>50.7%</b><span>reviewed</span></div><div><b>31.5%</b><span>on time</span></div><div><b style="color:var(--grey)">50.4%</b><span>old review rate</span></div></div></div>
-            <div class="covSum">Chain: 724 late reviews, 203 of them confirmed issues · 1,855 not reviewed · 44 pending · 539 of 1,908 reviews took 30 seconds or less</div>
-            <dl class="covDefs"><div><dt>Reviewed</dt><dd>Marked No issue or Confirmed issue, at any time</dd></div><div><dt>On time</dt><dd>Marked within 48 hours of being flagged</dd></div><div><dt>Late</dt><dd>Marked after 48 hours</dd></div><div><dt>Not reviewed</dt><dd>Not marked, 48 hours after being flagged</dd></div><div><dt>Pending</dt><dd>Not marked, flagged under 48 hours ago</dd></div><div><dt>Fast</dt><dd>A review open 30 seconds or less. Shown, never subtracted</dd></div><div><dt>Old rate</dt><dd>All alerts marked ÷ all alerts flagged</dd></div></dl>
-            <div class="covF" role="group" aria-label="Pilot filter"><button aria-pressed="true" data-f="all">All stores</button><button aria-pressed="false" data-f="on">Risk-first on</button><button aria-pressed="false" data-f="off">Risk-first off</button></div>
-            <div class="alist" id="covList" data-lenis-prevent></div>
-            <p class="covNote">Figures are real, from the 8-week data. Which stores are switched on is illustrative. Opening an alert without marking it does not count as reviewed; each alert is counted once.</p>
+            <div class="lpbody" data-lenis-prevent>
+              <div class="lpk" id="lpKpis"></div>
+              <div class="lp2">
+                <div class="lpc"><h4>Lowest on-time stores <span>On-time % of high-risk alerts</span></h4><div class="lpbars" id="lpBars"></div></div>
+                <div class="lpc"><h4>Where high-risk alerts stand <span id="lpTot"></span></h4><div class="lpdn"><svg id="lpDonut" width="140" height="140" viewBox="0 0 42 42" role="img" aria-label="High-risk alerts by state"></svg><div class="lpleg" id="lpLeg"></div></div></div>
+              </div>
+              <div class="lpc lptbl"><div class="lpth"><h4>Stores <span>lowest on time first</span></h4><div class="covF" role="group" aria-label="Pilot filter"><button aria-pressed="true" data-f="all">All</button><button aria-pressed="false" data-f="on">Risk-first on</button><button aria-pressed="false" data-f="off">Risk-first off</button></div></div>
+                <div class="lptw"><table><thead><tr><th>Store</th><th>Reviewed</th><th>On time</th><th>Late (confirmed)</th><th>Not reviewed</th><th>Pending</th><th>Fast</th><th>Old rate</th><th>Risk-first <i class="pin" data-n="7">7</i></th></tr></thead><tbody id="covList"></tbody></table></div>
+                <p class="covNote">High-risk = manual card entries and no-receipt refunds · Aug 31 – Oct 26, as of Mon Oct 26, 11:55pm · Figures are real; which stores are switched on is illustrative. Opening an alert without marking it does not count as reviewed; each alert is counted once.</p></div>
+            </div>
           </div>
           <div class="drawer" id="drawer" aria-hidden="true"></div>
         </main>
@@ -1181,20 +1243,34 @@ const setStore=(s,on,quiet)=>{on?ON.add(s):ON.delete(s);if(s==='S057'){slide(dra
 $$('[data-view]').forEach(b=>b.addEventListener('click',()=>{const want=b.dataset.view==='risk';if(want!==riskOn())setStore('S057',want,true);if(G)gsap.from('#aList .arow',{opacity:0,y:14,stagger:.03,duration:.35});}));
 /* coverage view (LP director) */
 const p1=(a,b)=>b?Math.round(a/b*1000)/10:0;
-const covRow=c=>{const j=c.on+c.late+c.nr,rv=c.on+c.late,on=ON.has(c.s);
+const jj=c=>c.on+c.late+c.nr;
+const covRow=c=>{const j=jj(c),rv=c.on+c.late,on=ON.has(c.s);
  const sw=`<button class="rsw" role="switch" aria-checked="${on}" data-s="${c.s}" aria-label="Risk-first for ${c.s}"><i></i><span>${on?'On':'Off'}</span></button>`;
- const st=`<span><b>${c.s}</b> · ${c.d}</span>`;
- if(!c.n)return `<div class="crow">${st}<span class="cmsg">No high-risk alerts</span><span class="o">${c.rr.toFixed(1)}%</span>${sw}</div>`;
- if(!j)return `<div class="crow">${st}<span class="cmsg">No result yet · ${c.pend} pending</span><span class="o">${c.rr.toFixed(1)}%</span>${sw}</div>`;
+ const st=`<td class="s"><b>${c.s}</b><span>${c.d}</span></td>`,old=`<td class="dim">${c.rr.toFixed(1)}%</td><td>${sw}</td>`;
+ if(!c.n)return `<tr>${st}<td colspan="6" class="cmsg">No high-risk alerts</td>${old}</tr>`;
+ if(!j)return `<tr>${st}<td colspan="6" class="cmsg">No result yet · ${c.pend} pending</td>${old}</tr>`;
  const R=p1(rv,j),T=p1(c.on,j);
- return `<div class="crow">${st}<span class="cv"><span class="bar"><i class="rv" style="width:${R}%"></i><i class="ot${T<15?' low':''}" style="width:${T}%"></i></span><span class="nums"><b>${R}%</b> reviewed · <b>${T}%</b> on time</span><span class="sm">${c.late} late${c.lc?` (${c.lc} confirmed)`:''} · ${c.nr} not reviewed · ${c.pend} pending · ${c.fast} of ${rv} fast</span></span><span class="o">${c.rr.toFixed(1)}%</span>${sw}</div>`;};
-const renderCov=()=>{const xs=COV.filter(c=>covF==='all'||(covF==='on')===ON.has(c.s)).sort((a,b)=>{const ja=a.on+a.late+a.nr,jb=b.on+b.late+b.nr;return (ja?a.on/ja:2)-(jb?b.on/jb:2)});
- $('#covList').innerHTML=`<div class="crow h"><span>Store</span><span>High-risk alerts · lowest on time first</span><span class="o">Old rate</span><span>Risk-first ${pin(7)}</span></div>`+xs.map(covRow).join('');};
+ return `<tr>${st}<td>${R}%</td><td><span class="pct"><i><u style="width:${T}%"></u></i><span class="${T<15?'low':''}">${T}%</span></span></td><td>${c.late}${c.lc?` <span class="dim">(${c.lc})</span>`:''}</td><td>${c.nr}</td><td>${c.pend}</td><td>${c.fast} <span class="dim">of ${rv}</span></td>${old}</tr>`;};
+const lpTop=()=>{const S=k=>COV.reduce((a,c)=>a+c[k],0),J=S('on')+S('late')+S('nr'),fmtN=n=>n.toLocaleString('en-US');
+ const K=[['✓','#E6F4EA','#137333','Reviewed',p1(S('on')+S('late'),J)+'%','','Marked No issue or Confirmed issue, at any time. Old review rate: 50.4%'],
+ ['⏱','#E8F0FE','#1A73E8','On time',p1(S('on'),J)+'%','','Marked within 48 hours of being flagged'],
+ ['↻','#FEF3E0','#9A5B00','Late',fmtN(S('late')),S('lc')+' confirmed','Marked after 48 hours'],
+ ['!','#FCE8E6','#B3261E','Not reviewed',fmtN(S('nr')),'+ '+S('pend')+' pending','Not marked 48 hours after being flagged. Pending: under 48 hours old'],
+ ['⚡','#F1F3F4','#5F6368','Fast reviews',fmtN(S('fast')),'of '+fmtN(S('on')+S('late')),'Open 30 seconds or less. Shown, never subtracted']];
+ $('#lpKpis').innerHTML=K.map((k,i)=>`<div class="kpi"><div class="l"><i style="background:${k[1]};color:${k[2]}">${k[0]}</i>${k[3]}${i===0?pin(6):''}</div><div class="v">${k[4]}<small>${k[5]}</small></div><div class="d">${k[6]}</div></div>`).join('');
+ const xs=COV.filter(c=>jj(c)).sort((a,b)=>a.on/jj(a)-b.on/jj(b)||jj(b)-jj(a));
+ $('#lpBars').innerHTML=xs.slice(0,6).map((c,i)=>{const r=p1(c.on,jj(c)),rv=p1(c.on+c.late,jj(c));return `<div><em>${i+1}</em><span>${c.s} <em>· ${c.d}</em></span><span class="tr"><i style="width:${rv}%;background:#C6DAFC"></i><i style="width:${Math.max(r,1.5)}%;background:${r<15?'#B3261E':'#1A73E8'}"></i></span><b>${r}%</b></div>`}).join('');
+ const seg=[['On time',S('on'),'#1A73E8'],['Late',S('late'),'#F9AB00'],['Not reviewed',S('nr'),'#D93025'],['Pending',S('pend'),'#BDC1C6']],T=seg.reduce((a,x)=>a+x[1],0);let off=25;
+ $('#lpTot').textContent=fmtN(T)+' alerts';
+ $('#lpDonut').innerHTML=seg.map(x=>{const L=x[1]/T*100;const c=`<circle cx="21" cy="21" r="15.915" fill="none" stroke="${x[2]}" stroke-width="6" stroke-dasharray="${L} ${100-L}" stroke-dashoffset="${off}"/>`;off-=L;return c}).join('')+`<text x="21" y="20.5" text-anchor="middle" font-size="5" font-weight="500" fill="#121317">${fmtN(T)}</text><text x="21" y="25" text-anchor="middle" font-size="2.6" fill="#8C939B">high-risk alerts</text>`;
+ $('#lpLeg').innerHTML=seg.map(x=>`<div><s style="background:${x[2]}"></s><span>${x[0]}</span><em>${Math.round(x[1]/T*100)}%</em><b>${fmtN(x[1])}</b></div>`).join('');};
+const renderCov=()=>{const xs=COV.filter(c=>covF==='all'||(covF==='on')===ON.has(c.s)).sort((a,b)=>{const ja=jj(a),jb=jj(b);return (ja?a.on/ja:2)-(jb?b.on/jb:2)});$('#covList').innerHTML=xs.map(covRow).join('');};
+lpTop();
 $('#covList').addEventListener('click',e=>{const b=e.target.closest('.rsw');if(!b||role!=='lp')return;setStore(b.dataset.s,b.getAttribute('aria-checked')!=='true');});
 $$('.covF button').forEach(b=>b.addEventListener('click',()=>{covF=b.dataset.f;$$('.covF button').forEach(x=>x.setAttribute('aria-pressed',x===b));renderCov()}));
 /* roles */
 const ROLES={sm:{name:'Store manager',store:['Store','S057 · District 4'],panes:['queue']},dm:{name:'District manager',store:['District','District 4 · viewing S057'],panes:['queue']},lp:{name:'Loss-prevention director',store:['Scope','All 120 stores'],panes:['cov']}};
-const showPane=p=>{pane=p;$('#vTitle').textContent=p==='cov'?'On-time coverage':'Exception queue';$$('.anav button').forEach(x=>x.classList.toggle('on',x.dataset.pane===p));$('#paneQueue').hidden=p!=='queue';$('#paneCov').hidden=p!=='cov';slide(drawer,false);pop.hidden=true;if(p==='cov'&&G)gsap.from('#covList .crow:not(.h) .bar i',{width:0,duration:.8,stagger:{amount:.6},ease:'power2.out'})};
+const showPane=p=>{pane=p;$('#vTitle').textContent=p==='cov'?'On-time coverage':'Exception queue';$$('.anav button').forEach(x=>x.classList.toggle('on',x.dataset.pane===p));$('#paneQueue').hidden=p!=='queue';$('#paneCov').hidden=p!=='cov';slide(drawer,false);pop.hidden=true;if(p==='cov'&&G)gsap.from('#lpBars .tr i, #lpKpis .kpi',{opacity:0,y:8,duration:.5,stagger:.04,ease:'power2.out'})};
 const setRole=r=>{role=r;const R=ROLES[r];$$('.anav button').forEach(x=>x.hidden=!R.panes.includes(x.dataset.pane));$('#aStoreK').textContent=R.store[0]+':';$('#aStoreV').textContent=R.store[1];$$('#roleSeg button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.role===r));if(!R.panes.includes(pane))showPane(R.panes[0]);};
 $$('.anav button').forEach(b=>b.addEventListener('click',e=>{if(e.target.closest('.pin'))return;if(ROLES[role].panes.includes(b.dataset.pane))showPane(b.dataset.pane)}));
 $$('#roleSeg button').forEach(b=>b.addEventListener('click',()=>setRole(b.dataset.role)));
