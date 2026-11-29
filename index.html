@@ -454,6 +454,8 @@ body.navhide #subtabs2{opacity:0;transform:translate(-50%,-16px);pointer-events:
 .subtabs .sbname{font:500 15px var(--h);padding:0 12px;color:var(--ink)}
 .subtabs [data-back]{color:var(--mid)}
 #overview .hero{min-height:0!important;height:auto!important;display:block!important;padding:160px 0 20px!important}#overview .iphone video{object-fit:cover}
+#subtabs{align-items:center}#subtabs .sbname{display:inline-flex;align-items:center;align-self:center;margin:0;line-height:1.2;padding:10px 14px 10px 8px}#subtabs .sbsep{align-self:center}#subtabs [data-back]{display:inline-flex;align-items:center}
+#overview .iphone:hover{transform:none}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -1409,7 +1411,7 @@ function walkEnter(){ if(walkCtx)walkCtx.revert(); if(!G||!ST||matchMedia('(pref
  walkCtx=gsap.context(()=>{
   gsap.from('#overview .hero .wrv',{y:50,opacity:0,duration:1,stagger:.12,ease:'power3.out'});
   gsap.from('#overview .ph',{y:140,opacity:0,rotateX:18,duration:1.2,stagger:.15,ease:'power3.out',scrollTrigger:{trigger:'#overview .phones',start:'top 88%'}});
-  gsap.utils.toArray('#overview .iphone').forEach((p,i)=>gsap.to(p,{y:i===1?-50:-20,ease:'none',scrollTrigger:{trigger:'#overview .phones',start:'top bottom',end:'bottom top',scrub:true}}));
+  gsap.to('#overview .iphone',{y:-30,ease:'none',scrollTrigger:{trigger:'#overview .phones',start:'top bottom',end:'bottom top',scrub:true}});
   gsap.from('#overview .go',{y:20,opacity:0,duration:.7,stagger:.12,ease:'power2.out',scrollTrigger:{trigger:'#overview .phones',start:'60% 85%'}});
   gsap.from('#overview .faq .wrv',{y:40,opacity:0,duration:.9,stagger:.1,ease:'power3.out',scrollTrigger:{trigger:'#overview .faq',start:'top 82%'}});
   gsap.from('#overview .fq',{y:30,opacity:0,duration:.7,stagger:.07,ease:'power2.out',scrollTrigger:{trigger:'#faq',start:'top 88%'}});
