@@ -403,6 +403,19 @@ body.navhide #subtabs2{opacity:0;transform:translate(-50%,-16px);pointer-events:
 @media (forced-colors: active){#appFrame,#appFrame .kpi,#appFrame .card,#appFrame .lpCard,#appFrame .drawer{background:Canvas!important;color:CanvasText;border:1px solid CanvasText!important;-webkit-backdrop-filter:none;backdrop-filter:none}.appStage::before{display:none}}
 @media (prefers-reduced-motion: reduce){#appFrame,#appFrame *{transition:none!important}}
 #appFrame .lpbody>*{flex:none}#appFrame .lpbody{background:transparent!important}
+
+/* fix sticky table header overlap + fit app to screen */
+#appFrame .lptw thead th{position:sticky;top:0;z-index:3;background:rgb(252 252 253/.97)!important;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+#appFrame .lptw tbody td{position:relative;z-index:1}
+.appStage{max-width:1120px;margin-left:auto;margin-right:auto}
+.app.v3{height:min(calc(100vh - 170px),660px)!important;min-height:480px}
+@media(max-width:900px){.app.v3{height:min(calc(100vh - 120px),720px)!important}}
+
+#appFrame .lptbl,#appFrame .lptw{overflow:visible!important;max-height:none!important}
+#appFrame .lptw thead th{top:-14px}
+#appFrame .lptw thead th:first-child{border-top-left-radius:0}
+@media(max-width:900px){#appFrame .lptw{overflow-x:auto!important}#appFrame .lptw thead th{position:static}}
+#appFrame .lptbl .pct>span{display:inline-block;min-width:54px;text-align:right}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
