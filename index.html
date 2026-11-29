@@ -1,0 +1,1204 @@
+<!DOCTYPE html>
+<html lang="en" class="lenis">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brightwater review queue</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@6..144,400..700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&family=Roboto+Mono:wght@400&display=swap">
+<style>
+/* VOICE: a sports-editorial microsite for a product team; calm, confident, monochrome.
+   IDEA: the review queue read like a match report; each chapter one finding, told big.
+   PICTURE: giant hero type with the actual alert card tilted over it; real charts per chapter.
+   COLOUR and TYPE: white #fff, ink #121317, grey #8C939B, one accent blue #1A73E8; Google Sans Flex 480 headings, Helvetica body.
+   LAYOUT: floating pill nav, faint background grid, chapters with grey kicker + black statement, then the evidence. */
+:root{color-scheme:light;--bg:#fff;--ink:#121317;--grey:#8C939B;--mid:#5F6368;--line:#EEF0F2;--soft:#F6F7F8;--blue:#1A73E8;--blue-soft:#E8F0FE;--h:"Google Sans Flex","Google Sans",Roboto,system-ui,sans-serif;--b:"Helvetica Neue",Helvetica,FreeSans,Arial,sans-serif;--m:"Roboto Mono",ui-monospace,Menlo,monospace}
+*{box-sizing:border-box;min-width:0}
+html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}.lenis.lenis-stopped{overflow:hidden}[data-lenis-prevent]{overscroll-behavior:contain}
+html{scroll-padding-top:96px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/24px var(--b);overflow-x:clip}
+.gridbg{position:fixed;inset:0;pointer-events:none;z-index:0;background-image:linear-gradient(to right,var(--line) 1px,transparent 1px),linear-gradient(to bottom,var(--line) 1px,transparent 1px);background-size:calc(100%/8) 100%,100% 225px;opacity:.75}
+main,footer{position:relative;z-index:1}
+h1,h2,h3{font-family:var(--h);font-weight:480;margin:0;letter-spacing:-.01em;text-wrap:balance}
+h2{font-size:clamp(34px,5.2vw,72px);line-height:1.04;font-weight:480}
+h3{font-size:clamp(20px,2vw,26px);line-height:1.2;font-weight:525}
+p{margin:0 0 14px}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px)}
+/* nav */
+.nav{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:50;display:flex;gap:4px;align-items:center;padding:6px;border-radius:999px;max-width:calc(100vw - 20px)}
+.nav button,.nav a{font:500 16px/1 var(--h);border:1px solid transparent;background:none;color:var(--ink);padding:13px 22px;border-radius:999px;cursor:pointer;text-decoration:none;white-space:nowrap;transition:background .25s,border-color .25s}
+.glass{background:linear-gradient(135deg,rgba(255,255,255,.42),rgba(240,243,247,.22));-webkit-backdrop-filter:blur(22px) saturate(190%);backdrop-filter:blur(22px) saturate(190%);border:1px solid rgba(255,255,255,.7);box-shadow:0 10px 34px rgba(18,19,23,.09),0 1px 2px rgba(18,19,23,.05),inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(255,255,255,.35)}
+.glass button:hover{background:rgba(255,255,255,.45)}
+.glass button[aria-selected=true]{background:rgba(255,255,255,.72);border-color:rgba(255,255,255,.95);box-shadow:inset 0 1px 0 #fff,0 2px 10px rgba(18,19,23,.08)}
+.homebtn{display:grid;place-items:center;width:46px;height:46px;padding:0!important}
+.subtabs{position:fixed;top:82px;left:50%;transform:translateX(-50%);z-index:49;display:flex;gap:4px;padding:5px;border-radius:999px;max-width:calc(100vw - 20px);overflow-x:auto}
+.subtabs button{font:500 15px/1 var(--h);border:1px solid transparent;background:none;color:var(--ink);padding:11px 18px;border-radius:999px;cursor:pointer;white-space:nowrap;transition:background .25s,border-color .25s;min-height:40px}
+.landing{min-height:100vh}
+body.has-sub .sub{top:144px}
+.nav .cta{background:var(--blue);color:#fff}.nav .cta:hover{background:#1765CC}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+/* hero */
+.hero{position:relative;min-height:100vh;padding:150px max(5vw,16px) 60px;display:flex;flex-direction:column;justify-content:space-between}
+.mega{font-size:clamp(64px,11.5vw,170px);line-height:.92;text-align:center;letter-spacing:-.035em;font-weight:480;position:relative;z-index:1}
+.mega .ln{display:block;overflow:hidden;padding-bottom:.06em}.mega .ln>span{display:inline-block;transform:translateY(105%);transition:transform 1.1s cubic-bezier(.2,.7,.1,1)}
+.ready .mega .ln>span{transform:none}.ready .mega .ln:nth-child(2)>span{transition-delay:.12s}
+.hero-card{position:absolute;left:50%;top:calc(150px + clamp(64px,11.5vw,170px)*1.8);width:min(330px,72vw);transform:translate(-50%,0) rotate(-3deg);z-index:2;background:#fff;border:1px solid #E3E5E8;border-radius:22px;padding:20px 22px;will-change:transform;opacity:0;transition:opacity .8s .5s}
+.ready .hero-card{opacity:1}
+.hero-card .row{display:flex;justify-content:space-between;gap:12px;font-size:14px;line-height:20px;padding:6px 0;border-bottom:1px solid var(--line)}.hero-card .row:last-child{border:0}
+.hero-card .row span:first-child{color:var(--grey)}
+.chip{display:inline-block;font:500 13px/1 var(--h);padding:6px 10px;border-radius:999px;background:var(--soft);border:1px solid #E3E5E8}
+.chip.b{background:var(--blue-soft);color:#0B57D0;border-color:#C6DAFC}
+.hero-foot{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:end;position:relative;z-index:3}
+.who .g{font:480 clamp(24px,2.8vw,40px)/1.15 var(--h);color:var(--grey)}.who .k{font:480 clamp(28px,3.2vw,44px)/1.15 var(--h);margin-bottom:10px}
+.quote{justify-self:end;max-width:400px;font:480 clamp(20px,2vw,28px)/1.25 var(--h)}.quote small{display:block;margin-top:10px;font:16px/24px var(--b);color:var(--grey)}
+/* kpis */
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--ink);border-bottom:1px solid var(--line);background:#fff}
+.kpi{padding:28px 20px;border-right:1px solid var(--line)}.kpi:last-child{border:0}
+.kpi b{display:block;font:480 clamp(36px,4.6vw,64px)/1 var(--h);letter-spacing:-.02em;font-variant-numeric:tabular-nums}.kpi span{color:var(--mid);font-size:15px}
+/* chapters */
+.ch{padding:clamp(80px,11vw,160px) 0 0}
+.kicker{font:480 clamp(18px,1.6vw,22px)/1.3 var(--h);color:var(--grey);margin-bottom:14px}
+.lead{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:end;margin-bottom:44px}
+.lead p{font-size:18px;line-height:28px;color:#2B2E33}
+.panel{background:#fff;border:1px solid #E3E5E8;border-radius:24px;padding:clamp(18px,2.4vw,32px)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+.fig{position:relative;height:340px}.fig.t{height:400px}.fig canvas{position:absolute;inset:0;width:100%!important;height:100%!important}
+.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:13px;color:var(--mid);margin:0 0 14px}.legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.note{font-size:13px;line-height:20px;color:var(--grey);margin-top:12px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:20px}
+.fact{border-top:1px solid var(--ink);padding-top:14px}.fact b{display:block;font:480 30px/1.1 var(--h);margin-bottom:6px}.fact span{color:var(--mid);font-size:15px;line-height:22px}
+/* reveal */
+.rv{opacity:0;transform:translateY(40px);transition:opacity .9s ease,transform 1s cubic-bezier(.2,.7,.1,1)}.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv,.mega .ln>span,.hero-card{transition:none!important;transform:none!important;opacity:1!important}}
+/* dot rows */
+.drow{display:grid;grid-template-columns:150px minmax(0,1fr) 92px;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}.drow:last-child{border:0}
+.dots{display:flex;flex-wrap:wrap;gap:5px}.dots i{width:15px;height:15px;border-radius:50%;border:1.5px solid #C9CDD2;transform:scale(0);transition:transform .45s cubic-bezier(.3,1.6,.5,1)}.dots i.r{background:var(--blue);border-color:var(--blue)}
+.in .dots i{transform:none}
+.drow .pct{text-align:right;font:480 22px/1 var(--h)}.drow .pct small{display:block;font:13px/18px var(--b);color:var(--grey)}
+.seg{display:inline-flex;gap:4px;padding:4px;border-radius:999px;background:var(--soft);border:1px solid var(--line);margin-bottom:16px;flex-wrap:wrap}
+.seg button{font:500 14px/1 var(--h);border:0;background:none;padding:11px 16px;border-radius:999px;cursor:pointer;color:var(--ink);min-height:40px}.seg button[aria-pressed=true]{background:#fff;box-shadow:0 0 0 1px #D6D8DB}
+.bar{display:grid;grid-template-columns:150px minmax(0,1fr) 56px;gap:12px;align-items:center;margin:10px 0;font-size:15px}
+.bar .tr{height:26px;background:var(--soft);border-radius:6px;overflow:hidden}.bar .fl{height:100%;background:#BFC4CA;border-radius:6px;transition:width .8s cubic-bezier(.2,.7,.1,1)}.bar .fl.b{background:var(--blue)}
+.bar .v{text-align:right;font-variant-numeric:tabular-nums;font-weight:500}
+/* slider */
+.slider{display:flex;align-items:center;gap:16px;margin:4px 0 18px;flex-wrap:wrap}.slider input{flex:1;min-width:180px;accent-color:var(--blue);height:44px}
+.slider output{font:480 22px/1 var(--h);min-width:64px}
+.read{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:16px}
+.read div{background:var(--soft);border-radius:14px;padding:14px 16px}.read b{display:block;font:480 26px/1.1 var(--h);font-variant-numeric:tabular-nums}.read span{font-size:13px;color:var(--mid);line-height:18px;display:block}
+/* cards */
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.card{background:#fff;border:1px solid #E3E5E8;border-radius:20px;padding:22px}.card h3{font-size:20px;margin-bottom:8px}.card p{color:#3C4043;font-size:15px;line-height:23px;margin:0}
+.card .tag{float:right;margin-left:8px}
+.claims{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.claim .who2{color:var(--grey);font:480 17px/1.3 var(--h)}.claim blockquote{margin:6px 0 14px;font:480 22px/1.3 var(--h)}.claim p{font-size:15px;line-height:23px;color:#3C4043}
+/* tables */
+table{width:100%;border-collapse:collapse;font-size:15px;line-height:22px}
+th{font:500 13px/18px var(--h);color:var(--mid);text-align:left;padding:10px 12px;border-bottom:1px solid var(--ink)}
+td{padding:12px;border-bottom:1px solid var(--line);vertical-align:top}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.v-ok{color:#137333;font-weight:500;white-space:nowrap}.v-no{color:#B3261E;font-weight:500;white-space:nowrap}.v-mid{color:#9A6700;font-weight:500;white-space:nowrap}
+.scroll{overflow-x:auto}
+/* analysis tab */
+.sub{position:sticky;top:84px;z-index:20;background:rgba(255,255,255,.94);border-bottom:1px solid var(--line);margin-top:24px}
+.sub .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:8px;padding-bottom:8px}.sub a{flex:none;text-decoration:none;padding:10px 14px;border-radius:999px;font:500 14px/1 var(--h);color:var(--mid)}.sub a:hover{background:var(--soft);color:var(--ink)}
+.hyps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px;counter-reset:h}
+.hyps li{list-style:none;padding:14px 0;border-bottom:1px solid var(--line);display:flex;gap:14px}.hyps b{font:500 14px/24px var(--h);color:var(--grey);min-width:34px}
+/* browser / notebook */
+.browser{border:1px solid #DADCE0;border-radius:18px;overflow:hidden;background:#fff}
+.bbar{display:flex;align-items:center;gap:12px;padding:12px 16px;background:#F1F3F4;border-bottom:1px solid #DADCE0}
+.bbar .tl{display:flex;gap:7px}.bbar .tl i{width:12px;height:12px;border-radius:50%;background:#DADCE0}
+.bbar .url{flex:1;background:#fff;border-radius:999px;padding:8px 14px;font:13px/1 var(--m);color:var(--mid);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bbar a{font:500 14px/1 var(--h);background:var(--blue);color:#fff;text-decoration:none;padding:11px 16px;border-radius:999px;white-space:nowrap}
+.nbwrap{display:grid;grid-template-columns:240px minmax(0,1fr);height:min(78vh,760px)}
+.toc{border-right:1px solid #E8EAED;overflow-y:auto;padding:14px 8px;background:#FAFBFC}
+.toc button{display:block;width:100%;text-align:left;border:0;background:none;padding:9px 12px;border-radius:8px;font:14px/19px var(--b);color:#3C4043;cursor:pointer}.toc button:hover{background:#EEF0F2}.toc button.on{background:var(--blue-soft);color:#0B57D0}
+.nb{overflow-y:auto;padding:20px 26px 60px;font-size:15px;line-height:23px}
+.cell{margin:0 0 14px}.md h1{font-size:28px;margin:10px 0 12px}.md h2{font-size:22px;line-height:1.25;margin:28px 0 8px}.md table{font-size:13px;margin:8px 0}.md td,.md th{padding:6px 8px}
+.code{display:grid;grid-template-columns:52px minmax(0,1fr);gap:4px}
+.code .ec{font:12px/20px var(--m);color:#9AA0A6;padding-top:12px;text-align:right}
+.code pre{margin:0;background:#F7F8FA;border:1px solid #ECEEF0;border-radius:10px;padding:12px 14px;font:13px/20px var(--m);overflow-x:auto}
+.out{grid-column:2;padding:8px 4px 4px;overflow-x:auto}.out pre{margin:0;font:12.5px/19px var(--m);white-space:pre;color:#202124}.out img{max-width:100%;height:auto;display:block}
+.out table{font-size:12.5px;width:auto}.out td,.out th{padding:4px 10px;border-bottom:1px solid #EEF0F2;text-align:right}
+.hljs-keyword,.hljs-built_in{color:#8430CE}.hljs-string{color:#188038}.hljs-number,.hljs-literal{color:#1967D2}.hljs-comment{color:#80868B;font-style:italic}.hljs-title,.hljs-function{color:#B3261E}
+/* dashboard */
+.filters{display:flex;flex-wrap:wrap;gap:14px;align-items:end;margin-bottom:18px}
+.filters label{display:flex;flex-direction:column;gap:6px;font:500 13px/1 var(--h);color:var(--mid)}
+.filters select{font:16px var(--b);height:44px;border:1px solid #DADCE0;border-radius:12px;padding:0 12px;background:#fff;color:var(--ink);min-width:170px}
+.dchips{display:flex;flex-wrap:wrap;gap:6px}.dchips button{font:500 14px/1 var(--h);min-height:40px;padding:0 14px;border-radius:999px;border:1px solid #DADCE0;background:#fff;cursor:pointer}.dchips button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.tiles{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-bottom:16px}
+.tile{background:var(--soft);border-radius:16px;padding:16px}.tile span{display:block;font-size:13px;line-height:18px;color:var(--mid);min-height:36px}.tile b{font:480 30px/1.1 var(--h);font-variant-numeric:tabular-nums}
+.dgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.dgrid .panel h3{font-size:18px;margin-bottom:4px}.dgrid .panel p{font-size:14px;color:var(--mid);line-height:20px;margin-bottom:12px}
+footer{padding:120px 0 60px;color:var(--grey);font-size:14px}
+.nav,.sub,.subtabs{transition:opacity .45s ease,transform .45s ease}body.navhide .subtabs{opacity:0;transform:translate(-50%,-16px);pointer-events:none}body.navhide .nav{opacity:0;transform:translate(-50%,-16px);pointer-events:none}body.navhide .sub{opacity:0;transform:translateY(-12px);pointer-events:none}
+.tree{display:flex;flex-direction:column;align-items:center;gap:0}
+.tnode{display:block;text-align:center;border-radius:16px;padding:16px 20px;border:1px solid #E3E5E8;background:#fff;font:inherit;color:inherit}.tnode b{display:block;font:480 19px/1.3 var(--h)}.tnode span{display:block;font-size:14px;color:var(--mid);margin-top:4px}
+.tnode.goal{background:var(--soft);min-width:min(420px,100%)}.tnode.sym{background:#FDF1EF;border-color:#F4CCC4;min-width:min(520px,100%)}
+.tline{width:1px;height:28px;background:#C9CDD2}
+.tgroups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;width:100%;border-top:1px solid #C9CDD2;padding-top:20px}
+.grp{cursor:pointer;transition:background .25s,border-color .25s,transform .25s;min-height:44px}.grp:hover{border-color:#AECBFA}.grp[aria-pressed=true]{background:var(--blue-soft);border-color:var(--blue)}
+#bProven tr{transition:opacity .3s,background .3s}#bProven tr.dim{opacity:.28}tr.hl td{background:#F4F8FE}
+.bigq{font:480 clamp(26px,3.2vw,42px)/1.2 var(--h);letter-spacing:-.01em;margin:0;text-wrap:balance}
+@media(max-width:900px){.tgroups{grid-template-columns:1fr}}
+[hidden]{display:none!important}
+@media(max-width:900px){.lead,.two,.claims,.hyps,.dgrid{grid-template-columns:1fr}.cards{grid-template-columns:1fr 1fr}.tiles{grid-template-columns:repeat(3,minmax(0,1fr))}.nbwrap{grid-template-columns:1fr}.toc{display:none}.sub{top:76px}}
+@media(max-width:600px){.nav button,.nav a{padding:12px 14px;font-size:15px}.hero-foot,.kpis,.facts,.cards,.read{grid-template-columns:1fr 1fr}.quote{justify-self:start}.hero-card{top:40%}.drow{grid-template-columns:1fr 70px}.drow .dots{grid-column:1/-1;grid-row:2}.bar{grid-template-columns:110px minmax(0,1fr) 48px;font-size:14px}.tiles{grid-template-columns:1fr 1fr}.fig{height:280px}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mid);font-size:12px}.stack td:empty{display:none}}
+
+/* ---------- liquid glass (all bars) ---------- */
+.glass{background:linear-gradient(135deg,rgba(255,255,255,.22),rgba(255,255,255,.06));-webkit-backdrop-filter:blur(14px) saturate(200%) contrast(1.05);backdrop-filter:blur(14px) saturate(200%) contrast(1.05);border:1px solid rgba(255,255,255,.55);box-shadow:0 8px 32px rgba(18,19,23,.08),0 0 0 .5px rgba(18,19,23,.06),inset 0 1px 1px rgba(255,255,255,.9),inset 0 -1px 1px rgba(255,255,255,.3),inset 0 0 12px rgba(255,255,255,.25)}
+.glass button[aria-selected=true]{background:rgba(255,255,255,.5);border-color:rgba(255,255,255,.85);box-shadow:inset 0 1px 0 #fff,0 2px 8px rgba(18,19,23,.07)}
+.glass button:hover{background:rgba(255,255,255,.32)}
+.sub{background:rgba(255,255,255,.18)!important;-webkit-backdrop-filter:blur(14px) saturate(200%);backdrop-filter:blur(14px) saturate(200%);border-bottom:1px solid rgba(255,255,255,.6)!important;box-shadow:0 6px 24px rgba(18,19,23,.05),inset 0 -1px 0 rgba(18,19,23,.05)}
+/* ---------- hero ---------- */
+.pHero{position:relative;height:100vh;min-height:620px;overflow:hidden;display:grid;place-items:center;text-align:center}
+.vanta{position:absolute;inset:0;z-index:0}
+.pHero::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse 60% 48% at 50% 52%,rgba(255,255,255,.92),rgba(255,255,255,.55) 55%,rgba(255,255,255,0) 100%)}
+.pHeroIn{position:relative;z-index:2;padding:0 max(5vw,16px);max-width:1200px}
+.pk{font:480 clamp(16px,1.5vw,20px)/1.3 var(--h);color:var(--grey);margin:0 0 18px}
+.ptitle{font:480 clamp(56px,10vw,150px)/.94 var(--h);letter-spacing:-.04em;margin:0}
+.ptitle .ln{overflow:hidden}
+.psub{font:480 clamp(18px,1.9vw,26px)/1.35 var(--h);color:#3C4043;margin:26px 0 30px}
+.pcta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn-blue,.btn-glass{font:500 16px/1 var(--h);padding:16px 24px;border-radius:999px;text-decoration:none;min-height:48px;display:inline-flex;align-items:center}
+.btn-blue{background:var(--blue);color:#fff}.btn-blue:hover{background:#1765CC}
+.btn-glass{color:var(--ink);background:rgba(255,255,255,.3);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.8);box-shadow:0 4px 18px rgba(18,19,23,.07),inset 0 1px 0 #fff}
+.scrollcue{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);z-index:2;font:500 13px var(--h);color:var(--grey);display:flex;flex-direction:column;align-items:center;gap:8px}
+.scrollcue span{width:1px;height:38px;background:linear-gradient(var(--grey),transparent);animation:cue 1.8s ease-in-out infinite}
+@keyframes cue{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+/* ---------- reorder ---------- */
+.reorder{min-height:100vh;display:flex;align-items:center;background:#fff;position:relative;z-index:1}
+.reorderIn{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,6vw,90px);align-items:center;width:100%;padding-top:90px;padding-bottom:40px}
+.rSteps{margin-top:28px;display:flex;flex-direction:column;gap:14px}
+.rStep{font-size:17px;line-height:26px;color:#9AA0A6;border-left:2px solid var(--line);padding-left:16px;margin:0;transition:color .4s,border-color .4s}
+.rStep.on{color:var(--ink);border-color:var(--blue)}
+.rMeter{margin-top:28px;display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}.rMeter span{color:var(--mid);font-size:15px}.rMeter b{font:480 44px/1 var(--h);font-variant-numeric:tabular-nums;color:var(--blue)}
+.rStack{position:relative;height:560px;max-width:460px;margin:0 auto}
+.rCard{position:absolute;left:0;right:0;height:62px;border-radius:14px;background:#fff;border:1px solid #E3E5E8;box-shadow:0 4px 14px rgba(18,19,23,.05);display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;padding:0 16px;gap:10px;will-change:transform}
+.rCard b{font:480 16px/1.2 var(--h)}.rCard small{display:block;color:var(--grey);font-size:13px;margin-top:2px}
+.rCard .tchip{opacity:0}
+.rLab{position:absolute;left:2px;font:500 13px var(--h);color:var(--mid);opacity:0}
+.rBand{position:absolute;left:-12px;right:-12px;top:-10px;border-radius:18px;background:rgba(26,115,232,.07);border:1px dashed rgba(26,115,232,.45)}
+.rBand span{position:absolute;right:14px;top:10px;font:500 12px var(--h);color:#0B57D0}
+.tchip{font:500 12px/1 var(--h);padding:6px 9px;border-radius:999px;background:var(--soft);border:1px solid #E3E5E8;white-space:nowrap}
+.tchip.H{background:var(--blue-soft);color:#0B57D0;border-color:#C6DAFC}
+/* ---------- app frame ---------- */
+.pControls{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:16px}
+.pControls .seg{margin:0}
+.notesT{display:flex;align-items:center;gap:10px;font:500 15px var(--h);cursor:pointer;min-height:44px;user-select:none}
+.notesT input{position:absolute;opacity:0;width:1px;height:1px}
+.sw{width:40px;height:24px;border-radius:999px;background:#DADCE0;position:relative;transition:background .25s}.sw::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.2);transition:transform .25s}
+.notesT input:checked+.sw{background:var(--blue)}.notesT input:checked+.sw::after{transform:translateX(16px)}
+.notesT input:focus-visible+.sw{outline:2px solid var(--blue);outline-offset:2px}
+.appStage{perspective:1600px}
+.appFrame{position:relative;border:1px solid #DADCE0;border-radius:20px;overflow:hidden;background:#fff;box-shadow:0 30px 80px rgba(18,19,23,.12);transform-origin:50% 0;will-change:transform}
+.abar{display:flex;align-items:center;gap:14px;padding:12px 16px;background:#F1F3F4;border-bottom:1px solid #DADCE0}
+.abar .tl{display:flex;gap:7px}.abar .tl i{width:12px;height:12px;border-radius:50%;background:#DADCE0}
+.aurl{flex:1;background:#fff;border-radius:999px;padding:8px 14px;font:13px/1 var(--m);color:var(--mid)}
+.app{display:grid;grid-template-columns:210px minmax(0,1fr);height:min(78vh,700px);min-height:520px}
+.aside{border-right:1px solid #ECEEF0;background:#FAFBFC;padding:18px 12px;display:flex;flex-direction:column;gap:18px}
+.abrand{font:525 17px var(--h);padding:0 8px}
+.astore{padding:10px;border-radius:12px;background:#fff;border:1px solid #ECEEF0}.astore span{display:block;font-size:12px;color:var(--grey)}.astore b{font:500 14px var(--h)}
+.anav{display:flex;flex-direction:column;gap:4px}
+.anav button{position:relative;display:flex;justify-content:space-between;align-items:center;text-align:left;border:0;background:none;padding:11px 12px;border-radius:10px;font:500 15px var(--h);color:#3C4043;cursor:pointer;min-height:44px}
+.anav button:hover{background:#EEF0F2}.anav button.on{background:var(--blue-soft);color:#0B57D0}
+.anav em{font-style:normal;font-size:13px;background:#fff;border:1px solid #DADCE0;border-radius:999px;padding:2px 8px;color:var(--ink)}
+.arole{margin-top:auto;font-size:13px;color:var(--grey);padding:0 8px}.arole b{display:block;color:var(--ink);font:500 14px var(--h)}
+.amain{position:relative;overflow:hidden;overflow:clip;display:flex;flex-direction:column;min-width:0}
+.pane{display:flex;flex-direction:column;min-height:0;height:100%}
+.pane[hidden]{display:none!important}
+.ahead{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding:20px 24px 14px;border-bottom:1px solid #ECEEF0}
+.ahead h3{font-size:22px;margin:0}.ahead p{margin:4px 0 0;color:var(--grey);font-size:14px}
+.astats{display:flex;gap:20px;text-align:right}.astats b{display:block;font:480 24px/1 var(--h);font-variant-numeric:tabular-nums}.astats span{font-size:12px;color:var(--grey)}
+.alist{flex:1;overflow-y:auto;padding:6px 24px 30px;min-height:0}
+.tsec{margin-top:16px}
+.tsh{position:relative;display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:8px 0}
+.tsh h4{margin:0;font:525 15px var(--h)}.tsh .cnt{font-size:13px;color:var(--grey)}.tsh .why{flex-basis:100%;font-size:13px;color:var(--mid)}
+.arow{position:relative;display:grid;grid-template-columns:minmax(0,1.4fr) 90px minmax(0,1fr) 24px;gap:12px;align-items:center;padding:13px 12px;border:1px solid #ECEEF0;border-radius:12px;margin:6px 0;background:#fff;cursor:pointer;text-align:left;width:100%;font:inherit;color:inherit;transition:border-color .2s,background .2s}
+.arow:hover{border-color:#AECBFA;background:#FAFCFF}
+.arow .t b{font:500 15px var(--h)}.arow .t small{display:block;font-size:12.5px;color:var(--mid);margin-top:3px}
+.arow .t small.H{color:#0B57D0}
+.arow .amt{font-variant-numeric:tabular-nums;font-weight:500;text-align:right}
+.arow .meta{font-size:13px;color:var(--grey)}
+.arow .chev{color:#9AA0A6;font-size:18px}
+.empty{padding:14px 12px;border:1px dashed #DADCE0;border-radius:12px;color:var(--grey);font-size:14px;margin:6px 0}
+.drawer{position:absolute;top:0;right:0;bottom:0;width:min(400px,100%);background:#fff;border-left:1px solid #DADCE0;box-shadow:-20px 0 60px rgba(18,19,23,.1);transform:translateX(105%);display:flex;flex-direction:column;z-index:5;visibility:visible}
+.dh{padding:20px 22px;border-bottom:1px solid #ECEEF0;display:flex;justify-content:space-between;gap:10px}.dh h4{margin:6px 0 0;font:525 20px var(--h)}
+.dx{border:0;background:var(--soft);border-radius:999px;width:40px;height:40px;cursor:pointer;font-size:18px;flex:none}
+.db{padding:16px 22px;overflow-y:auto;flex:1}
+.dkv{display:grid;grid-template-columns:110px minmax(0,1fr);gap:8px 12px;font-size:14px;margin-bottom:16px}.dkv span{color:var(--grey)}
+.dwhy{position:relative;background:var(--blue-soft);border-radius:12px;padding:12px 14px;font-size:14px;color:#0B57D0;margin-bottom:14px}
+.dcash{background:var(--soft);border-radius:12px;padding:12px 14px;font-size:14px}
+.da{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:16px 22px;border-top:1px solid #ECEEF0}
+.da button{min-height:48px;border-radius:12px;font:500 15px var(--h);cursor:pointer}
+.bconf{background:var(--ink);color:#fff;border:0}.bno{background:#fff;border:1px solid #DADCE0;color:var(--ink)}
+.toast{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 18px;border-radius:999px;font:500 14px var(--h);z-index:8;white-space:nowrap}
+.covF{display:flex;gap:6px;padding:14px 24px 0;flex-wrap:wrap}.covF button{font:500 14px var(--h);min-height:40px;padding:0 14px;border-radius:999px;border:1px solid #DADCE0;background:#fff;cursor:pointer}.covF button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.crow{display:grid;grid-template-columns:120px minmax(0,1fr) 64px 80px;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid #ECEEF0;font-size:14px}
+.crow .bar{height:10px;border-radius:6px;background:var(--soft);overflow:hidden}.crow .bar i{display:block;height:100%;border-radius:6px;background:var(--blue)}
+.crow .bar i.low{background:#D93025}
+.crow .n{text-align:right;font-variant-numeric:tabular-nums;font-weight:500}.crow .o{text-align:right;color:var(--grey);font-variant-numeric:tabular-nums}
+.crow.h{font:500 12px var(--h);color:var(--mid);border-bottom:1px solid var(--ink)}
+.covNote{font-size:12.5px;color:var(--grey);padding:0 24px 14px;margin:0}
+/* pins */
+.pin{position:absolute;display:none;width:24px;height:24px;border-radius:50%;background:var(--blue);color:#fff;font:600 12px/24px var(--h);text-align:center;font-style:normal;box-shadow:0 0 0 4px rgba(26,115,232,.22);cursor:pointer;z-index:4;animation:pinp 2s ease-in-out infinite}
+body.notes-on .pin{display:block}
+@keyframes pinp{50%{box-shadow:0 0 0 8px rgba(26,115,232,.08)}}
+.tsh .pin{right:0;top:6px}.arow .pin{right:40px;top:-10px}.dwhy .pin{right:-8px;top:-10px}.da .pin{right:-6px;top:-10px}.anav .pin{right:-6px;top:-8px}
+.pop{position:absolute;z-index:9;width:280px;background:var(--ink);color:#fff;border-radius:14px;padding:14px 16px;font-size:14px;line-height:21px;box-shadow:0 14px 40px rgba(0,0,0,.25)}
+.pop b{display:block;font:500 15px var(--h);margin-bottom:4px}.pop small{display:block;color:#AECBFA;margin-top:6px;font-size:12px}
+.pNote{position:relative}.pNote .nn{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--blue);color:#fff;font:600 13px var(--h);margin-bottom:10px}
+.pNote .st{display:block;margin-top:10px;font-size:13px;color:#0B57D0}
+@media(max-width:900px){.reorderIn{grid-template-columns:1fr}.app{grid-template-columns:1fr;height:auto}.aside{flex-direction:row;flex-wrap:wrap;align-items:center;padding:10px}.anav{flex-direction:row}.arole{display:none}.alist{max-height:560px}.arow{grid-template-columns:minmax(0,1fr) 70px 20px}.arow .meta{display:none}.crow{grid-template-columns:90px minmax(0,1fr) 54px 60px}}
+@media(max-width:600px){.astats{display:none}.rStack{height:540px}}
+@media (prefers-reduced-motion:reduce){.scrollcue span,.pin{animation:none}}
+
+
+.facts4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.facts4 .fact b{font:480 clamp(28px,3vw,40px)/1.1 var(--h)}
+.atH{font-size:22px;margin-bottom:12px}
+.atL{margin:0;padding:0;list-style:none;counter-reset:a}.atL li{position:relative;padding:12px 0 12px 34px;border-bottom:1px solid var(--line);font-size:15px;line-height:23px;counter-increment:a}.atL li:last-child{border:0}
+.atL li::before{content:counter(a);position:absolute;left:0;top:12px;width:22px;height:22px;border-radius:50%;background:var(--soft);border:1px solid #E3E5E8;font:500 12px/22px var(--h);text-align:center;color:var(--mid)}
+#prototype .claim p{font-size:15px;line-height:23px;color:#3C4043;margin:0}
+@media(max-width:900px){.facts4{grid-template-columns:1fr 1fr}}
+.pLink{display:block;text-decoration:none;color:inherit;transition:transform .25s,box-shadow .25s}.pLink:hover{transform:translateY(-3px);box-shadow:0 10px 30px rgba(0,0,0,.08)}.pLink h3::after{content:" →";color:#1a73e8}
+
+/* ---------- nav v2: two levels, img-2 glass ---------- */
+.nav.glass,.subtabs.glass{background:linear-gradient(135deg,rgba(248,249,251,.52),rgba(230,233,238,.30));-webkit-backdrop-filter:blur(16px) saturate(180%);backdrop-filter:blur(16px) saturate(180%);border:1px solid rgba(255,255,255,.8);box-shadow:0 8px 30px rgba(18,19,23,.10),0 0 0 .5px rgba(18,19,23,.10),inset 0 1px 1px rgba(255,255,255,.95),inset 0 -1px 2px rgba(18,19,23,.04)}
+.nav.glass button[aria-selected=true],.subtabs.glass button[aria-selected=true]{background:rgba(255,255,255,.42);border-color:rgba(255,255,255,.95);box-shadow:0 0 0 .5px rgba(18,19,23,.16),inset 0 1px 1px #fff,0 2px 8px rgba(18,19,23,.06)}
+.nav.glass button:hover,.subtabs.glass button:hover{background:rgba(255,255,255,.30)}
+#subtabs2{top:136px;z-index:48}#subtabs2 button{font-size:14px;padding:9px 16px;min-height:36px}
+body.has-sub2 .sub{top:198px}
+body.navhide #subtabs2{opacity:0;transform:translate(-50%,-16px);pointer-events:none}
+/* ---------- prototype v2: roles, coverage, switch ---------- */
+.anav button[hidden]{display:none}
+.roleSeg{display:flex;flex-direction:column;gap:4px;margin-top:8px}
+.roleSeg button{text-align:left;font:500 13px var(--h);border:1px solid #DADCE0;background:#fff;border-radius:10px;padding:9px 10px;cursor:pointer;color:var(--ink);min-height:38px}
+.roleSeg button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.covSum{padding:12px 24px 0;font-size:13px;color:var(--mid)}
+.covDefs{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:6px 16px;margin:12px 24px 0;padding:12px 14px;background:var(--soft);border-radius:12px}
+.covDefs div{font-size:12.5px;line-height:1.4}.covDefs dt{display:inline;font-weight:600;color:var(--ink)}.covDefs dt::after{content:": "}.covDefs dd{display:inline;margin:0;color:var(--mid)}
+.crow{grid-template-columns:110px minmax(0,1fr) 64px 96px!important;align-items:center}
+.crow .cv{display:flex;flex-direction:column;gap:5px;min-width:0}
+.crow .bar{position:relative;height:10px}.crow .bar i{position:absolute;left:0;top:0;height:100%;border-radius:6px}
+.crow .bar i.rv{background:#AECBFA}.crow .bar i.ot{background:var(--blue)}.crow .bar i.ot.low{background:#D93025}
+.crow .nums{font-size:13.5px;font-variant-numeric:tabular-nums}.crow .sm{font-size:12px;color:var(--grey);font-variant-numeric:tabular-nums}
+.crow .cmsg{font-size:13.5px;color:var(--mid);font-style:italic}
+.crow.h .pin{position:relative;right:auto;top:auto;margin-left:6px}
+.rsw{display:inline-flex;align-items:center;gap:8px;border:0;background:none;cursor:pointer;font:500 13px var(--h);color:var(--ink);padding:6px 0;min-height:36px}
+.rsw i{position:relative;width:36px;height:20px;border-radius:999px;background:#C4C8CC;transition:background .2s;flex:none}
+.rsw i::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.25);transition:transform .2s}
+.rsw[aria-checked=true] i{background:var(--blue)}.rsw[aria-checked=true] i::after{transform:translateX(16px)}
+@media(max-width:900px){.arole{display:block!important;width:100%}.roleSeg{flex-direction:row;flex-wrap:wrap}.crow{grid-template-columns:80px minmax(0,1fr) 54px 70px!important;gap:8px!important}}
+.app{grid-template-rows:minmax(0,1fr)}.amain,.aside{min-height:0}.aside{overflow-y:auto}
+@media(max-width:900px){.app{grid-template-rows:auto}#paneCov .alist{max-height:560px}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div class="gridbg" aria-hidden="true"></div>
+<nav class="nav glass" aria-label="Main">
+  <div role="tablist" aria-label="Sections" style="display:flex;gap:4px">
+    <button role="tab" id="t-prototype" data-main="prototype" aria-selected="true">Prototype</button>
+    <button role="tab" id="t-walk" data-main="walk" aria-selected="false">Product Walkthrough</button>
+  </div>
+</nav>
+<div class="subtabs glass" id="subtabs" role="tablist" aria-label="Product walkthrough" hidden>
+  <button role="tab" id="t-analytics" data-sec="analytics" aria-selected="false">Analytics</button>
+  <button role="tab" id="t-problem" data-sec="problem" aria-selected="false">Problem Statement</button>
+  <button role="tab" id="t-solution" data-sec="solution" aria-selected="false">Solution</button>
+</div>
+<div class="subtabs glass" id="subtabs2" role="tablist" aria-label="Analytics views" hidden>
+  <button role="tab" id="t-story" data-tab="story" aria-selected="false">Insights</button>
+  <button role="tab" id="t-analysis" data-tab="analysis" aria-selected="false">Data Walkthrough</button>
+  <button role="tab" id="t-colab" data-tab="colab" aria-selected="false">Colab</button>
+</div>
+<main>
+<!-- ================= PROTOTYPE (LANDING) ================= -->
+<section id="prototype" role="tabpanel" aria-labelledby="t-prototype">
+  <header class="pHero" id="pHero">
+    <div class="vanta" id="vanta" aria-hidden="true"></div>
+    <div class="pHeroIn">
+      <p class="pk" id="pKick">Prototype · the one screen that matters most</p>
+      <h1 class="ptitle" id="pTitle">Risk-first review queue</h1>
+      <p class="psub" id="pSub">The same alerts, nothing hidden. The ones most likely to be real, first.</p>
+      <div class="pcta" id="pCta"><a class="btn-blue" href="#p-app">Try the prototype</a><a class="btn-glass" href="#p-reorder">See how it works</a></div>
+    </div>
+    <div class="scrollcue" aria-hidden="true"><span></span>Scroll</div>
+  </header>
+  <section class="reorder" id="p-reorder">
+    <div class="wrap reorderIn">
+      <div class="rLeft">
+        <p class="kicker">How it works</p>
+        <h2>Same six alerts.<br>A different order.</h2>
+        <div class="rSteps">
+          <p class="rStep on" data-i="0"><b>Today.</b> Alerts are listed oldest first, as the brief describes the current queue. A manager who works from the top and reviews three of these six reviews two price overrides and a post-void.</p>
+          <p class="rStep" data-i="1"><b>Risk-first.</b> The same six are grouped by how often each type is confirmed at Brightwater. Nothing is removed.</p>
+          <p class="rStep" data-i="2"><b>Same three reviews, from the top.</b> Now they land on the three alerts most likely to be real.</p>
+        </div>
+        <div class="rMeter"><span>Expected real issues in three reviews, from 8-week confirm rates</span><b id="rCount">0.34</b></div>
+        <p class="note" style="margin-top:10px">Illustrative sample of six alerts, chosen to show the mechanism. Across the 8 weeks, the simulated gain is up to +48% (an upper bound, to be tested in a pilot).</p>
+      </div>
+      <div class="rRight"><div class="rStack" id="rStack" aria-label="Six example alerts reordering from oldest first into risk tiers"></div></div>
+    </div>
+  </section>
+
+  <section class="ch wrap" id="p-app">
+    <div class="lead"><div><p class="kicker">The prototype</p><h2>The store manager's queue, risk-first.</h2></div>
+      <p>Store S057's eleven alerts from Oct 21–24, shown as one open queue. Open any alert to review it. Switch to today's queue to compare, sign in as the LP director to see coverage and the risk-first switch, and turn on design notes to see why each part is there.</p></div>
+    <div class="pControls">
+      <div class="seg" role="group" aria-label="Compare views"><button aria-pressed="true" data-view="risk">Risk-first</button><button aria-pressed="false" data-view="today">Today's queue</button></div>
+      <label class="notesT"><input type="checkbox" id="notesT"><span class="sw" aria-hidden="true"></span>Design notes</label>
+    </div>
+    <div class="appStage"><div class="appFrame" id="appFrame">
+      <div class="abar"><div class="tl" aria-hidden="true"><i></i><i></i><i></i></div><div class="aurl">Exception review · Brightwater Market</div></div>
+      <div class="app">
+        <aside class="aside">
+          <div class="abrand">Exception review</div>
+          <div class="astore"><span id="aStoreK">Store</span><b id="aStoreV">S057 · District 4</b></div>
+          <nav class="anav" aria-label="Prototype navigation">
+            <button class="on" data-pane="queue">Queue<em id="qCount">11</em></button>
+            <button data-pane="cov">On-time coverage<i class="pin" data-n="6">6</i></button>
+          </nav>
+          <div class="arole" id="aRole">Signed in as<div class="roleSeg" id="roleSeg" role="group" aria-label="Signed in as"><button data-role="sm" aria-pressed="true">Store manager</button><button data-role="dm" aria-pressed="false">District manager</button><button data-role="lp" aria-pressed="false">LP director</button></div></div>
+        </aside>
+        <main class="amain">
+          <div class="pane" id="paneQueue">
+            <div class="ahead"><div><h3>Exception queue</h3><p id="aSub">11 open · Mon Oct 26, 11:55pm</p></div>
+              <div class="astats"><div><b id="sRev">0</b><span>reviewed</span></div><div><b id="sConf">0</b><span>confirmed</span></div></div></div>
+            <div class="alist" id="aList" data-lenis-prevent></div>
+          </div>
+          <div class="pane" id="paneCov" hidden>
+            <div class="ahead"><div><h3>On-time coverage by store</h3><p>High-risk alerts (manual card entries, no-receipt refunds) · Aug 31 – Oct 26 · as of Mon Oct 26, 11:55pm</p></div>
+              <div class="astats"><div><b>50.7%</b><span>reviewed</span></div><div><b>31.5%</b><span>on time</span></div><div><b style="color:var(--grey)">50.4%</b><span>old review rate</span></div></div></div>
+            <div class="covSum">Chain: 724 late reviews, 203 of them confirmed issues · 1,855 not reviewed · 44 pending · 539 of 1,908 reviews took 30 seconds or less</div>
+            <dl class="covDefs"><div><dt>Reviewed</dt><dd>Marked No issue or Confirmed issue, at any time</dd></div><div><dt>On time</dt><dd>Marked within 48 hours of being flagged</dd></div><div><dt>Late</dt><dd>Marked after 48 hours</dd></div><div><dt>Not reviewed</dt><dd>Not marked, 48 hours after being flagged</dd></div><div><dt>Pending</dt><dd>Not marked, flagged under 48 hours ago</dd></div><div><dt>Fast</dt><dd>A review open 30 seconds or less. Shown, never subtracted</dd></div><div><dt>Old rate</dt><dd>All alerts marked ÷ all alerts flagged</dd></div></dl>
+            <div class="covF" role="group" aria-label="Pilot filter"><button aria-pressed="true" data-f="all">All stores</button><button aria-pressed="false" data-f="on">Risk-first on</button><button aria-pressed="false" data-f="off">Risk-first off</button></div>
+            <div class="alist" id="covList" data-lenis-prevent></div>
+            <p class="covNote">Figures are real, from the 8-week data. Which stores are switched on is illustrative. Opening an alert without marking it does not count as reviewed; each alert is counted once.</p>
+          </div>
+          <div class="drawer" id="drawer" aria-hidden="true"></div>
+        </main>
+      </div>
+      <div class="pop" id="pop" role="tooltip" hidden></div>
+    </div></div>
+    <p class="note" style="text-align:center">Prototype with sample interactions. Outcomes you mark here aren't saved.</p>
+  </section>
+
+  <section class="ch wrap" id="p-notes">
+    <div class="lead"><div><p class="kicker">Design notes</p><h2>What each part does, and why.</h2></div><p>Every element maps to a user story and traces back to a finding in the data.</p></div>
+    <div class="cards" id="pNotes"></div>
+  </section>
+
+  <section class="ch wrap" id="p-stats" style="padding-bottom:40px">
+    <div class="kpis pStats">
+      <div class="kpi"><b data-to="11">0</b><span>alerts in the queue, before and after. Nothing hidden</span></div>
+      <div class="kpi"><b data-to="0">0</b><span>new data needed. Every alert already carries its type</span></div>
+      <div class="kpi"><b data-to="48" data-pre="+" data-suf="%">0</b><span>more real issues for the same reviews at best, in a simulation on 8 weeks of data. A pilot measures the real effect</span></div>
+      <div class="kpi"><b data-to="31.5" data-dec="1" data-suf="%">0</b><span>of high-risk alerts reviewed on time today (50.7% reviewed at all), the numbers the LP director would watch</span></div>
+    </div>
+  </section>
+</section>
+
+<!-- ================= STORY ================= -->
+<section id="story" role="tabpanel" aria-labelledby="t-story" hidden>
+  <header class="hero wrap">
+    <h1 class="mega"><span class="ln"><span>Reading</span></span><span class="ln"><span>the queue</span></span></h1>
+    <div class="hero-card" id="heroCard" aria-label="Example alert A105602">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><span class="chip b">Price override</span><span style="font:480 15px var(--h);color:var(--grey)">A105602</span></div>
+      <div class="row"><span>Store</span><span>S057 · D4</span></div>
+      <div class="row"><span>Flagged</span><span>Aug 31, 7:02am</span></div>
+      <div class="row"><span>Amount</span><span>$29.39</span></div>
+      <div class="row"><span>Cashier</span><span>E05702</span></div>
+      <div class="row"><span>Reviewed by</span><span>Store Manager · 111s</span></div>
+      <div class="row"><span>Outcome</span><span style="font-weight:500">No issue</span></div>
+    </div>
+    <div class="hero-foot">
+      <div class="who rv"><div class="g">Brightwater Market</div><div class="k">Exception review queue</div><p style="color:var(--mid)">11,563 alerts · 120 stores · 8 districts<br>Aug 31 – Oct 25, 2026 · Part A: data analysis</p></div>
+      <div class="quote rv">“Half the alerts never get looked at, and I can't tell which stores are ignoring them.”<small>Dana, Director of Loss Prevention</small></div>
+    </div>
+  </header>
+
+  <div class="wrap"><div class="kpis rv">
+    <div class="kpi"><b data-count="11563">0</b><span>alerts in 8 weeks, after removing 25 duplicates</span></div>
+    <div class="kpi"><b data-count="12.2" data-dec="1">0</b><span>alerts per store per week</span></div>
+    <div class="kpi"><b data-count="50.4" data-dec="1" data-suf="%">0</b><span>of alerts ever reviewed</span></div>
+    <div class="kpi"><b data-count="20.3" data-dec="1" data-suf="%">0</b><span>turn out real when actually read</span></div>
+  </div></div>
+
+  <!-- setup -->
+  <section class="ch wrap">
+    <div class="lead rv"><div><p class="kicker">The setup</p><h2>Every flagged transaction lands in one queue.</h2></div>
+      <p>Five rules flag register activity that could be loss. Each alert goes to the store's queue, oldest first. A manager opens it, looks at the transaction and cashier, and marks it Confirmed issue or No issue. Rules are set by the vendor and are identical for every store.</p></div>
+    <div class="panel rv" id="mixPanel"></div>
+    <div class="claims rv" style="margin-top:20px">
+      <div class="card claim"><div class="who2">Marcus, District Manager</div><blockquote>“About a dozen alerts a week each, and most of them are junk.”</blockquote></div>
+      <div class="card claim"><div class="who2">Priya, VP of Store Operations</div><blockquote>“Whatever we change can't add more time to a store manager's week.”</blockquote></div>
+    </div>
+  </section>
+
+  <!-- coverage -->
+  <section class="ch wrap">
+    <div class="lead rv"><div><p class="kicker">Coverage</p><h2>Half the queue is never opened. Two districts account for most of it.</h2></div>
+      <p>The chain reviews 50.4% of alerts. Six districts sit between 58% and 62%. D6 reviews 23% and D7 reviews 17%. Every store in those two districts is below 35%; no other store is below 46%.</p></div>
+    <div class="two">
+      <div class="panel rv"><div class="legend"><span><i style="background:var(--blue)"></i>D6 and D7</span><span><i style="background:#BFC4CA"></i>Other districts</span><span><i style="background:none;border-top:2px dashed var(--ink);border-radius:0;height:0;width:14px"></i>Chain average</span></div><div class="fig"><canvas id="cDist" role="img" aria-label="Review rate by district"></canvas></div></div>
+      <div class="panel rv"><div class="legend"><span>Each dot is one store, placed by its review rate. Hover for the store.</span></div><div id="strip" style="position:relative;height:340px"></div></div>
+    </div>
+    <div class="facts rv">
+      <div class="fact"><b>Not volume</b><span>D6 and D7 get about 12 alerts a store a week, like everyone else. Across the other stores, volume and review rate are unrelated (r = 0.08).</span></div>
+      <div class="fact"><b>Not triage</b><span>Inside D6 and D7, every alert type and every dollar band is reviewed at 19–22%. Nothing is being prioritized.</span></div>
+      <div class="fact"><b>Not a trend</b><span>Over 8 weeks D6 drifted from 18% to 26% and D7 held near 16%. No one can see it: there's no view across stores.</span></div>
+    </div>
+  </section>
+
+  <!-- signal -->
+  <section class="ch wrap">
+    <div class="lead rv"><div><p class="kicker">Signal</p><h2>One alert type cries wolf.</h2></div>
+      <p>Among alerts reviewed for more than 30 seconds, 1 in 5 is a real issue. That rate varies nine-fold by type. Price overrides are a third of the queue and confirm about 1 time in 20. Manual card entries confirm nearly half the time.</p></div>
+    <div class="panel rv" id="dotPanel"><div class="legend"><span><i style="background:var(--blue);border-radius:50%"></i>Confirmed issue</span><span><i style="border:1.5px solid #C9CDD2;border-radius:50%"></i>No issue</span><span>Out of every 20 alerts that got a real look</span></div><div id="dotRows"></div></div>
+    <div class="panel rv" style="margin-top:20px">
+      <div class="seg" role="group" aria-label="Measure"><button aria-pressed="true" data-m="share">Share of alerts</button><button aria-pressed="false" data-m="conf_share">Share of real issues</button><button aria-pressed="false" data-m="time">Share of review time</button></div>
+      <div id="shareBars"></div>
+      <p class="note">Managers spend as long on careful price-override reviews as on any other type (median 115 seconds) and still rarely confirm them. Without a receipt image or video, some override abuse may simply be unprovable, so the accurate phrase is “rarely confirmable”.</p>
+    </div>
+  </section>
+
+  <!-- quality -->
+  <section class="ch wrap">
+    <div class="lead rv"><div><p class="kicker">Review quality</p><h2>“Reviewed” isn't the same as read.</h2></div>
+      <p>The data records how long each alert was open before it was marked. Below 30 seconds, almost nothing is ever confirmed. Above 30 seconds, about 20% is, and that holds whether the review takes one minute or five. 28% of all reviews are 30 seconds or less.</p></div>
+    <div class="panel rv">
+      <div class="legend"><span><i style="background:var(--blue)"></i>At or under the cutoff</span><span><i style="background:var(--ink)"></i>Above the cutoff</span></div>
+      <div class="fig"><canvas id="cCliff" role="img" aria-label="Share confirmed by seconds open"></canvas></div>
+      <div class="slider"><label for="cut" style="font:500 15px var(--h)">Move the cutoff</label><input type="range" id="cut" min="5" max="60" step="5" value="30"><output id="cutOut">30s</output></div>
+      <div class="read">
+        <div><b id="rFs">—</b><span>of reviews at or under the cutoff</span></div>
+        <div><b id="rFc">—</b><span>of those confirmed</span></div>
+        <div><b id="rCc">—</b><span>confirmed above the cutoff</span></div>
+        <div><b id="rCov">—</b><span>of all alerts got a real look</span></div>
+      </div>
+      <p class="note" id="cutNote"></p>
+    </div>
+    <div class="facts rv">
+      <div class="fact"><b>Not smart skipping</b><span>Fast reviews are equally common on every type (26–31%), including manual card entry, the type most likely to be real.</span></div>
+      <div class="fact"><b>Not bulk clearing</b><span>Only 1.4% of fast reviews happen within five minutes of another review at the same store, the same as careful ones.</span></div>
+      <div class="fact"><b>A habit, in places</b><span>In 23 of 119 stores, most reviews are 30 seconds or less. The share has held at 27–30% every week.</span></div>
+    </div>
+  </section>
+
+  <!-- amount -->
+  <section class="ch wrap">
+    <div class="lead rv"><div><p class="kicker">A false lead</p><h2>Dollar amount is a stand-in for alert type.</h2></div>
+      <p>Across all alerts, bigger transactions look far more suspicious: 7% confirmed in the cheapest fifth, 33% in the most expensive. But risky types are also expensive ones. Within any single type, amount barely moves the rate, so sorting by dollars would mostly just sort by type.</p></div>
+    <div class="two">
+      <div class="panel rv"><h3 style="font-size:18px;margin-bottom:12px">All alerts, by dollar fifth</h3><div class="fig"><canvas id="cAmt1" role="img" aria-label="Confirm rate by dollar quintile"></canvas></div></div>
+      <div class="panel rv"><h3 style="font-size:18px;margin-bottom:12px">Within each type, low to high dollars</h3><div class="fig"><canvas id="cAmt2" role="img" aria-label="Confirm rate within type by dollar tertile"></canvas></div></div>
+    </div>
+  </section>
+
+  <!-- ruled out -->
+  <section class="ch wrap">
+    <div class="lead rv"><div><p class="kicker">Ruled out</p><h2>What made no difference.</h2></div>
+      <p>Each was tested against the data. Knowing what doesn't drive the problem narrows what does.</p></div>
+    <div class="cards rv" id="ruled"></div>
+  </section>
+
+  <!-- unseen -->
+  <section class="ch wrap">
+    <div class="lead rv"><div><p class="kicker">What goes unseen</p><h2>Roughly 1,180 real issues sit in alerts nobody opened.</h2></div>
+      <p>Unreviewed alerts look like reviewed ones: the same type mix and the same median amount ($52.89 vs $52.91). Applying each type's careful confirm rate to them gives an estimate, not a count, of what was missed. In D6 and D7, missed issues outnumber found ones about six to one.</p></div>
+    <div class="panel rv"><div class="legend"><span><i style="background:var(--ink)"></i>Confirmed, found</span><span><i style="background:repeating-linear-gradient(45deg,var(--blue) 0 3px,#AECBFA 3px 6px)"></i>Estimated missed</span></div><div class="fig"><canvas id="cMiss" role="img" aria-label="Found versus estimated missed by district"></canvas></div></div>
+    <div class="facts rv">
+      <div class="fact"><b>$472K</b><span>in unreviewed transactions, excluding price overrides. That's exposure, not confirmed loss.</span></div>
+      <div class="fact"><b>10 → 20 min</b><span>Review time per store per week today, versus reading every alert properly. Price overrides use 36% of it.</span></div>
+      <div class="fact"><b>~6 days</b><span>After about 150 hours, nothing is reviewed. Median time to review is 31 hours.</span></div>
+    </div>
+  </section>
+
+  <!-- claims -->
+  <section class="ch wrap">
+    <div class="lead rv"><div><p class="kicker">The claims, checked</p><h2>What the data says to each person in the room.</h2></div><p>Each stakeholder's statement, tested against the 8 weeks of data.</p></div>
+    <div class="claims rv" id="claims"></div>
+  </section>
+
+  <!-- cleaning -->
+  <section class="ch wrap">
+    <div class="lead rv"><div><p class="kicker">Before any of this</p><h2>How the data was cleaned.</h2></div><p>Like real data, the file wasn't perfectly clean. Every fix is written down so the numbers can be traced.</p></div>
+    <div class="cards rv" id="clean"></div>
+  </section>
+</section>
+
+<!-- ================= ANALYSIS ================= -->
+<section id="analysis" role="tabpanel" aria-labelledby="t-analysis" hidden>
+  <header class="wrap" style="padding-top:190px">
+    <h1 class="mega" style="text-align:left;font-size:clamp(56px,9vw,130px)"><span class="ln"><span>Data walkthrough</span></span></h1>
+    <div class="lead" style="margin:30px 0 0"><p class="kicker" style="margin:0">How I got there: the columns, the hypotheses, a live dashboard over all 11,563 alerts, and every assumption I tried to break.</p><p style="color:var(--mid)">Python and pandas, run end to end in Google Colab. Each notebook step states a question, shows commented code, and summarizes both what the code does and what the output means.</p></div>
+  </header>
+  <div class="sub"><div class="wrap scroll">
+    <a href="#a-columns">Columns</a><a href="#a-hyp">Hypotheses</a><a href="#a-dash">Live dashboard</a><a href="#a-stress">Stress tests</a><a href="#a-verdicts">Verdicts</a>
+  </div></div>
+
+  <section class="ch wrap" id="a-columns" style="padding-top:80px">
+    <div class="lead rv"><div><p class="kicker">Dataset</p><h2>Every column, and whether it matters.</h2></div><p>Alerts sheet: one row per flagged transaction, 12 columns. Stores sheet: store, district, format, opening date.</p></div>
+    <div class="panel rv"><table class="stack" id="colTable"><thead><tr><th>Column</th><th>What it is</th><th>Matters?</th><th>Why</th></tr></thead><tbody></tbody></table></div>
+  </section>
+
+  <section class="ch wrap" id="a-hyp">
+    <div class="lead rv"><div><p class="kicker">Before looking</p><h2>Fourteen hypotheses to test.</h2></div><p>Written from the stakeholder quotes and a first pass over the data. Verdicts are further down, after the evidence.</p></div>
+    <ol class="hyps rv" id="hypList" style="padding:0;margin:0"></ol>
+  </section>
+
+
+  <section class="ch wrap" id="a-dash">
+    <div class="lead rv"><div><p class="kicker">Explore it yourself</p><h2>Live dashboard over every alert.</h2></div><p>All numbers below are computed in your browser from the 11,563 cleaned alerts. Filter by district, alert type or store format, and move the review-time cutoff.</p></div>
+    <div class="panel rv">
+      <div class="filters">
+        <label>District<div class="dchips" id="fDist"></div></label>
+        <label for="fType">Alert type<select id="fType"><option value="">All types</option></select></label>
+        <label for="fFmt">Store format<select id="fFmt"><option value="">All formats</option><option>Neighborhood</option><option>Supercenter</option></select></label>
+        <label for="fCut">Careful-review cutoff: <span id="fCutOut">30s</span><input type="range" id="fCut" min="5" max="60" step="5" value="30" style="accent-color:var(--blue);height:44px;min-width:200px"></label>
+      </div>
+      <div class="tiles" id="tiles"></div>
+      <div class="dgrid">
+        <div class="panel"><h3>Review rate by district</h3><p>Selected districts in blue.</p><div class="fig"><canvas id="dDist" role="img" aria-label="Review rate by district, filtered"></canvas></div></div>
+        <div class="panel"><h3>How often each type is real</h3><p>Confirm rate among reviews above the cutoff.</p><div class="fig"><canvas id="dType" role="img" aria-label="Careful confirm rate by type"></canvas></div></div>
+        <div class="panel"><h3>Week by week</h3><p>Review rate and fast-review share, filtered.</p><div class="fig"><canvas id="dWeek" role="img" aria-label="Weekly review rate and fast share"></canvas></div></div>
+        <div class="panel"><h3>Every store</h3><p>Alerts per week against review rate. Blue: most reviews under the cutoff.</p><div class="fig"><canvas id="dStore" role="img" aria-label="Stores: alerts per week vs review rate"></canvas></div></div>
+        <div class="panel"><h3>Confirm rate by seconds open</h3><p>Where the cutoff sits in the distribution.</p><div class="fig"><canvas id="dSec" role="img" aria-label="Confirm rate by seconds open"></canvas></div></div>
+        <div class="panel"><h3>Hours from alert to review</h3><p>Nothing is reviewed after about 6 days.</p><div class="fig"><canvas id="dLag" role="img" aria-label="Hours to review distribution"></canvas></div></div>
+      </div>
+      <p class="note">Estimated missed issues apply the chain-wide careful confirm rate for each type to the unreviewed alerts in the current filter.</p>
+    </div>
+  </section>
+
+  <section class="ch wrap" id="a-stress">
+    <div class="lead rv"><div><p class="kicker">Trying to break it</p><h2>Every assumption, and the attempt to debunk it.</h2></div><p>If an assumption survives a direct attempt to disprove it, the finding stands on firmer ground. Where one bent, the wording changed.</p></div>
+    <div class="panel rv"><div class="seg" role="group" aria-label="30 second test"><span style="padding:10px 12px;font:500 14px var(--h)">The 30-second test:</span></div>
+      <table class="stack" id="test30"><thead><tr><th>Check</th><th>Result</th><th>What it means</th></tr></thead><tbody></tbody></table></div>
+    <div class="panel rv" style="margin-top:20px"><table class="stack" id="stressT"><thead><tr><th>Assumption</th><th>How I tried to break it</th><th>Result</th><th>Verdict</th></tr></thead><tbody></tbody></table></div>
+  </section>
+
+  <section class="ch wrap" id="a-verdicts">
+    <div class="lead rv"><div><p class="kicker">After the evidence</p><h2>Which hypotheses held.</h2></div><p>Five of fourteen hold or lean true; nine are rejected or inconclusive.</p></div>
+    <div class="panel rv"><table class="stack" id="verdT"><thead><tr><th>#</th><th>Hypothesis</th><th>Verdict</th><th>Evidence</th></tr></thead><tbody></tbody></table></div>
+  </section>
+
+</section>
+
+<section id="colab" role="tabpanel" aria-labelledby="t-colab" hidden>
+  <section class="ch wrap" id="a-nb" style="padding-top:190px">
+    <div class="lead rv"><div><p class="kicker">Colab</p><h2>The notebook, step by step.</h2></div><p>The executed notebook, rendered here so you can scroll every cell and output. Use the steps on the left to jump. For the live version, open it in Colab.</p></div>
+    <div class="browser rv">
+      <div class="bbar"><div class="tl" aria-hidden="true"><i></i><i></i><i></i></div><div class="url">colab.research.google.com/drive/1Le6U3jS1MwIBLvijbeJt_8jJW6VUnOab</div><a href="https://colab.research.google.com/drive/1Le6U3jS1MwIBLvijbeJt_8jJW6VUnOab?usp=sharing" target="_blank" rel="noopener">Open in Colab</a></div>
+      <div class="nbwrap"><nav class="toc" id="toc" aria-label="Notebook steps" data-lenis-prevent></nav><div class="nb" id="nb" data-lenis-prevent tabindex="0" aria-label="Notebook cells"><p style="color:var(--grey)">Loading notebook…</p></div></div>
+    </div>
+  </section>
+</section>
+
+
+<!-- ================= PROBLEM (PART B) ================= -->
+<section id="problem" role="tabpanel" aria-labelledby="t-problem" hidden>
+  <header class="wrap" style="padding-top:140px">
+    <h1 class="mega" style="text-align:left;font-size:clamp(56px,9vw,130px)"><span class="ln"><span>Problem</span></span><span class="ln"><span>definition</span></span></h1>
+    <div class="lead" style="margin:30px 0 0"><p class="kicker" style="margin:0">Part B: how I went from twelve data points to one problem worth a sprint, in four parts.</p><p style="color:var(--mid)">The core issues the data proves, how I chose between them, the problem I landed on, and whether it's worth a sprint.</p></div>
+  </header>
+  <div class="sub"><div class="wrap scroll"><a href="#b-list">1 · Core issues</a><a href="#b-success">2 · Prioritization</a><a href="#b-define">3 · Problem statement</a><a href="#b-flat">4 · Worth solving?</a></div></div>
+
+  <section class="ch wrap" id="b-list" style="padding-top:80px">
+    <div class="lead rv"><div><p class="kicker">1 · The core issues</p><h2>I started with only what the data proves.</h2></div>
+      <p>A problem made this list only if a number from Part A backs it. Everything I believed but couldn't prove went on a separate list, labelled as an assumption. That keeps opinions from sneaking in as facts.</p></div>
+    <div class="panel rv"><table class="stack" id="bProven"><thead><tr><th>#</th><th>Problem, in plain words</th><th>The number behind it</th><th>Group</th></tr></thead><tbody></tbody></table></div>
+    <div class="cards rv" style="margin-top:20px" id="bAssume"></div>
+  </section>
+
+  <section class="ch wrap" id="b-group">
+    <div class="lead rv"><div><p class="kicker">1 · The core issues, grouped</p><h2>Then I separated symptoms from causes.</h2></div>
+      <p>“Half the alerts are unreviewed” is what everyone sees, but it's a symptom. Grouping by cause stops the same thing being fixed three times. Select a group to see which problems sit under it.</p></div>
+    <div class="panel rv">
+      <div class="tree">
+        <div class="tnode goal"><b>Goal: real issues get caught</b><span>What Brightwater pays Agilence for</span></div>
+        <div class="tline"></div>
+        <div class="tnode sym"><b>Symptom: ~1,180 real issues unseen in 8 weeks</b><span>Problems 1, 8, 10, 11</span></div>
+        <div class="tline"></div>
+        <div class="tgroups" role="group" aria-label="Cause groups">
+          <button class="tnode grp" data-g="A" aria-pressed="false"><b>A · The queue doesn't know what matters</b><span>Problems 4, 5, 9, 12 · the queue's design</span></button>
+          <button class="tnode grp" data-g="B" aria-pressed="false"><b>B · Reviewed isn't read</b><span>Problems 6, 7, 8 · a habit</span></button>
+          <button class="tnode grp" data-g="C" aria-pressed="false"><b>C · Nobody sees who isn't looking</b><span>Problems 2, 3 · oversight</span></button>
+        </div>
+      </div>
+      <p class="note" id="gNote">A probably feeds B: when most alarms are false, people stop reading them. The link in the data is weak (stores with more price overrides click through slightly more, r = 0.26), so I say “probably”.</p>
+    </div>
+  </section>
+
+  <section class="ch wrap" id="b-success">
+    <div class="lead rv"><div><p class="kicker">2 · Prioritization method</p><h2>Before choosing, I decided what winning means.</h2></div>
+      <p>If success isn't fixed first, any framework just ranks whatever I already like. One sentence had to hold all four people.</p></div>
+    <div class="panel rv"><p class="bigq">More real issues caught for each minute a manager spends, without adding minutes, measurable within a sprint or two.</p>
+      <div class="facts" style="margin-top:8px"><div class="fact"><b>Real issues caught</b><span>Dana's and Marcus's outcome</span></div><div class="fact"><b>No added minutes</b><span>Priya's rule</span></div><div class="fact"><b>Measurable soon</b><span>Engineering's “how will we know it's done?”</span></div></div></div>
+  </section>
+
+  <section class="ch wrap" id="b-rank">
+    <div class="lead rv"><div><p class="kicker">2 · Hard constraints first, then a weighted score</p><h2>Knock out first, then score.</h2></div>
+      <p>Priya's and Engineering's rules aren't preferences, they're pass or fail. So anything that breaks them is out before scoring starts. The usual frameworks don't do that.</p></div>
+    <div class="cards rv" id="bWhy"></div>
+    <div class="panel rv" style="margin-top:20px"><h3 style="font-size:20px;margin-bottom:6px">The weights come from the success sentence</h3><p style="color:var(--mid);font-size:15px;margin-bottom:14px">Impact on real issues caught 35% · Reach 20% · Confidence in the evidence 20% · Measurable after release 15% · Helps other problems 10%. Each scored 1 to 5.</p><div class="scroll"><table id="bRank"><thead><tr><th>Group</th><th>Hard constraints</th><th class="n">Impact</th><th class="n">Reach</th><th class="n">Confidence</th><th class="n">Measurable</th><th class="n">Helps others</th><th class="n">Score</th><th>Result</th></tr></thead><tbody></tbody></table></div></div>
+  </section>
+
+  <section class="ch wrap" id="b-define">
+    <div class="lead rv"><div><p class="kicker">3 · The problem statement</p><h2>One problem, seen from two seats.</h2></div>
+      <p>I stopped describing it as “alerts aren't reviewed” and described what's actually lost. Groups A and C turned out to be the same problem: the store manager's queue and Dana's oversight both lack a sense of risk.</p></div>
+    <div class="panel rv"><p class="bigq">Because the review system treats every alert as equally important, store managers can't tell which alerts are likely to be real, and loss-prevention leaders can't see which stores are leaving them unread, so an estimated 1,180 real issues went unseen in 8 weeks.</p></div>
+    <div class="claims rv" style="margin-top:20px" id="bWho"></div>
+    <div class="panel rv" style="margin-top:20px">
+      <h3 style="font-size:20px;margin-bottom:6px">Two numbers everyone shares</h3>
+      <p style="color:var(--mid);font-size:15px;margin-bottom:16px">High-risk alerts (manual card entries and no-receipt refunds) reviewed at all, and reviewed on time, within 48 hours of being flagged. Reviews of 30 seconds or less are shown alongside, not subtracted.</p>
+      <div class="read"><div><b>31.5%</b><span>on time, chain today (50.7% reviewed)</span></div><div><b>37.8%</b><span>on time outside D6 and D7</span></div><div><b style="color:var(--blue)">11.8%</b><span>on time in D6 and D7 (19.3% reviewed)</span></div><div><b>50.4%</b><span>what “review rate” claims</span></div></div></div>
+    </div>
+  </section>
+
+  <section class="ch wrap" id="b-flat">
+    <div class="lead rv"><div><p class="kicker">4 · Is it worth solving?</p><h2>A flat review rate is the problem, not a reason to dismiss it.</h2></div>
+      <p>Every alert type is reviewed about half the time. My first question was: if the rate is the same for every type, why would ranking matter? The answer is in the gap between the two bars. If attention followed risk, the blue bars would fall as the black ones fall. They don't.</p></div>
+    <div class="panel rv"><div class="legend"><span><i style="background:var(--ink)"></i>How often it's real (reviews over 30s)</span><span><i style="background:var(--blue)"></i>How often it's reviewed</span></div><div class="fig"><canvas id="cFlat" role="img" aria-label="Real rate versus review rate by alert type"></canvas></div>
+      <p class="note">What I don't know: how managers actually choose what to open. What the data does show: whatever they do, the alerts they review are no riskier than the ones they skip (type mix within 1 point).</p></div>
+    <div class="panel rv" style="margin-top:20px">
+      <h3 style="font-size:20px;margin-bottom:6px">One typical store, one week: 12 alerts</h3>
+      <p style="color:var(--mid);font-size:15px">Same manager, same number of reviews, same minutes. Only the order changes. Move the slider to change how many alerts the manager gets through.</p>
+      <div class="slider"><label for="kRev" style="font:500 15px var(--h)">Reviews this week</label><input type="range" id="kRev" min="1" max="12" step="1" value="6"><output id="kOut">6</output></div>
+      <div class="read" style="grid-template-columns:repeat(3,minmax(0,1fr))">
+        <div><b id="kToday">—</b><span>real issues expected today (blind to type)</span></div>
+        <div><b id="kRank" style="color:var(--blue)">—</b><span>real issues expected, riskiest first</span></div>
+        <div><b id="kLift">—</b><span>more found, with zero extra time</span></div>
+      </div>
+      <p class="note" id="kNote"></p>
+    </div>
+  </section>
+
+  <section class="ch wrap" id="b-stress">
+    <div class="lead rv"><div><p class="kicker">4 · Is it worth solving? The stress test</p><h2>I tried to talk myself out of it.</h2></div><p>Each challenge is one a panel would raise. Where the answer is weak, I say so.</p></div>
+    <div class="panel rv"><table class="stack" id="bStress"><thead><tr><th>Challenge</th><th>What I found</th><th>Holds?</th></tr></thead><tbody></tbody></table></div>
+  </section>
+
+  <section class="ch wrap" id="b-out">
+    <div class="lead rv"><div><p class="kicker">4 · Is it worth solving? What I left out</p><h2>What I chose not to solve, and what that costs.</h2></div><p>Saying no is part of the answer. Each of these is a real problem; none is the first one.</p></div>
+    <div class="panel rv"><table class="stack" id="bOut"><thead><tr><th>Left out</th><th>Why not first</th><th>Cost I accept</th></tr></thead><tbody></tbody></table></div>
+  </section>
+</section>
+
+<!-- ================= SOLUTION (PART C) ================= -->
+<section id="solution" role="tabpanel" aria-labelledby="t-solution" hidden>
+  <header class="wrap" style="padding-top:140px">
+    <h1 class="mega" style="text-align:left;font-size:clamp(56px,9vw,130px)"><span class="ln"><span>Solution</span></span></h1>
+    <div class="lead" style="margin:30px 0 0"><p class="kicker" style="margin:0">Part C: from fifteen ideas to one feature Engineering can build in a sprint, judged against what makes Agilence grow.</p></div>
+  </header>
+  <div class="sub"><div class="wrap scroll">
+    <a href="#c-success">Success for Agilence</a><a href="#c-wide">1 · Go wide</a><a href="#c-narrow">2 · Narrow</a><a href="#c-time">3 · Time boxes</a><a href="#c-assume">4 · Assumptions</a><a href="#c-define">The solution</a>
+  </div></div>
+
+  <section class="ch wrap" id="c-success" style="padding-top:80px">
+    <div class="lead rv"><div><p class="kicker">North star</p><h2>What success means for Agilence.</h2></div></div>
+    <div class="cards rv" id="cNorth"></div>
+    <div class="panel rv" style="margin-top:20px"><p class="bigq" style="font-size:clamp(22px,2.6vw,32px)">Every location should be able to prove it’s catching real issues.</p>
+      <div class="facts" style="margin-top:8px"><div class="fact"><b>Catch more</b><span>More confirmed issues per store: the ROI story</span></div><div class="fact"><b>Make it visible</b><span>The buyer can see coverage: the renewal story</span></div><div class="fact"><b>Fit Brightwater</b><span>Built from Brightwater's own alert outcomes</span></div></div></div>
+  </section>
+
+  <section class="ch wrap" id="c-wide">
+    <div class="lead rv"><div><p class="kicker">1 · Go wide</p><h2>Fifteen ideas before judging any.</h2></div>
+      <p>Each idea hangs under one of the three needs from the problem definition, so every idea traces back to evidence. Judging the first idea in isolation turns into a yes-or-no debate; comparing many makes the trade-offs visible.</p></div>
+    <div class="panel rv">
+      <div class="tree">
+        <div class="tnode goal"><b>Outcome: more real issues caught per manager-minute</b><span>With no added time</span></div>
+        <div class="tline"></div>
+        <div class="tgroups" id="cTree"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ch wrap" id="c-narrow">
+    <div class="lead rv"><div><p class="kicker">2 · Narrow · Filter 1</p><h2>Knock out what breaks a hard rule.</h2></div>
+      <p>The same pass-or-fail rules as the problem phase: no added manager time, buildable in one sprint, and no new risk to the buyer.</p></div>
+    <div class="panel rv"><table class="stack" id="cKnock"><thead><tr><th>Idea</th><th>Out because</th><th>Rule it breaks</th></tr></thead><tbody></tbody></table></div>
+
+    <div class="lead rv" style="margin-top:90px"><div><p class="kicker">2 · Narrow · Filter 2</p><h2>Impact against effort.</h2></div>
+      <p>The top-left corner, high impact for low effort, is where a one-sprint feature lives. Knocked-out ideas stay on the chart in grey for reference.</p></div>
+    <div class="panel rv"><div id="cMatrix" style="max-width:780px;margin:0 auto"></div></div>
+
+    <div class="lead rv" style="margin-top:90px"><div><p class="kicker">2 · Narrow · Filter 3</p><h2>Does it serve everyone in the room?</h2></div>
+      <p>No single idea covers all five interests. Three together do: tiers, labels and the coverage number. The daily top-five is a weaker version of tiers, so it drops out.</p></div>
+    <div class="panel rv"><div class="scroll"><table id="cServe"><thead><tr><th>Idea</th><th>Marcus · less junk</th><th>Dana · sees coverage</th><th>Priya · no added time</th><th>Engineering · one sprint</th><th>Agilence · provable ROI</th></tr></thead><tbody></tbody></table></div></div>
+
+    <div class="lead rv" style="margin-top:90px"><div><p class="kicker">2 · Narrow · A judgement call</p><h2>Three tiers, not a strict ranking.</h2></div>
+      <p>Before committing, I checked whether risk by type is stable. Manual card entry was the riskiest type every one of the 8 weeks, and price override the safest every week. The three types in between swapped places. A strict 1-to-5 order would wobble; three tiers hold, and they're easier to explain to a store manager.</p></div>
+    <div class="panel rv"><div class="legend" id="cStabLeg"></div><div class="fig"><canvas id="cStab" role="img" aria-label="Weekly confirm rate by alert type"></canvas></div>
+      <div class="read" style="grid-template-columns:repeat(3,minmax(0,1fr))"><div><b>High</b><span>Manual card entry, no-receipt refund</span></div><div><b>Medium</b><span>Post-void, employee discount</span></div><div><b>Low</b><span>Price override</span></div></div></div>
+  </section>
+
+  <section class="ch wrap" id="c-time">
+    <div class="lead rv"><div><p class="kicker">3 · Time boxes</p><h2>What would I build with 2 days, 2 weeks, or 2 quarters?</h2></div>
+      <p>Shrinking the time forces a split between the core of the problem and the nice-to-haves. The 2-week answer is the sprint; the 2-quarter answer is where it leads.</p></div>
+    <div class="panel rv"><table class="stack" id="cTime"><thead><tr><th>Time box</th><th>What I'd build</th><th>Verdict</th></tr></thead><tbody></tbody></table>
+      <p class="note">The path also fits Agilence's AI direction: rules, then risk tiers learned from Brightwater's own outcomes, then a per-alert model. Each step generates the data the next one needs.</p></div>
+  </section>
+
+  <section class="ch wrap" id="c-assume">
+    <div class="lead rv"><div><p class="kicker">4 · Assumptions</p><h2>What must be true, and how I'd know within a sprint.</h2></div>
+      <p>Instead of debating whether the idea is good, I broke it into the beliefs it rests on and the fastest check for each.</p></div>
+    <div class="panel rv"><table class="stack" id="cAssume"><thead><tr><th>What must be true</th><th>Fastest check</th><th>Status</th></tr></thead><tbody></tbody></table></div>
+  </section>
+
+  <section class="ch wrap" id="c-define">
+    <div class="lead rv"><div><p class="kicker">The solution</p><h2>What to build, and why.</h2></div><p>One sentence, then the parts.</p></div>
+    <div class="panel rv"><p class="bigq">Build a risk-first review queue: sort every store's alerts into “review first”, medium and lower-risk tiers learned from Brightwater's own outcomes, show managers why each alert is where it is, and give the LP director a per-store view of how many high-risk alerts are reviewed, and how many on time.</p></div>
+    <div class="two rv" style="margin-top:20px">
+      <div class="panel"><h3 style="font-size:18px;margin-bottom:12px">Today: oldest first, every alert alike</h3><div id="qBefore"></div></div>
+      <div class="panel"><h3 style="font-size:18px;margin-bottom:12px">Risk-first: same alerts, same time</h3><div id="qAfter"></div></div>
+    </div>
+    <div class="panel rv" style="margin-top:20px"><table class="stack" id="cParts"><thead><tr><th>Part</th><th>What it does</th><th>Release</th></tr></thead><tbody></tbody></table></div>
+    <div class="claims rv" style="margin-top:20px" id="cWhy"></div>
+    <div class="panel rv" style="margin-top:20px"><h3 style="font-size:20px;margin-bottom:6px">How I’d know it worked</h3>
+      <p style="color:var(--mid);font-size:15px;margin-bottom:14px">A 30-store pilot that includes D6/D7 stores, measured 4 weeks after release, each store against its own baseline. Primary measure: on-time %.</p>
+      <table class="stack" id="cSucc"><thead><tr><th>Measure</th><th>Baseline</th><th>Target</th></tr></thead><tbody>
+        <tr class="hl"><td style="font-weight:500">Primary: high-risk alerts reviewed on time (within 48h)</td><td>31.5% (D6/D7: 11.8%)</td><td>40% or more</td></tr>
+        <tr><td style="font-weight:500">High-risk alerts reviewed at all</td><td>50.7% (D6/D7: 19.3%)</td><td>65% or more (D6/D7: 30% or more)</td></tr>
+        <tr><td style="font-weight:500">Confirmed issues per store-week, excl. price overrides (directional)</td><td>0.84</td><td>+20%</td></tr>
+        <tr><td style="font-weight:500">Guardrails: review minutes per store-week; high-risk reviews of 30 seconds or less</td><td>~10 min; 28.2%</td><td>No increase</td></tr>
+        <tr><td style="font-weight:500">Guardrail: confirmed price overrides per week</td><td>9.1</td><td>Tracked weekly</td></tr>
+      </tbody></table>
+      <p class="note"><b>The tradeoff I accept:</b> price overrides get reviewed later. In 8 weeks they held 73 confirmed issues, $1.9K or 1.6% of confirmed dollars, so I track them weekly rather than ignore them.</p>
+      <p class="note">If each store-week’s reviews went to Review first alerts first, reviewed-at-all would reach about 86% chain-wide: about 98% elsewhere, but only about 51% in D6/D7, which do about 2.3 reviews per store-week against 4.0 Review first arrivals. The targets sit about halfway: 65% toward an 86% reviewed ceiling, 40% toward a 53% on-time ceiling. Reordering helps D6/D7 least; their gap is volume, which needs management action.</p></div>
+  </section>
+</section>
+</main>
+<footer class="wrap">Brightwater Market is a fictional company; the dataset was provided by Agilence for this exercise. Analysis by Tanvish Tuplondhe · Agilence APM take-home, Parts A–C · November 2026.</footer>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/vanta@0.5.24/dist/vanta.net.min.js"></script>
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script>
+{
+const D = {"districts": [{"d": "D1", "n": 1492, "stores": 15, "rr": 58.3, "fast": 28.3, "cc": 20.5, "found": 129, "missed": 129}, {"d": "D2", "n": 1441, "stores": 15, "rr": 61.8, "fast": 31.8, "cc": 17.4, "found": 111, "missed": 110}, {"d": "D3", "n": 1554, "stores": 15, "rr": 60.9, "fast": 23.7, "cc": 22.1, "found": 162, "missed": 130}, {"d": "D4", "n": 1410, "stores": 15, "rr": 60.8, "fast": 30.2, "cc": 21.2, "found": 132, "missed": 115}, {"d": "D5", "n": 1356, "stores": 15, "rr": 59.9, "fast": 21.2, "cc": 18.9, "found": 122, "missed": 108}, {"d": "D6", "n": 1461, "stores": 15, "rr": 22.6, "fast": 21.8, "cc": 19.0, "found": 50, "missed": 234}, {"d": "D7", "n": 1329, "stores": 15, "rr": 16.9, "fast": 36.6, "cc": 18.3, "found": 26, "missed": 232}, {"d": "D8", "n": 1394, "stores": 13, "rr": 60.8, "fast": 33.3, "cc": 23.1, "found": 134, "missed": 108}, {"d": "Unassigned", "n": 126, "stores": 2, "rr": 35.7, "fast": 8.9, "cc": 14.6, "found": 6, "missed": 18}], "stores": [{"s": "S001", "d": "D1", "f": "Neighborhood", "pw": 9.5, "rr": 56.6, "fast": 9.3}, {"s": "S002", "d": "D1", "f": "Neighborhood", "pw": 9.0, "rr": 66.7, "fast": 8.3}, {"s": "S003", "d": "D1", "f": "Neighborhood", "pw": 9.1, "rr": 52.1, "fast": 10.5}, {"s": "S004", "d": "D1", "f": "Supercenter", "pw": 13.5, "rr": 60.2, "fast": 23.1}, {"s": "S005", "d": "D1", "f": "Neighborhood", "pw": 13.0, "rr": 51.9, "fast": 14.8}, {"s": "S006", "d": "D1", "f": "Neighborhood", "pw": 9.8, "rr": 55.1, "fast": 25.6}, {"s": "S007", "d": "D1", "f": "Supercenter", "pw": 16.9, "rr": 62.2, "fast": 15.5}, {"s": "S008", "d": "D1", "f": "Neighborhood", "pw": 13.2, "rr": 59.4, "fast": 65.1}, {"s": "S009", "d": "D1", "f": "Neighborhood", "pw": 13.6, "rr": 56.9, "fast": 17.7}, {"s": "S010", "d": "D1", "f": "Supercenter", "pw": 10.6, "rr": 58.8, "fast": 20.0}, {"s": "S011", "d": "D1", "f": "Neighborhood", "pw": 15.5, "rr": 57.3, "fast": 71.8}, {"s": "S012", "d": "D1", "f": "Supercenter", "pw": 14.6, "rr": 59.0, "fast": 13.0}, {"s": "S013", "d": "D1", "f": "Neighborhood", "pw": 10.2, "rr": 59.8, "fast": 24.5}, {"s": "S014", "d": "D1", "f": "Neighborhood", "pw": 13.9, "rr": 53.2, "fast": 11.9}, {"s": "S015", "d": "D1", "f": "Neighborhood", "pw": 14.0, "rr": 64.3, "fast": 63.9}, {"s": "S016", "d": "D2", "f": "Neighborhood", "pw": 7.0, "rr": 60.7, "fast": 8.8}, {"s": "S017", "d": "D2", "f": "Neighborhood", "pw": 15.5, "rr": 62.1, "fast": 76.6}, {"s": "S018", "d": "D2", "f": "Neighborhood", "pw": 11.8, "rr": 64.9, "fast": 65.6}, {"s": "S019", "d": "D2", "f": "Neighborhood", "pw": 8.1, "rr": 60.0, "fast": 12.8}, {"s": "S020", "d": "D2", "f": "Neighborhood", "pw": 19.1, "rr": 60.1, "fast": 12.0}, {"s": "S021", "d": "D2", "f": "Supercenter", "pw": 12.4, "rr": 64.6, "fast": 18.8}, {"s": "S022", "d": "D2", "f": "Neighborhood", "pw": 13.4, "rr": 64.5, "fast": 63.8}, {"s": "S023", "d": "D2", "f": "Neighborhood", "pw": 14.9, "rr": 51.3, "fast": 19.7}, {"s": "S024", "d": "D2", "f": "Supercenter", "pw": 7.5, "rr": 56.7, "fast": 14.7}, {"s": "S025", "d": "D2", "f": "Neighborhood", "pw": 11.0, "rr": 60.2, "fast": 17.0}, {"s": "S026", "d": "D2", "f": "Neighborhood", "pw": 16.9, "rr": 69.6, "fast": 13.8}, {"s": "S027", "d": "D2", "f": "Supercenter", "pw": 10.5, "rr": 66.7, "fast": 21.4}, {"s": "S028", "d": "D2", "f": "Supercenter", "pw": 11.1, "rr": 64.0, "fast": 73.7}, {"s": "S029", "d": "D2", "f": "Supercenter", "pw": 9.2, "rr": 67.6, "fast": 18.0}, {"s": "S030", "d": "D2", "f": "Neighborhood", "pw": 11.8, "rr": 53.2, "fast": 14.0}, {"s": "S031", "d": "D3", "f": "Supercenter", "pw": 19.1, "rr": 61.4, "fast": 21.3}, {"s": "S032", "d": "D3", "f": "Supercenter", "pw": 9.2, "rr": 73.0, "fast": 66.7}, {"s": "S033", "d": "D3", "f": "Neighborhood", "pw": 12.8, "rr": 59.8, "fast": 14.8}, {"s": "S034", "d": "D3", "f": "Neighborhood", "pw": 13.8, "rr": 64.5, "fast": 11.3}, {"s": "S035", "d": "D3", "f": "Neighborhood", "pw": 10.6, "rr": 65.9, "fast": 21.4}, {"s": "S036", "d": "D3", "f": "Neighborhood", "pw": 13.8, "rr": 61.8, "fast": 54.4}, {"s": "S037", "d": "D3", "f": "Supercenter", "pw": 8.1, "rr": 56.9, "fast": 67.6}, {"s": "S038", "d": "D3", "f": "Neighborhood", "pw": 10.6, "rr": 56.5, "fast": 12.5}, {"s": "S039", "d": "D3", "f": "Neighborhood", "pw": 14.4, "rr": 58.3, "fast": 4.5}, {"s": "S040", "d": "D3", "f": "Neighborhood", "pw": 10.6, "rr": 58.8, "fast": 12.0}, {"s": "S041", "d": "D3", "f": "Neighborhood", "pw": 16.5, "rr": 55.3, "fast": 20.5}, {"s": "S042", "d": "D3", "f": "Supercenter", "pw": 13.5, "rr": 66.7, "fast": 23.6}, {"s": "S043", "d": "D3", "f": "Neighborhood", "pw": 11.2, "rr": 55.6, "fast": 20.0}, {"s": "S044", "d": "D3", "f": "Supercenter", "pw": 13.9, "rr": 64.0, "fast": 14.1}, {"s": "S045", "d": "D3", "f": "Neighborhood", "pw": 16.1, "rr": 58.1, "fast": 13.3}, {"s": "S046", "d": "D4", "f": "Supercenter", "pw": 8.0, "rr": 56.2, "fast": 19.4}, {"s": "S047", "d": "D4", "f": "Supercenter", "pw": 10.6, "rr": 55.3, "fast": 12.8}, {"s": "S048", "d": "D4", "f": "Neighborhood", "pw": 9.9, "rr": 65.8, "fast": 11.5}, {"s": "S049", "d": "D4", "f": "Neighborhood", "pw": 10.4, "rr": 62.7, "fast": 15.4}, {"s": "S050", "d": "D4", "f": "Supercenter", "pw": 12.9, "rr": 56.3, "fast": 17.2}, {"s": "S051", "d": "D4", "f": "Supercenter", "pw": 12.4, "rr": 62.6, "fast": 71.0}, {"s": "S052", "d": "D4", "f": "Supercenter", "pw": 7.6, "rr": 63.9, "fast": 64.1}, {"s": "S053", "d": "D4", "f": "Neighborhood", "pw": 13.4, "rr": 69.2, "fast": 16.2}, {"s": "S054", "d": "D4", "f": "Neighborhood", "pw": 10.0, "rr": 46.2, "fast": 21.6}, {"s": "S055", "d": "D4", "f": "Neighborhood", "pw": 18.2, "rr": 62.3, "fast": 17.6}, {"s": "S056", "d": "D4", "f": "Supercenter", "pw": 17.9, "rr": 58.7, "fast": 67.9}, {"s": "S057", "d": "D4", "f": "Supercenter", "pw": 9.8, "rr": 62.8, "fast": 16.3}, {"s": "S058", "d": "D4", "f": "Neighborhood", "pw": 11.5, "rr": 55.4, "fast": 60.8}, {"s": "S059", "d": "D4", "f": "Supercenter", "pw": 13.0, "rr": 62.5, "fast": 18.5}, {"s": "S060", "d": "D4", "f": "Neighborhood", "pw": 10.8, "rr": 69.8, "fast": 15.0}, {"s": "S061", "d": "D5", "f": "Supercenter", "pw": 12.1, "rr": 62.9, "fast": 14.8}, {"s": "S062", "d": "D5", "f": "Neighborhood", "pw": 16.1, "rr": 62.8, "fast": 12.3}, {"s": "S063", "d": "D5", "f": "Neighborhood", "pw": 15.2, "rr": 59.0, "fast": 15.3}, {"s": "S064", "d": "D5", "f": "Supercenter", "pw": 9.1, "rr": 64.4, "fast": 63.8}, {"s": "S065", "d": "D5", "f": "Supercenter", "pw": 11.2, "rr": 61.1, "fast": 16.4}, {"s": "S066", "d": "D5", "f": "Neighborhood", "pw": 8.5, "rr": 58.8, "fast": 15.0}, {"s": "S067", "d": "D5", "f": "Neighborhood", "pw": 9.2, "rr": 62.2, "fast": 15.2}, {"s": "S068", "d": "D5", "f": "Neighborhood", "pw": 5.2, "rr": 52.4, "fast": 18.2}, {"s": "S069", "d": "D5", "f": "Supercenter", "pw": 10.8, "rr": 62.8, "fast": 13.0}, {"s": "S070", "d": "D5", "f": "Neighborhood", "pw": 9.4, "rr": 57.3, "fast": 18.6}, {"s": "S071", "d": "D5", "f": "Neighborhood", "pw": 9.9, "rr": 54.4, "fast": 67.4}, {"s": "S072", "d": "D5", "f": "Neighborhood", "pw": 11.9, "rr": 57.9, "fast": 14.5}, {"s": "S073", "d": "D5", "f": "Neighborhood", "pw": 11.0, "rr": 50.0, "fast": 18.2}, {"s": "S074", "d": "D5", "f": "Neighborhood", "pw": 13.0, "rr": 66.3, "fast": 11.6}, {"s": "S075", "d": "D5", "f": "Supercenter", "pw": 16.8, "rr": 59.7, "fast": 22.5}, {"s": "S076", "d": "D6", "f": "Neighborhood", "pw": 14.6, "rr": 23.1, "fast": 11.1}, {"s": "S077", "d": "D6", "f": "Neighborhood", "pw": 10.5, "rr": 19.0, "fast": 31.2}, {"s": "S078", "d": "D6", "f": "Supercenter", "pw": 10.4, "rr": 18.1, "fast": 33.3}, {"s": "S079", "d": "D6", "f": "Neighborhood", "pw": 8.4, "rr": 16.4, "fast": 18.2}, {"s": "S080", "d": "D6", "f": "Supercenter", "pw": 13.9, "rr": 25.2, "fast": 35.7}, {"s": "S081", "d": "D6", "f": "Neighborhood", "pw": 13.5, "rr": 21.3, "fast": 17.4}, {"s": "S082", "d": "D6", "f": "Neighborhood", "pw": 11.5, "rr": 20.7, "fast": 15.8}, {"s": "S083", "d": "D6", "f": "Supercenter", "pw": 11.6, "rr": 20.4, "fast": 26.3}, {"s": "S084", "d": "D6", "f": "Neighborhood", "pw": 11.0, "rr": 35.2, "fast": 29.0}, {"s": "S085", "d": "D6", "f": "Neighborhood", "pw": 11.5, "rr": 21.7, "fast": 15.0}, {"s": "S086", "d": "D6", "f": "Supercenter", "pw": 13.0, "rr": 18.3, "fast": 21.1}, {"s": "S087", "d": "D6", "f": "Neighborhood", "pw": 10.4, "rr": 25.3, "fast": 9.5}, {"s": "S088", "d": "D6", "f": "Neighborhood", "pw": 13.6, "rr": 26.6, "fast": 24.1}, {"s": "S089", "d": "D6", "f": "Supercenter", "pw": 15.9, "rr": 17.3, "fast": 9.1}, {"s": "S090", "d": "D6", "f": "Neighborhood", "pw": 12.9, "rr": 29.1, "fast": 26.7}, {"s": "S091", "d": "D7", "f": "Neighborhood", "pw": 9.6, "rr": 22.1, "fast": 82.4}, {"s": "S092", "d": "D7", "f": "Neighborhood", "pw": 12.9, "rr": 18.4, "fast": 10.5}, {"s": "S093", "d": "D7", "f": "Neighborhood", "pw": 12.2, "rr": 12.2, "fast": 25.0}, {"s": "S094", "d": "D7", "f": "Neighborhood", "pw": 7.6, "rr": 11.5, "fast": 42.9}, {"s": "S095", "d": "D7", "f": "Neighborhood", "pw": 13.9, "rr": 11.7, "fast": 53.8}, {"s": "S096", "d": "D7", "f": "Neighborhood", "pw": 10.9, "rr": 23.0, "fast": 20.0}, {"s": "S097", "d": "D7", "f": "Supercenter", "pw": 7.9, "rr": 15.9, "fast": 30.0}, {"s": "S098", "d": "D7", "f": "Neighborhood", "pw": 7.5, "rr": 23.3, "fast": 21.4}, {"s": "S099", "d": "D7", "f": "Supercenter", "pw": 1.0, "rr": 0.0, "fast": null}, {"s": "S100", "d": "D7", "f": "Supercenter", "pw": 17.5, "rr": 16.4, "fast": 87.0}, {"s": "S101", "d": "D7", "f": "Neighborhood", "pw": 15.9, "rr": 18.1, "fast": 26.1}, {"s": "S102", "d": "D7", "f": "Neighborhood", "pw": 17.4, "rr": 18.0, "fast": 32.0}, {"s": "S103", "d": "D7", "f": "Supercenter", "pw": 14.8, "rr": 16.1, "fast": 21.1}, {"s": "S104", "d": "D7", "f": "Neighborhood", "pw": 7.8, "rr": 11.3, "fast": 28.6}, {"s": "S105", "d": "D7", "f": "Supercenter", "pw": 9.4, "rr": 20.0, "fast": 20.0}, {"s": "S106", "d": "D8", "f": "Neighborhood", "pw": 17.4, "rr": 58.3, "fast": 21.0}, {"s": "S107", "d": "D8", "f": "Supercenter", "pw": 10.8, "rr": 62.8, "fast": 77.8}, {"s": "S108", "d": "D8", "f": "Neighborhood", "pw": 9.4, "rr": 68.0, "fast": 19.6}, {"s": "S109", "d": "D8", "f": "Neighborhood", "pw": 12.6, "rr": 64.4, "fast": 13.8}, {"s": "S110", "d": "D8", "f": "Neighborhood", "pw": 9.1, "rr": 53.4, "fast": 12.8}, {"s": "S111", "d": "D8", "f": "Neighborhood", "pw": 15.4, "rr": 61.0, "fast": 12.0}, {"s": "S112", "d": "D8", "f": "Neighborhood", "pw": 11.4, "rr": 64.8, "fast": 54.2}, {"s": "S113", "d": "D8", "f": "Supercenter", "pw": 13.8, "rr": 53.6, "fast": 20.3}, {"s": "S114", "d": "D8", "f": "Supercenter", "pw": 10.6, "rr": 56.5, "fast": 10.4}, {"s": "S115", "d": "D8", "f": "Neighborhood", "pw": 14.6, "rr": 62.4, "fast": 76.7}, {"s": "S116", "d": "D8", "f": "Neighborhood", "pw": 15.2, "rr": 61.5, "fast": 14.7}, {"s": "S117", "d": "D8", "f": "Supercenter", "pw": 16.6, "rr": 63.2, "fast": 22.6}, {"s": "S118", "d": "D8", "f": "Supercenter", "pw": 17.4, "rr": 61.2, "fast": 64.7}, {"s": "S119", "d": "Unassigned", "f": "Neighborhood", "pw": 16.0, "rr": 43.8, "fast": 10.7}, {"s": "S120", "d": "Unassigned", "f": "Supercenter", "pw": 15.5, "rr": 27.4, "fast": 5.9}], "types": [{"t": "Price override", "share": 34.8, "conf_share": 8.4, "time": 36.1, "cc": 4.9, "fast": 28.1, "amt": 22, "rr": 51.1, "n": 4024}, {"t": "No-receipt refund", "share": 22.7, "conf_share": 35.1, "time": 22.7, "cc": 31.4, "fast": 26.8, "amt": 136, "rr": 49.8, "n": 2621}, {"t": "Post-void", "share": 18.0, "conf_share": 20.8, "time": 16.9, "cc": 24.4, "fast": 28.2, "amt": 99, "rr": 49.0, "n": 2085}, {"t": "Employee discount", "share": 14.2, "conf_share": 14.1, "time": 14.3, "cc": 19.2, "fast": 26.1, "amt": 48, "rr": 50.9, "n": 1647}, {"t": "Manual card entry", "share": 10.3, "conf_share": 21.7, "time": 10.0, "cc": 44.3, "fast": 31.3, "amt": 219, "rr": 50.9, "n": 1186}], "secs": [{"l": "0\u201310s", "n": 518, "cr": 0.4}, {"l": "10\u201320s", "n": 715, "cr": 0.7}, {"l": "20\u201330s", "n": 391, "cr": 2.8}, {"l": "30\u201360s", "n": 639, "cr": 20.7}, {"l": "1\u20132 min", "n": 1719, "cr": 19.3}, {"l": "2\u20135 min", "n": 1641, "cr": 21.9}, {"l": "5 min+", "n": 201, "cr": 15.4}], "sens": [{"t": 5, "fs": 2.3, "fc": 0.7, "cc": 15.3, "po": 3.6, "cov": 49.2, "fconf": 1}, {"t": 10, "fs": 8.9, "fc": 0.4, "cc": 16.4, "po": 4.0, "cov": 45.9, "fconf": 2}, {"t": 15, "fs": 15.4, "fc": 0.6, "cc": 17.6, "po": 4.2, "cov": 42.6, "fconf": 5}, {"t": 20, "fs": 21.2, "fc": 0.6, "cc": 18.8, "po": 4.5, "cov": 39.7, "fconf": 7}, {"t": 25, "fs": 27.2, "fc": 0.8, "cc": 20.3, "po": 4.8, "cov": 36.7, "fconf": 12}, {"t": 30, "fs": 27.9, "fc": 1.1, "cc": 20.3, "po": 4.9, "cov": 36.3, "fconf": 18}, {"t": 35, "fs": 28.8, "fc": 1.9, "cc": 20.3, "po": 4.9, "cov": 35.8, "fconf": 32}, {"t": 40, "fs": 30.4, "fc": 2.9, "cc": 20.3, "po": 4.8, "cov": 35.1, "fconf": 51}, {"t": 45, "fs": 32.0, "fc": 3.5, "cc": 20.4, "po": 4.8, "cov": 34.2, "fconf": 65}, {"t": 50, "fs": 34.4, "fc": 4.7, "cc": 20.3, "po": 4.8, "cov": 33.1, "fconf": 95}, {"t": 55, "fs": 36.6, "fc": 5.8, "cc": 20.2, "po": 4.7, "cov": 31.9, "fconf": 124}, {"t": 60, "fs": 38.9, "fc": 6.6, "cc": 20.3, "po": 4.7, "cov": 30.8, "fconf": 150}], "weeks": {"D6": [17.5, 20.1, 20.4, 23.3, 23.3, 24.7, 26.7, 25.5], "D7": [15.8, 22.6, 11.2, 15.9, 25.0, 16.0, 16.0, 14.1], "Others": [60.0, 61.2, 60.1, 60.1, 58.8, 58.3, 60.6, 61.4], "fast": [29.8, 27.3, 27.0, 31.3, 27.0, 27.1, 26.6, 27.3], "vol": [1405, 1409, 1417, 1411, 1394, 1458, 1544, 1525]}, "amtq": [6.7, 11.1, 21.2, 29.6, 33.1], "amtw": {"Employee discount": [17.9, 16.9, 22.9], "Manual card entry": [46.8, 44.9, 41.3], "No-receipt refund": [32.1, 33.6, 28.6], "Post-void": [23.7, 23.8, 25.8], "Price override": [4.3, 5.1, 5.3]}, "lag": [2104, 1574, 900, 597, 384, 224, 41]};
+const INK='#121317', GREY='#BFC4CA', BLUE='#1A73E8', MID='#5F6368', LINE='#EEF0F2';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const hasChart=typeof Chart!=='undefined';
+if(hasChart){Chart.defaults.font.family='"Helvetica Neue",Helvetica,Arial,sans-serif';Chart.defaults.font.size=12;Chart.defaults.color=MID;Chart.defaults.plugins.legend.display=false;Chart.defaults.maintainAspectRatio=false;Chart.defaults.animation.duration=1100;}
+const grid={color:LINE}, noGrid={display:false};
+const pct=v=>v+'%';
+
+/* ---------- smooth scroll ---------- */
+let lenis=null;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(typeof Lenis!=='undefined' && !reduce){
+  lenis=new Lenis({lerp:0.09,smoothWheel:true});
+  if(typeof gsap!=='undefined'&&typeof ScrollTrigger!=='undefined'){gsap.registerPlugin(ScrollTrigger);lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0);}
+  else{const raf=t=>{lenis.raf(t);requestAnimationFrame(raf)};requestAnimationFrame(raf);}
+}
+const onScroll=fn=>{ if(lenis) lenis.on('scroll',fn); else addEventListener('scroll',fn,{passive:true}); };
+const card=$('#heroCard');
+let lastY=0;onScroll(()=>{const y=scrollY;if(y>160&&y>lastY+1)document.body.classList.add('navhide');if(y<lastY-1||y<=160)document.body.classList.remove('navhide');lastY=y; if(card && y<1200){card.style.transform=`translate(-50%,${-y*0.35}px) rotate(${-3+y*0.006}deg)`;}});
+
+/* ---------- reveal + lazy init ---------- */
+const lazy=new Map();
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('in');io.unobserve(e.target);}),{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+const lazyIO=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const f=lazy.get(e.target);lazyIO.unobserve(e.target);if(f)try{f()}catch(err){console.error(err)}}),{threshold:.15});
+const whenSeen=(el,f)=>{if(!el)return;lazy.set(el,f);lazyIO.observe(el)};
+const observeAll=()=>$$('.rv:not(.in)').forEach(el=>io.observe(el));
+
+/* ---------- counters ---------- */
+const countIO=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;countIO.unobserve(e.target);const el=e.target,to=+el.dataset.count,dec=+(el.dataset.dec||0),suf=el.dataset.suf||'';const t0=performance.now(),dur=reduce?0:1400;
+ const step=t=>{const k=dur?Math.min(1,(t-t0)/dur):1,v=to*(1-Math.pow(1-k,3));el.textContent=(dec?v.toFixed(dec):Math.round(v).toLocaleString())+suf;if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)}),{threshold:.5});
+$$('[data-count]').forEach(el=>countIO.observe(el));
+
+/* ---------- tabs ---------- */
+const VIEWS=['prototype','story','analysis','colab','problem','solution'],ANA=['story','analysis','colab'];
+const HASH={prototype:'',story:'insights',analysis:'walkthrough',colab:'colab',problem:'problem-statement',solution:'solution'};
+const fromHash=h=>Object.keys(HASH).find(k=>HASH[k]===h&&h)||'prototype';
+let lastAna='story',lastWalk='story';
+const show=(name,push)=>{
+  if(!VIEWS.includes(name))name='prototype';if(name!=='prototype'&&typeof protoLeave==='function')protoLeave();
+  const ana=ANA.includes(name),walk=name!=='prototype';if(ana)lastAna=name;if(walk)lastWalk=name;
+  VIEWS.forEach(v=>{$('#'+v).hidden=v!==name;});
+  $$('[data-main]').forEach(b=>b.setAttribute('aria-selected',b.dataset.main===(walk?'walk':'prototype')));
+  $$('[data-sec]').forEach(b=>b.setAttribute('aria-selected',b.dataset.sec===(ana?'analytics':name)));
+  $$('#subtabs2 [data-tab]').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===name));
+  $('#subtabs').hidden=!walk;$('#subtabs2').hidden=!ana;document.body.classList.toggle('has-sub',walk);document.body.classList.toggle('has-sub2',ana);
+  const hv=HASH[name];if(push&&location.hash.slice(1)!==hv)history.replaceState(null,'',hv?'#'+hv:location.pathname+location.search);
+  document.body.classList.remove('navhide');
+  if(lenis){lenis.scrollTo(0,{immediate:true});lenis.resize();}else scrollTo(0,0);
+  requestAnimationFrame(()=>{document.body.classList.remove('ready');requestAnimationFrame(()=>document.body.classList.add('ready'));observeAll();if(name==='analysis'||name==='colab')initAnalysis();if(name==='prototype')protoEnter();});
+};
+$$('[data-main]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.main==='walk'?lastWalk:'prototype',true)));
+$$('[data-sec]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.sec==='analytics'?lastAna:b.dataset.sec,true)));
+$$('#subtabs2 [data-tab]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.tab,true)));
+addEventListener('hashchange',()=>show(fromHash(location.hash.slice(1)),false));
+$$('.sub a').forEach(a=>a.addEventListener('click',e=>{const t=document.querySelector(a.getAttribute('href'));if(t){e.preventDefault();if(lenis)lenis.scrollTo(t,{offset:-150});else t.scrollIntoView({behavior:'smooth'});}}));
+
+/* ================= STORY ================= */
+/* alert mix */
+const types=D.types;
+$('#mixPanel').innerHTML='<div class="legend"><span>Share of all alerts, with typical (median) transaction amount</span></div>'+types.map(t=>`<div class="bar"><span>${esc(t.t)}</span><div class="tr"><div class="fl${t.t==='Price override'?' b':''}" style="width:0" data-w="${t.share/40*100}"></div></div><span class="v">${t.share}%</span></div><div style="margin:-6px 0 6px 162px;font-size:13px;color:var(--grey)">median $${t.amt}</div>`).join('');
+whenSeen($('#mixPanel'),()=>$$('#mixPanel .fl').forEach(f=>f.style.width=f.dataset.w+'%'));
+
+/* district chart */
+const dists=D.districts.filter(d=>d.d!=='Unassigned');
+const avgLine={id:'avg',afterDraw(ch){const y=ch.scales.y.getPixelForValue(50.4),c=ch.ctx;c.save();c.setLineDash([5,4]);c.strokeStyle=INK;c.lineWidth=1;c.beginPath();c.moveTo(ch.chartArea.left,y);c.lineTo(ch.chartArea.right,y);c.stroke();c.restore();}};
+const valLabels=(fmt)=>({id:'vl',afterDatasetsDraw(ch){const c=ch.ctx;c.save();c.font='500 12px Helvetica, Arial';c.fillStyle=INK;c.textAlign='center';ch.data.datasets.forEach((ds,di)=>ch.getDatasetMeta(di).data.forEach((b,i)=>{if(ds.data[i]==null)return;c.fillText(fmt(ds.data[i]),b.x,b.y-7)}));c.restore();}});
+whenSeen($('#cDist'),()=>hasChart&&new Chart($('#cDist'),{type:'bar',data:{labels:dists.map(d=>d.d),datasets:[{data:dists.map(d=>d.rr),backgroundColor:dists.map(d=>['D6','D7'].includes(d.d)?BLUE:GREY),borderRadius:6,maxBarThickness:42}]},options:{scales:{y:{min:0,max:80,ticks:{callback:pct},grid},x:{grid:noGrid}},plugins:{tooltip:{callbacks:{label:c=>c.raw+'% reviewed'}}}},plugins:[avgLine,valLabels(v=>Math.round(v)+'%')]}));
+
+/* store strip */
+const strip=$('#strip');
+const drawStrip=()=>{const W=strip.clientWidth,H=strip.clientHeight;if(!W)return;const rows=['D1','D2','D3','D4','D5','D6','D7','D8','Unassigned'];const L=W<520?44:64,R=12,T=8,B=26,rh=(H-T-B)/rows.length;const x=v=>L+(W-L-R)*v/80;
+ let s=`<svg width="${W}" height="${H}" role="img" aria-label="Store review rates by district">`;
+ [0,20,40,60,80].forEach(v=>{s+=`<line x1="${x(v)}" x2="${x(v)}" y1="${T}" y2="${H-B}" stroke="${LINE}"/><text x="${x(v)}" y="${H-8}" font-size="11" fill="${MID}" text-anchor="middle">${v}%</text>`});
+ rows.forEach((r,i)=>{const cy=T+rh*i+rh/2;s+=`<text x="0" y="${cy+4}" font-size="12" fill="${MID}">${r==='Unassigned'?(W<520?'New':'New (S119/20)'):r}</text>`;
+  D.stores.filter(st=>st.d===r).forEach((st,j)=>{const hl=r==='D6'||r==='D7';s+=`<circle cx="${x(st.rr)}" cy="${cy+((j%3)-1)*4}" r="5.5" fill="${hl?BLUE:'#9AA0A6'}" fill-opacity="${hl?.9:.55}"><title>${esc(st.s)} · ${esc(r)} · ${st.rr}% reviewed · ${st.pw}/week</title></circle>`})});
+ strip.innerHTML=s+'</svg>';};
+const stripRO=new ResizeObserver(drawStrip);stripRO.observe(strip);
+
+/* dots */
+const dotData=[...types].sort((a,b)=>b.cc-a.cc);
+$('#dotRows').innerHTML=dotData.map(t=>{const k=Math.round(t.cc/5);let d='';for(let i=0;i<20;i++)d+=`<i class="${i<k?'r':''}" style="transition-delay:${(i*25)}ms"></i>`;return `<div class="drow"><div style="font:480 17px/1.3 var(--h)">${esc(t.t)}</div><div class="dots">${d}</div><div class="pct">${Math.round(t.cc)}%<small>${t.share}% of alerts</small></div></div>`}).join('');
+
+/* share toggle */
+const shareBars=m=>{const mx=Math.max(...types.map(t=>t[m]));$('#shareBars').innerHTML=types.map(t=>`<div class="bar"><span>${esc(t.t)}</span><div class="tr"><div class="fl${t.t==='Price override'?' b':''}" style="width:${t[m]/mx*100}%"></div></div><span class="v">${Math.round(t[m])}%</span></div>`).join('')};
+shareBars('share');
+$$('.seg button[data-m]').forEach(b=>b.addEventListener('click',()=>{$$('.seg button[data-m]').forEach(x=>x.setAttribute('aria-pressed',x===b));shareBars(b.dataset.m)}));
+
+/* cliff + slider */
+let cliff=null;const upper=[10,20,30,60,120,300,1000];
+const setCut=t=>{const s=D.sens.find(x=>x.t===t);$('#cutOut').textContent=t+'s';$('#rFs').textContent=s.fs+'%';$('#rFc').textContent=s.fc+'%';$('#rCc').textContent=s.cc+'%';$('#rCov').textContent=s.cov+'%';
+ $('#cutNote').textContent=`${s.fconf} confirmed issues came from reviews of ${t}s or less (the fastest took 5s). Fast reviews can catch something, just rarely. From 30s to 60s the careful rate stays at about 20% and price overrides at 4–5%, so those findings don't depend on where the line is drawn. Only coverage moves.`;
+ if(cliff){cliff.data.datasets[0].backgroundColor=upper.map(u=>u<=t?BLUE:INK);cliff.update('none');}};
+whenSeen($('#cCliff'),()=>{if(!hasChart)return;cliff=new Chart($('#cCliff'),{type:'bar',data:{labels:D.secs.map(s=>s.l),datasets:[{data:D.secs.map(s=>s.cr),backgroundColor:upper.map(u=>u<=30?BLUE:INK),borderRadius:6,maxBarThickness:56}]},options:{scales:{y:{min:0,max:26,ticks:{callback:pct},grid,title:{display:true,text:'Share confirmed'}},x:{grid:noGrid,title:{display:true,text:'How long the alert was open'}}},plugins:{tooltip:{callbacks:{label:c=>`${c.raw}% confirmed · ${D.secs[c.dataIndex].n.toLocaleString()} reviews`}}}},plugins:[valLabels(v=>v+'%')]});setCut(+$('#cut').value)});
+$('#cut').addEventListener('input',e=>setCut(+e.target.value));setCut(30);
+
+/* amount */
+whenSeen($('#cAmt1'),()=>hasChart&&new Chart($('#cAmt1'),{type:'line',data:{labels:['Lowest','2nd','3rd','4th','Highest'],datasets:[{data:D.amtq,borderColor:INK,backgroundColor:INK,pointRadius:5,borderWidth:2,tension:.25}]},options:{scales:{y:{min:0,max:50,ticks:{callback:pct},grid},x:{grid:noGrid}}},plugins:[valLabels(v=>Math.round(v)+'%')]}));
+const styles={'Manual card entry':['#3C4043','circle',[]],'No-receipt refund':['#5F6368','rect',[6,4]],'Post-void':['#80868B','triangle',[2,3]],'Employee discount':['#9AA0A6','rectRot',[8,3,2,3]],'Price override':[BLUE,'circle',[]]};
+whenSeen($('#cAmt2'),()=>{if(!hasChart)return;const endLbl={id:'el',afterDatasetsDraw(ch){const c=ch.ctx;c.save();c.font='12px Helvetica, Arial';ch.data.datasets.forEach((ds,i)=>{const p=ch.getDatasetMeta(i).data[0];c.fillStyle=ds.borderColor;c.textAlign='left';c.fillText(ds.label,p.x+10,p.y-10)});c.restore();}};
+ new Chart($('#cAmt2'),{type:'line',data:{labels:['Low $','Mid $','High $'],datasets:Object.entries(D.amtw).map(([k,v])=>({label:k,data:v,borderColor:styles[k][0],backgroundColor:styles[k][0],pointStyle:styles[k][1],borderDash:styles[k][2],pointRadius:5,borderWidth:2}))},options:{scales:{y:{min:0,max:50,ticks:{callback:pct},grid},x:{grid:noGrid}},plugins:{tooltip:{callbacks:{label:c=>`${c.dataset.label}: ${c.raw}%`}}}},plugins:[endLbl]})});
+
+/* ruled out */
+const ruled=[['Store volume','r = 0.08 with review rate and 0.05 with fast reviews. Busier stores don\'t review less.'],['Reviewer role','Careful confirm rate is 20.3% for store, assistant and district managers alike.'],['Time and day','Day of week, hour flagged and store format all show flat review and confirm rates.'],['Cashier history','A cashier with an earlier confirmed issue confirms at 17.5% vs 14.5%, on about 4 alerts each. Too thin to act on.'],['Review delay','Alerts reviewed after 3+ days confirm at the same rate as same-day ones (20–21%).'],['Getting worse','Volume, review rate and fast-review share are all flat over 8 weeks.']];
+$('#ruled').innerHTML=ruled.map(([h,p])=>`<div class="card"><span class="chip tag">No effect</span><h3>${esc(h)}</h3><p>${esc(p)}</p></div>`).join('');
+
+/* missed */
+whenSeen($('#cMiss'),()=>{if(!hasChart)return;const cv=document.createElement('canvas');cv.width=8;cv.height=8;const x=cv.getContext('2d');x.fillStyle=BLUE;x.fillRect(0,0,8,8);x.strokeStyle='#AECBFA';x.lineWidth=2.2;x.beginPath();x.moveTo(-1,9);x.lineTo(9,-1);x.stroke();
+ new Chart($('#cMiss'),{type:'bar',data:{labels:dists.map(d=>d.d),datasets:[{label:'Found',data:dists.map(d=>d.found),backgroundColor:INK,borderRadius:5,maxBarThickness:26},{label:'Estimated missed',data:dists.map(d=>d.missed),backgroundColor:x.createPattern(cv,'repeat'),borderRadius:5,maxBarThickness:26}]},options:{scales:{y:{grid,title:{display:true,text:'Real issues'}},x:{grid:noGrid}},plugins:{tooltip:{mode:'index',intersect:false}}}})});
+
+/* claims */
+const claims=[['Dana, Director of Loss Prevention','“Half the alerts never get looked at, and I can\'t tell which stores are ignoring them.”','Partly holds','The 50% is real but concentrated: D6 and D7 review about 20%, everyone else about 60%. The stores are easy to identify from the data; the product just has no cross-store view. And about 28% of what counts as “reviewed” was open 30 seconds or less, so the careful-review share is closer to a third.'],
+['Marcus, District Manager','“My store managers get about a dozen alerts a week each and say most of them are junk.”','Partly holds','12.2 alerts per store per week: accurate. Raw No-issue is 85%, but properly read alerts are real 20% of the time. The junk claim fully holds for price overrides (95% no issue), a third of the queue.'],
+['Priya, VP of Store Operations','“Whatever we change can\'t add more time to a store manager\'s week.”','Constraint confirmed','Stores spend about 10 minutes a week reviewing today. Reading every alert properly would take about 20. Price overrides account for 36% of review time.'],
+['Engineering lead','“Tell us what to build and how we\'ll know it\'s done.”','Baselines exist','Stable 8-week baselines: 50.4% review rate, about 36% careful coverage, 28% fast-review share, 20.3% careful confirm rate, 0.9 confirmed issues per store-week, 31-hour median time to review.']];
+$('#claims').innerHTML=claims.map(([w,q,v,p])=>`<div class="card claim"><span class="chip tag">${esc(v)}</span><div class="who2">${esc(w)}</div><blockquote>${esc(q)}</blockquote><p>${esc(p)}</p></div>`).join('');
+
+/* cleaning */
+const clean=[['25 duplicate rows','Exact copies on all 12 columns. Removed, leaving 11,563 alerts.'],['127 blank districts','All from S119 and S120, which opened Sep 28 and have no district in either sheet. D8 has 13 stores (S106–S118) vs 15 elsewhere, so they are likely D8. Kept as Unassigned.'],['Two stores, half the window','S119 and S120 have 4 weeks of data. All comparisons are per store-week.'],['Store S099','8 alerts in 8 weeks, none reviewed, against about 12 a week elsewhere. Unexplained, so left out of store rankings.'],['Outcome is only known for reviewed alerts','And fast reviews pull it down. Confirm rates use reviews open more than 30 seconds.'],['Review timestamps at 3am','Reviews are spread across all 24 hours under any time-zone shift. Hour of review isn\'t used.']];
+$('#clean').innerHTML=clean.map(([h,p])=>`<div class="card"><h3>${esc(h)}</h3><p>${esc(p)}</p></div>`).join('');
+
+/* ================= ANALYSIS ================= */
+const cols=[['alert_id','Unique alert ID','Cleaning only','25 rows were exact duplicates. Not used after deduplication.'],['created_at','When the transaction was flagged','Yes','Weeks, store-weeks and time to review. Day and hour turned out flat.'],['store_id','Store','Yes, central','Where reviewing happens and where coverage breaks down. Cashier IDs embed the store number on 100% of rows.'],['district','Store\'s district','Yes, central','Explains almost all variation in coverage. Blank on 127 rows, fixed from the Stores sheet where possible.'],['alert_type','Which of 5 rules fired','Yes, strongest','Confirm rates range from 4.9% to 44% by type. The main predictor of a real issue.'],['transaction_amount','Dollar value','Less than it looks','Predictive only because risky types are expensive. Flat within each type. Needed for exposure.'],['employee_id','Cashier','Weak','About 4 alerts per cashier. Prior history gives 17.5% vs 14.5%.'],['status','Reviewed or Not reviewed','Yes','Dana\'s metric, but it counts click-throughs as reviews.'],['reviewed_at','When it was marked','Partly','Gives time to review. Hour of day isn\'t usable (reviews at 3am).'],['reviewer_role','Store, assistant or district manager','Context','Assistants do 25% of reviews. Quality is identical across roles.'],['review_seconds','Time open before marked','Yes, the hidden key','Separates real reviews from click-throughs. Measures time open, not effort.'],['outcome','Confirmed issue or No issue','Yes, but biased','Exists only for reviewed alerts and is diluted by click-throughs. Use reviews over 30s.'],['store_format','Neighborhood or Supercenter','No','Same volume and review rate for both.'],['opened','Store opening date','For fairness','S119 and S120 opened Sep 28: 4 weeks of data, not 8.']];
+$('#colTable tbody').innerHTML=cols.map(r=>`<tr><td><code>${esc(r[0])}</code></td><td>${esc(r[1])}</td><td style="font-weight:500">${esc(r[2])}</td><td>${esc(r[3])}</td></tr>`).join('');
+
+const hyps=[['H1','Missed reviews are spread evenly across the chain (general fatigue).','no','D6/D7 ~20% vs ~60% elsewhere'],['H2','Stores with more alerts review less, because they\'re overloaded.','no','Correlation 0.08'],['H3','Some alert types are mostly noise.','ok','Price overrides confirm 4.9% and use 36% of review time'],['H4','Higher-dollar alerts are more likely to be real.','no','Confounded by type; flat within each type'],['H5','Many “reviews” are click-throughs that don\'t evaluate the alert.','ok','≤30s confirm 1.1% vs 20.3% above'],['H6','Click-throughs happen as bulk queue-clearing sessions.','no','1.4% in 5-minute bursts, same as careful reviews'],['H7','Managers already triage: they skip low-risk alerts and review high-risk ones.','no','Flat by type and amount, even in D6/D7'],['H8','Alert fatigue is getting worse week over week.','no','Flat across 8 weeks'],['H9','Reviewer role affects review quality.','no','20.3% for every role'],['H10','Cashiers with a history predict future confirmed issues.','mid','17.5% vs 14.5%; too few alerts per cashier'],['H11','Late reviews are lower quality, or old alerts are less likely to be real.','no','Flat by time to review'],['H12','Store format drives behavior.','no','Identical volume and review rate'],['H13','Real fraud is concentrated in hotspot stores or districts.','mid','Store spread exists, samples too small; districts 17–23%'],['H14','The two unassigned new stores belong to D8.','mid','D8 has 13 stores, S106–S118; S119/S120 follow']];
+$('#hypList').innerHTML=hyps.map(h=>`<li><b>${h[0]}</b><span>${esc(h[1])}</span></li>`).join('');
+const vl={ok:['v-ok','Holds'],no:['v-no','Rejected'],mid:['v-mid','Weak or likely']};
+$('#verdT tbody').innerHTML=hyps.map(h=>`<tr><td>${h[0]}</td><td>${esc(h[1])}</td><td class="${vl[h[2]][0]}">${vl[h[2]][1]}</td><td>${esc(h[3])}</td></tr>`).join('');
+
+const t30=[['Fastest confirmed issue','5 seconds (1 alert)','A real issue can be confirmed very quickly.'],['Confirmed issues at 30s or less','18 of 872 (2.1%)','98% of real issues come from reviews longer than 30s.'],['Confirm rate at 30s or less','18 of 1,624 = 1.1%','Fast reviews do find real issues, about 1 in 90.'],['Confirm rate above 30s','20.3%','About 18 times higher.'],['By 5-second band (confirmed / reviews)','≤5s 1/135 · 5–10s 1/383 · 10–15s 3/381 · 15–20s 2/334 · 20–25s 5/349 · 25–30s 6/42','A natural gap at 25–30s (42 reviews vs ~350 per band). 30s sits on the careful side of it.'],['Who the fast confirms are','18 stores, every type and role','Scattered exceptions, not one store or person.'],['Did they already know the cashier?','5.6% had a prior confirmed issue, vs 18.1% of careful confirms','Prior knowledge doesn\'t explain them.'],['Verdict','Holds, reworded','“Reviews under 30s almost never lead to a confirmation (1.1% vs 20.3%).” Not “under 30s isn\'t a review.”']];
+$('#test30 tbody').innerHTML=t30.map(r=>`<tr><td style="font-weight:500">${esc(r[0])}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join('');
+const stress=[['Reviews over 30s are real, 30s or less are click-throughs','Fast confirms; cutoffs from 10s to 60s','18 fast confirms exist; careful rate stable ~20% from 30–60s','mid','Holds, reworded as a rate'],['Click-throughs aren\'t smart triage of junk','If so, fast reviews would cluster on price overrides','Fast share is 26–31% on every type, incl. manual card entry','ok','Holds'],['Careful confirm rate (~20%) is the true hit rate','Longer reviews would keep finding more','30–60s 20.7%, 60–120s 19.3%, 2–5 min 21.9%','ok','Holds: it plateaus'],['Unreviewed alerts resemble reviewed ones','Compare type mix, amount, time flagged','Type mix within 1 point; median $52.89 vs $52.91','ok','Holds on everything observable'],['Low D6/D7 coverage is behavior, not a sync bug','Their logged reviews would look odd','Same delay (31.6h vs 30.8h) and fast share; but 14% of their store-weeks have zero reviews vs 0.4%','mid','Mostly holds; ask Agilence'],['D6/D7 aren\'t cherry-picking','Review rate by type and amount','Flat at 19–22%','ok','Holds'],['Price overrides are mostly noise','Maybe managers don\'t look properly','Careful PO reviews take longest (115s) and still confirm 4.9%','mid','Holds as “rarely confirmable”'],['Amount isn\'t an independent signal','Check within each type','Flat within all five','ok','Holds'],['review_seconds reflects attention','Should scale with amount or complexity','Correlation with amount −0.003','mid','Weak: fast vs slow only'],['The 25 duplicates are true duplicates','All columns identical?','All 50 rows match on 12 columns','ok','Holds'],['No hidden near-duplicates','Same store, cashier, time and amount','0 found','ok','Holds'],['S119/S120 belong to D8','Store numbering','D7 is S091–S105, D8 is S106–S118 (13 stores)','ok','Strongly supported'],['S099 is a broken feed','Inspect its 8 alerts','Normal mix, nothing in first 12 days, none reviewed','mid','Unproven: “unexplained anomaly”'],['Review hour is unusable','Maybe it\'s UTC','12% midnight–6am at shifts of 0, −4, −5h','ok','Holds'],['New stores have 4 weeks of exposure','First alert date','Both start Sep 28','ok','Holds'],['Behavior is stable','Weekly trend','Flat across 8 weeks','ok','Holds'],['Cashier history is weak','Rerun the test','17.5% vs 14.5%; naive comparison overstates it','ok','Holds (weak)']];
+$('#stressT tbody').innerHTML=stress.map(r=>`<tr><td style="font-weight:500">${esc(r[0])}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td class="${vl[r[3]][0]}">${esc(r[4])}</td></tr>`).join('');
+
+
+/* notebook */
+let nbDone=false,dashDone=false;
+const renderNB=cells=>{const nb=$('#nb'),toc=$('#toc');let html='',ti='',k=0;
+ cells.forEach((c,i)=>{if(c.t==='md'){const m=c.s.match(/^##\s+(.+)$/m);let id='';if(m){id='nbs'+(k++);ti+=`<button data-t="${id}">${esc(m[1])}</button>`;}
+   const body=typeof marked!=='undefined'?marked.parse(c.s):`<pre>${esc(c.s)}</pre>`;html+=`<div class="cell md" ${id?`id="${id}"`:''}>${body}</div>`;}
+  else{let code=esc(c.s);if(typeof hljs!=='undefined'){try{code=hljs.highlight(c.s,{language:'python'}).value}catch(e){}}
+   const outs=(c.o||[]).map(o=>o.k==='img'?`<img alt="Chart output" src="data:image/png;base64,${o.v}">`:o.k==='html'?o.v:`<pre>${esc(o.v)}</pre>`).join('');
+   html+=`<div class="cell code"><div class="ec">[${c.n??' '}]</div><pre><code>${code}</code></pre>${outs?`<div class="out">${outs}</div>`:''}</div>`;}});
+ nb.innerHTML=html;toc.innerHTML=ti;
+ toc.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{const t=document.getElementById(b.dataset.t);nb.scrollTo({top:t.offsetTop-nb.offsetTop-10,behavior:'smooth'});}));
+ const tocIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){toc.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.t===e.target.id));}}),{root:nb,rootMargin:'0px 0px -75% 0px'});
+ nb.querySelectorAll('.md[id]').forEach(el=>tocIO.observe(el));};
+const initAnalysis=()=>{
+ if(!nbDone){nbDone=true;fetch('nb.json').then(r=>r.json()).then(renderNB).catch(()=>{$('#nb').innerHTML='<p>The notebook preview could not load here. <a href="https://colab.research.google.com/drive/1Le6U3jS1MwIBLvijbeJt_8jJW6VUnOab?usp=sharing" target="_blank" rel="noopener">Open it in Colab</a>.</p>'});}
+ if(!dashDone){dashDone=true;fetch('alerts.json').then(r=>r.json()).then(dashboard).catch(()=>{$('#tiles').innerHTML='<p>Dashboard data could not load.</p>'});}
+};
+
+/* dashboard */
+function dashboard(A){
+ const S=A.stores,T=A.types,R=A.rows,DS=A.districts;
+ const sel={d:new Set(),t:'',f:'',cut:30};
+ T.forEach(t=>$('#fType').insertAdjacentHTML('beforeend',`<option>${esc(t)}</option>`));
+ $('#fDist').innerHTML=['All',...DS].map(d=>`<button type="button" data-d="${esc(d)}" aria-pressed="${d==='All'}">${d==='Unassigned'?'New':esc(d)}</button>`).join('');
+ const charts={};
+ const mk=(id,cfg)=>{if(!hasChart)return null;return charts[id]=new Chart($('#'+id),cfg)};
+ const calc=()=>{
+  const cut=sel.cut,ti=sel.t?T.indexOf(sel.t):-1;
+  const keep=r=>{const s=S[r[0]];return (ti<0||r[1]===ti)&&(!sel.f||s[2]===sel.f)};
+  const inD=r=>sel.d.size===0||sel.d.has(DS[S[r[0]][1]]);
+  // chain-wide careful hit per type (for missed estimate)
+  const hit=T.map((_,i)=>{let n=0,c=0;R.forEach(r=>{if(r[1]===i&&r[4]>cut){n++;c+=r[5]}});return n?c/n:0});
+  const F=R.filter(r=>keep(r)&&inD(r));
+  const rev=F.filter(r=>r[4]>=0),fast=rev.filter(r=>r[4]<=cut),car=rev.filter(r=>r[4]>cut);
+  const miss=F.filter(r=>r[4]<0).reduce((a,r)=>a+hit[r[1]],0);
+  const wks=new Set();let sw=0;F.forEach(r=>wks.add(r[0]));wks.forEach(s=>sw+=S[s][3]);
+  const p=(a,b)=>b?(a/b*100):0;
+  const tiles=[['Alerts',F.length.toLocaleString()],['Per store per week',sw?(F.length/sw).toFixed(1):'–'],['Reviewed',p(rev.length,F.length).toFixed(1)+'%'],['Got a real look (> cutoff)',p(car.length,F.length).toFixed(1)+'%'],['Fast-review share',p(fast.length,rev.length).toFixed(1)+'%'],['Careful confirm rate',p(car.reduce((a,r)=>a+r[5],0),car.length).toFixed(1)+'%'],];
+  tiles.push(['Est. missed issues',Math.round(miss).toLocaleString()]);
+  $('#tiles').innerHTML=tiles.slice(0,6).map(([l,v])=>`<div class="tile"><span>${esc(l)}</span><b>${v}</b></div>`).join('')+`<div class="tile" style="grid-column:1/-1;display:flex;gap:16px;align-items:baseline;flex-wrap:wrap"><span style="min-height:0">Confirmed issues found</span><b>${rev.reduce((a,r)=>a+r[5],0).toLocaleString()}</b><span style="min-height:0">vs estimated missed</span><b style="color:var(--blue)">${Math.round(miss).toLocaleString()}</b></div>`;
+  // district
+  const dR=DS.map((d,i)=>{const x=R.filter(r=>keep(r)&&S[r[0]][1]===i);return x.length?+p(x.filter(r=>r[4]>=0).length,x.length).toFixed(1):0});
+  const dCol=DS.map(d=>sel.d.size===0||sel.d.has(d)?BLUE:GREY);
+  // type
+  const tR=T.map((_,i)=>{const x=R.filter(r=>inD(r)&&(!sel.f||S[r[0]][2]===sel.f)&&r[1]===i&&r[4]>cut);return x.length?+p(x.reduce((a,r)=>a+r[5],0),x.length).toFixed(1):0});
+  // weekly
+  const wk=[1,2,3,4,5,6,7,8];const wR=wk.map(w=>{const x=F.filter(r=>r[3]===w);return x.length?+p(x.filter(r=>r[4]>=0).length,x.length).toFixed(1):null});
+  const wF=wk.map(w=>{const x=F.filter(r=>r[3]===w&&r[4]>=0);return x.length?+p(x.filter(r=>r[4]<=cut).length,x.length).toFixed(1):null});
+  // stores
+  const by={};F.forEach(r=>{(by[r[0]]=by[r[0]]||[0,0,0]);by[r[0]][0]++;if(r[4]>=0){by[r[0]][1]++;if(r[4]<=cut)by[r[0]][2]++}});
+  const pts=Object.entries(by).map(([s,v])=>({x:+(v[0]/S[s][3]).toFixed(1),y:+p(v[1],v[0]).toFixed(1),f:v[1]?v[2]/v[1]:0,s:S[s][0]}));
+  // seconds
+  const bins=[0,10,20,30,45,60,90,120,180,300,1000],bl=['0–10','10–20','20–30','30–45','45–60','60–90','90–120','2–3m','3–5m','5m+'];
+  const sR=bl.map((_,i)=>{const x=rev.filter(r=>r[4]>bins[i]&&r[4]<=bins[i+1]);return x.length?+p(x.reduce((a,r)=>a+r[5],0),x.length).toFixed(1):0});
+  const sC=bl.map((_,i)=>bins[i+1]<=cut?BLUE:INK);
+  // lag
+  const lb=[0,24,48,72,96,120,144,168],ll=['<1d','1–2d','2–3d','3–4d','4–5d','5–6d','6–7d'];
+  const lR=ll.map((_,i)=>rev.filter(r=>r[6]>lb[i]&&r[6]<=lb[i+1]).length);
+  return {dR,dCol,tR,wR,wF,pts,sR,sC,lR,bl,ll};
+ };
+ const draw=()=>{const c=calc();
+  if(!hasChart)return;
+  if(!charts.dDist){
+   mk('dDist',{type:'bar',data:{labels:DS.map(d=>d==='Unassigned'?'New':d),datasets:[{data:c.dR,backgroundColor:c.dCol,borderRadius:5,maxBarThickness:34}]},options:{scales:{y:{min:0,max:100,ticks:{callback:pct},grid},x:{grid:noGrid}}}});
+   mk('dType',{type:'bar',data:{labels:T.map(t=>t.replace('No-receipt','No-rcpt').replace('Manual card entry','Manual card').replace('Employee discount','Emp. discount')),datasets:[{data:c.tR,backgroundColor:T.map(t=>t==='Price override'?BLUE:INK),borderRadius:5,maxBarThickness:30}]},options:{indexAxis:'y',scales:{x:{min:0,ticks:{callback:pct},grid},y:{grid:noGrid}}}});
+   mk('dWeek',{type:'line',data:{labels:['W1','W2','W3','W4','W5','W6','W7','W8'],datasets:[{label:'Review rate',data:c.wR,borderColor:INK,backgroundColor:INK,pointRadius:4,borderWidth:2},{label:'Fast-review share',data:c.wF,borderColor:BLUE,backgroundColor:BLUE,borderDash:[6,4],pointStyle:'rect',pointRadius:4,borderWidth:2}]},options:{scales:{y:{min:0,max:100,ticks:{callback:pct},grid},x:{grid:noGrid}},plugins:{legend:{display:true,position:'bottom',labels:{usePointStyle:true,boxWidth:8}},tooltip:{mode:'index',intersect:false}}}});
+   mk('dStore',{type:'scatter',data:{datasets:[{data:c.pts,pointRadius:5,pointBackgroundColor:c.pts.map(p=>p.f>.5?BLUE:'rgba(95,99,104,.45)'),pointBorderWidth:0}]},options:{scales:{x:{title:{display:true,text:'Alerts per week'},grid},y:{min:0,max:100,title:{display:true,text:'Review rate'},ticks:{callback:pct},grid}},plugins:{tooltip:{callbacks:{label:x=>`${x.raw.s}: ${x.raw.x}/wk, ${x.raw.y}% reviewed, ${Math.round(x.raw.f*100)}% fast`}}}}});
+   mk('dSec',{type:'bar',data:{labels:c.bl,datasets:[{data:c.sR,backgroundColor:c.sC,borderRadius:4,maxBarThickness:30}]},options:{scales:{y:{min:0,ticks:{callback:pct},grid},x:{grid:noGrid}}}});
+   mk('dLag',{type:'bar',data:{labels:c.ll,datasets:[{data:c.lR,backgroundColor:INK,borderRadius:4,maxBarThickness:34}]},options:{scales:{y:{grid,title:{display:true,text:'Reviews'}},x:{grid:noGrid}}}});
+  }else{
+   charts.dDist.data.datasets[0].data=c.dR;charts.dDist.data.datasets[0].backgroundColor=c.dCol;
+   charts.dType.data.datasets[0].data=c.tR;
+   charts.dWeek.data.datasets[0].data=c.wR;charts.dWeek.data.datasets[1].data=c.wF;
+   charts.dStore.data.datasets[0].data=c.pts;charts.dStore.data.datasets[0].pointBackgroundColor=c.pts.map(p=>p.f>.5?BLUE:'rgba(95,99,104,.45)');
+   charts.dSec.data.datasets[0].data=c.sR;charts.dSec.data.datasets[0].backgroundColor=c.sC;
+   charts.dLag.data.datasets[0].data=c.lR;
+   Object.values(charts).forEach(ch=>ch&&ch.update());
+  }};
+ $('#fDist').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset.d;
+  if(d==='All')sel.d.clear();else{sel.d.has(d)?sel.d.delete(d):sel.d.add(d)}
+  $$('#fDist button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.d==='All'?sel.d.size===0:sel.d.has(x.dataset.d)));draw();});
+ $('#fType').addEventListener('change',e=>{sel.t=e.target.value;draw()});
+ $('#fFmt').addEventListener('change',e=>{sel.f=e.target.value;draw()});
+ $('#fCut').addEventListener('input',e=>{sel.cut=+e.target.value;$('#fCutOut').textContent=sel.cut+'s';draw()});
+ calc();
+ whenSeen($('#dDist'),draw);
+ if(!hasChart)draw();
+}
+
+
+/* ================= PROBLEM (PART B) ================= */
+const proven=[[1,'Half of all alerts are never opened','50.4% reviewed','S'],[2,'Most unopened alerts sit in two districts','D6 23%, D7 17%, others 58–62%','C'],[3,'Some D6/D7 stores skip whole weeks','14% of their store-weeks have zero reviews vs 0.4%','C'],[4,'One alert type is mostly noise','Price overrides: 35% of alerts, 36% of time, 4.9% real','A'],[5,'The queue doesn\'t know what matters','Every type reviewed ~50%, real rates 5–44%','A'],[6,'Many reviews are just clicks','28% are ≤30s; they confirm 1.1% vs 20.3%','B'],[7,'Even risky alerts get clicked through','Manual card entry (44% real) clicked through as often as price overrides','B'],[8,'“Reviewed” looks better than reality','Careful-review share ~36%','B'],[9,'Alerts quietly expire','Nothing reviewed after ~6 days; median 31 hours','A'],[10,'Nothing improves on its own','Every measure flat for 8 weeks','S'],[11,'Real losses are being missed','~1,180 estimated missed vs 872 found; $472K exposure','S'],[12,'The obvious fix, sorting by dollars, would mislead','Dollar amount is flat within each type','A']];
+const gName={A:'A · Queue',B:'B · Habit',C:'C · Oversight',S:'Symptom'};
+$('#bProven tbody').innerHTML=proven.map(r=>`<tr data-g="${r[3]}"><td>${r[0]}</td><td style="font-weight:500">${esc(r[1])}</td><td>${esc(r[2])}</td><td><span class="chip${r[3]==='S'?'':' b'}">${gName[r[3]]}</span></td></tr>`).join('');
+const assume=[['Why D6/D7 don\'t review','Staffing, training, their district manager, or a sync bug. The data can\'t say.'],['That noise causes click-throughs','Only a weak link (r = 0.26).'],['That price overrides lack evidence','Inferred: careful reviews take longest (115s) and still rarely confirm.'],['That there\'s no cross-store view','From Dana\'s quote, not the data.'],['That dismissal reasons aren\'t captured','The file has no reason field: a data gap, not proof.'],['How managers pick what to open','Not in the data. Only the result is.']];
+$('#bAssume').innerHTML=assume.map(([h,p])=>`<div class="card"><span class="chip tag">Assumption</span><h3>${esc(h)}</h3><p>${esc(p)}</p></div>`).join('');
+const gNotes={A:'Group A lives in the queue\'s design: noise, no ranking, expiry. A product problem.',B:'Group B is a habit. It\'s probably partly caused by A, but the link is weak (r = 0.26).',C:'Group C is a people and management problem. What makes it a product problem is that nobody can see it.'};
+const gDefault=$('#gNote').textContent;
+$$('.grp').forEach(b=>b.addEventListener('click',()=>{const on=b.getAttribute('aria-pressed')!=='true';$$('.grp').forEach(x=>x.setAttribute('aria-pressed',x===b&&on));
+ $$('#bProven tbody tr').forEach(tr=>{tr.classList.toggle('hl',on&&tr.dataset.g===b.dataset.g);tr.classList.toggle('dim',on&&tr.dataset.g!==b.dataset.g)});
+ $('#gNote').textContent=on?gNotes[b.dataset.g]:gDefault;}));
+const why=[['RICE / ICE','Scores everything, so an option that adds manager time can still win on impact.'],['Kano / opportunity scoring','Needs satisfaction surveys. I have behavior logs.'],['MoSCoW','Sorts features inside a chosen scope. I\'m still choosing the problem.']];
+$('#bWhy').innerHTML=why.map(([h,p])=>`<div class="card"><span class="chip tag">Not used</span><h3>${esc(h)}</h3><p>${esc(p)}</p></div>`).join('');
+const rank=[['A · Queue doesn\'t know what matters','Pass: adds no time, one sprint, proven',5,5,4,5,4,'1st'],['C · Nobody sees who isn\'t looking','Pass only as a number; fails if it pushes D6/D7 to review more (+7.7 min/week per store)',3,2,4,4,3,'2nd: just the “see it” part'],['B · Reviewed isn\'t read','Fails: forced timers or required notes add time',4,4,3,4,3,'Knocked out: attack through A']];
+const W=[.35,.2,.2,.15,.1];
+$('#bRank tbody').innerHTML=rank.map((r,i)=>{const sc=W.reduce((a,w,k)=>a+w*r[2+k],0);const out=i===2;return `<tr${i===0?' class="hl"':''}${out?' style="opacity:.55"':''}><td style="font-weight:500">${esc(r[0])}</td><td>${esc(r[1])}</td>${[2,3,4,5,6].map(k=>`<td class="n">${r[k]}</td>`).join('')}<td class="n" style="font:480 20px var(--h)">${sc.toFixed(1)}${out?'*':''}</td><td style="font-weight:500">${esc(r[7])}</td></tr>`}).join('')+'<tr><td colspan="9" class="note" style="border:0">* Scored for reference only. It failed the hard constraints, so it was out before scoring.</td></tr>';
+/* flat chart */
+const tByRisk=[...D.types].sort((a,b)=>b.cc-a.cc);
+whenSeen($('#cFlat'),()=>hasChart&&new Chart($('#cFlat'),{type:'bar',data:{labels:tByRisk.map(t=>t.t),datasets:[{label:'Real',data:tByRisk.map(t=>t.cc),backgroundColor:INK,borderRadius:5,maxBarThickness:34},{label:'Reviewed',data:tByRisk.map(t=>t.rr),backgroundColor:BLUE,borderRadius:5,maxBarThickness:34}]},options:{scales:{y:{min:0,max:60,ticks:{callback:pct},grid},x:{grid:noGrid}},plugins:{tooltip:{callbacks:{label:c=>`${c.dataset.label}: ${c.raw}%`}}}},plugins:[valLabels(v=>Math.round(v)+'%')]}));
+/* capacity slider */
+const mixAvg=D.types.reduce((s,t)=>s+t.share/100*t.cc/100,0);
+const setK=k=>{const today=k*mixAvg;let left=k,rk=0;for(const t of tByRisk){const n=Math.min(left,12*t.share/100);rk+=n*t.cc/100;left-=n;if(left<=0)break;}
+ $('#kOut').textContent=k;$('#kToday').textContent=today.toFixed(1);$('#kRank').textContent=rk.toFixed(1);$('#kLift').textContent=today?'+'+Math.round((rk/today-1)*100)+'%':'—';
+ $('#kNote').textContent=k===12?'At 12 of 12, order stops mattering: every alert gets seen either way. Ranking only helps because managers can\'t get through everything, so the limit on their time is what creates the problem.':`Ranked, the ${k} reviews go to the riskiest types first. Across all 120 real stores the same move gives +48% (1,188 → 1,755 expected), an upper bound that assumes managers follow the order and read carefully.`;};
+$('#kRev').addEventListener('input',e=>setK(+e.target.value));setK(6);
+/* who gets what */
+const who=[['Marcus, District Manager','Junk stops competing with real risk.','Price overrides no longer sit one-for-one beside manual card entries, so his managers\' queue feels useful again.'],['Dana, Director of Loss Prevention','On-time coverage per store.','High-risk alerts reviewed, and reviewed on time within 48 hours, with fast reviews shown alongside. It answers “which stores?”.'],['Priya, VP of Store Operations','Nobody is asked to review more.','The design keeps the number of reviews the same and points it at riskier alerts. Price overrides use 36% of review time today.'],['Engineering lead','One ranking rule from a field that exists.','Alert type is already on every alert. The number for Dana is a count, not a new dashboard. If even that is too much, it moves to the next sprint.']];
+$('#bWho').innerHTML=who.map(([w,q,p])=>`<div class="card claim"><div class="who2">${esc(w)}</div><blockquote>${esc(q)}</blockquote><p>${esc(p)}</p></div>`).join('');
+const vk={ok:['v-ok','Holds'],mid:['v-mid','Partly'],q:['v-no','Unknown']};
+const bst=[['Do managers already go for the risky ones?','No. Every type is reviewed 49–51%, even in D6/D7.','ok'],['Will ranking catch more?','Same reviews in risk order: 1,188 → 1,755 expected real issues (+48%). An upper bound.','ok'],['Isn\'t that just freeing time?','No. The +48% keeps time and review count fixed; only the order changes. Freed time is a separate bonus.','ok'],['Does it help D6/D7?','Same low effort, risk order: 115 → 211 expected. Helps, doesn\'t close the gap; that\'s why the shared number matters.','mid'],['Is it time-neutral?','Estimated: freed price-override time could pay for ~2,100 extra high-risk reviews (~615 real issues), giving up ~73–100 price-override issues.','ok'],['What if price overrides hide real fraud?','Lower them in the queue, keep them reachable, never auto-dismiss.','mid'],['Will managers follow the order?','Unknown: the file doesn\'t show how they pick. Test after release.','mid'],['Must every alert be dispositioned for audit?','Unknown. That would block treating price overrides differently. To ask Agilence.','q']];
+$('#bStress tbody').innerHTML=bst.map(r=>`<tr><td style="font-weight:500">${esc(r[0])}</td><td>${esc(r[1])}</td><td class="${vk[r[2]][0]}">${vk[r[2]][1]}</td></tr>`).join('');
+const bout=[['A full coverage dashboard','Too big for one sprint; one coverage table covers the core need','Dana gets one table, not drill-downs'],['Forcing careful reviews (timers, required notes)','Adds time and invites gaming','Click-throughs only improve indirectly'],['Receipt and video evidence','Needs a POS integration','Price overrides stay hard to prove'],['Reason codes at dismissal','Adds a tap per alert; the data doesn\'t prove it\'s the top need. The strongest next step, because it teaches the ranking','My own earlier idea waits its turn'],['Bulk dismiss','Makes rubber-stamping easier','Alerts are still marked one at a time'],['Fixing why D6/D7 don\'t review','A people question for Dana and Marcus, not a feature','The product makes it visible; management acts'],['Keeping price overrides at the same priority','When reviewed carefully they confirm about 5% of the time, against 19–44% for the other types','Accepted tradeoff: price overrides get reviewed later. Over the 8 weeks that is 73 confirmed price overrides ($1.9K, 1.6% of confirmed dollars); a guardrail tracks confirmed price overrides per week.']];
+$('#bOut tbody').innerHTML=bout.map(r=>`<tr><td style="font-weight:500">${esc(r[0])}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join('');
+
+
+/* ================= SOLUTION (PART C) ================= */
+const north=[['Stickiness and renewal','Every store actively working its alerts. That is the “grow your reach up to 20×” promise. A location that never opens its queue is the first one questioned at renewal; today that is 30 stores in D6 and D7.'],['Proof of ROI to the buyer','Agilence is sold on return on investment. Confirmed issues are that return. More of them, visible per store, is what Dana takes to her CFO.'],['Better data for the AI','Every careful review is a labelled example. More careful reviews on the alerts that matter means better training data, which supports selling Agilence AI.']];
+$('#cNorth').innerHTML=north.map(([h,p])=>`<div class="card"><h3>${esc(h)}</h3><p>${esc(p)}</p></div>`).join('');
+const opps=[['Managers can’t tell which alerts are real',['Sort queue by risk','“Review first” risk tiers','Risk label with the reason','Daily top-5 focus list','ML risk score per alert','Nudge if unread after 24h','Forced 30-second timer']],['Leaders can’t see where alerts go unread',['Coverage per store','Weekly digest to DMs','Full coverage dashboard','Store leaderboard']],['Noise eats attention',['Group price overrides weekly','Auto-close small overrides','Raise vendor thresholds','Bulk dismiss']]];
+$('#cTree').innerHTML=opps.map(([o,s])=>`<div><div class="tnode" style="background:#EEEDFE;border-color:#CECBF6"><b>${esc(o)}</b></div><div style="display:flex;flex-direction:column;gap:8px;margin-top:10px">${s.map(x=>`<span class="chip" style="text-align:center;padding:9px 10px;font-size:14px">${esc(x)}</span>`).join('')}</div></div>`).join('');
+const knock=[['ML risk score per alert','Needs model work well beyond a sprint','One sprint'],['Full coverage dashboard','Too large for a sprint; one table meets the core need','One sprint'],['Raise vendor thresholds','Not Agilence’s product to change','Feasibility'],['Auto-close small price overrides','Could hide real fraud and may break audit rules','Risk to the buyer'],['Bulk dismiss','Makes rubber-stamping faster','Review quality'],['Forced 30-second timer','Adds time and invites waiting out the clock','No added time'],['Store leaderboard','Shames managers and invites gaming','Risk to the buyer']];
+$('#cKnock tbody').innerHTML=knock.map(r=>`<tr><td style="font-weight:500">${esc(r[0])}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join('');
+$('#cMatrix').innerHTML=`<svg width="100%" viewBox="0 0 680 430" role="img" aria-label="Impact versus effort matrix"><rect x="80" y="40" width="280" height="170" fill="#E8F0FE"/><line x1="80" y1="380" x2="640" y2="380" stroke="#9AA0A6"/><line x1="80" y1="40" x2="80" y2="380" stroke="#9AA0A6"/><line x1="360" y1="40" x2="360" y2="380" stroke="#DADCE0" stroke-dasharray="4 4"/><line x1="80" y1="210" x2="640" y2="210" stroke="#DADCE0" stroke-dasharray="4 4"/>
+<g font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#121317"><text x="92" y="62" font-size="14" font-weight="500">Do now</text><text x="360" y="410" text-anchor="middle" fill="#5F6368">Effort to build →</text><text x="20" y="214" fill="#5F6368">Impact ↑</text>
+<g fill="#1A73E8"><circle cx="248" cy="78" r="6"/><circle cx="164" cy="125" r="6"/><circle cx="276" cy="142" r="6"/><circle cx="192" cy="176" r="6"/><circle cx="220" cy="237" r="6"/></g>
+<text x="258" y="82">“Review first” tiers</text><text x="174" y="114">Sort by risk</text><text x="286" y="146">Coverage per store</text><text x="202" y="190">Risk label + reason</text><text x="230" y="241">Daily top-5</text>
+<g fill="#121317"><circle cx="388" cy="193" r="6"/><circle cx="444" cy="159" r="6"/><circle cx="388" cy="251" r="6"/></g>
+<text x="398" y="197">Nudge if unread 24h</text><text x="454" y="163">Group price overrides</text><text x="398" y="255">Weekly DM digest</text>
+<g fill="#C4C8CC"><circle cx="584" cy="81" r="6"/><circle cx="539" cy="227" r="6"/><circle cx="472" cy="278" r="6"/><circle cx="192" cy="278" r="6"/><circle cx="388" cy="312" r="6"/><circle cx="248" cy="319" r="6"/><circle cx="136" cy="346" r="6"/></g>
+<g fill="#9AA0A6"><text x="574" y="85" text-anchor="end">ML risk score</text><text x="549" y="231">Full dashboard</text><text x="482" y="282">Raise thresholds</text><text x="202" y="282">Auto-close overrides</text><text x="398" y="316">Leaderboard</text><text x="258" y="323">Forced timer</text><text x="146" y="350">Bulk dismiss</text></g>
+<g transform="translate(470,350)"><circle r="5" fill="#1A73E8"/><text x="10" y="4">Do now</text><circle cx="68" r="5" fill="#121317"/><text x="78" y="4">Later</text><circle cx="122" r="5" fill="#C4C8CC"/><text x="132" y="4">Out</text></g></g></svg>`;
+const Y='<span class="v-ok">✓</span>',N='<span style="color:var(--grey)">–</span>';
+const serve=[['“Review first” tiers',Y,'Indirectly',Y,Y,Y+' more confirmed'],['Sort by risk',Y,N,Y,Y,Y],['Risk label + reason',Y+' builds trust',N,Y,Y,Y],['Coverage per store',N,Y,Y,Y,Y+' ROI visible'],['Daily top-5',Y,N,Y,Y,'Overlaps tiers']];
+$('#cServe tbody').innerHTML=serve.map((r,i)=>`<tr${i===0||i===2||i===3?' class="hl"':''}><td style="font-weight:500">${esc(r[0])}</td>${r.slice(1).map(c=>`<td>${c}</td>`).join('')}</tr>`).join('');
+const stab={'Manual card entry':[38,45,46,43,35,47,46,54],'No-receipt refund':[31,26,34,37,28,30,34,29],'Post-void':[31,14,30,20,23,29,25,25],'Employee discount':[15,26,17,17,14,21,21,21],'Price override':[5,8,4,5,5,6,1,5]};
+const stC={'Manual card entry':[INK,[]],'No-receipt refund':['#5F6368',[6,4]],'Post-void':['#9AA0A6',[2,3]],'Employee discount':['#BFC4CA',[8,3,2,3]],'Price override':[BLUE,[]]};
+$('#cStabLeg').innerHTML=Object.keys(stab).map(k=>`<span><i style="background:${stC[k][0]}"></i>${esc(k)}</span>`).join('');
+whenSeen($('#cStab'),()=>hasChart&&new Chart($('#cStab'),{type:'line',data:{labels:['W1','W2','W3','W4','W5','W6','W7','W8'],datasets:Object.entries(stab).map(([k,v])=>({label:k,data:v,borderColor:stC[k][0],backgroundColor:stC[k][0],borderDash:stC[k][1],borderWidth:2,pointRadius:3,tension:.25}))},options:{scales:{y:{min:0,max:60,ticks:{callback:pct},grid,title:{display:true,text:'Share confirmed (reviews over 30s)'}},x:{grid:noGrid}},plugins:{tooltip:{mode:'index',intersect:false,callbacks:{label:c=>`${c.dataset.label}: ${c.raw}%`}}}}}));
+const tbox=[['2 days','Sort the queue by alert type, with no explanation','Managers see alerts jump around without knowing why; trust drops. Too crude.'],['2 weeks (the sprint)','Risk tiers, a “why it’s here” label on each alert, and a coverage table for the LP director','The core. This is what ships.'],['2 quarters','A per-alert risk model, dismissal reasons that teach it, receipt and video evidence, district digests, a full dashboard','The direction. The sprint is step one toward it.']];
+$('#cTime tbody').innerHTML=tbox.map((r,i)=>`<tr${i===1?' class="hl"':''}><td style="font-weight:500;white-space:nowrap">${esc(r[0])}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join('');
+const asm=[['Risk by type stays stable','8 weeks of data','ok','Already tested: top and bottom tiers never moved'],['Managers work from the top of the queue','Switch it on for some stores only; in week one, measure the share of reviews taken from “Review first”','mid','Pilot'],['Managers trust the label','Walk five store managers through the prototype','mid','Prototype'],['Lower priority for price overrides doesn’t hide fraud','Track confirmed price-override issues weekly','mid','Guardrail'],['Dana finds the new numbers credible','Show Dana the old and new numbers side by side','mid','Prototype'],['It fits in one sprint','Engineering spike: alert type exists on every alert; confirm the queue supports sections','q','Ask Engineering']];
+const sv={ok:'v-ok',mid:'v-mid',q:'v-no'};
+$('#cAssume tbody').innerHTML=asm.map(r=>`<tr><td style="font-weight:500">${esc(r[0])}</td><td>${esc(r[1])}</td><td class="${sv[r[2]]}">${esc(r[3])}</td></tr>`).join('');
+const qa=[['Price override','$18','Mon 9:02am','L'],['Post-void','$64','Mon 11:40am','M'],['Price override','$31','Mon 2:15pm','L'],['Manual card entry','$240','Mon 4:51pm','H'],['Employee discount','$47','Tue 8:30am','M'],['No-receipt refund','$129','Tue 10:05am','H']];
+const tierName={H:'Review first',M:'Medium',L:'Lower risk'},tierWhy={H:'Often confirmed (31–44%)',M:'Sometimes confirmed (19–24%)',L:'Rarely confirmed (~5%)'};
+const qRow=(r,showTier)=>`<div style="display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;padding:10px 0;border-bottom:1px solid var(--line)"><span style="font-weight:500">${esc(r[0])} · ${esc(r[1])}</span><span style="color:var(--grey);font-size:13px">${esc(r[2])}</span>${showTier?`<span style="font-size:13px;color:${r[3]==='H'?'#0B57D0':'var(--mid)'}">${tierWhy[r[3]]}</span>`:''}</div>`;
+$('#qBefore').innerHTML=qa.map(r=>qRow(r,false)).join('')+'<p class="note">Six example alerts, oldest first as in today’s queue. If only the first three were reviewed, the two riskiest, at positions 4 and 6, would be missed.</p>';
+$('#qAfter').innerHTML=['H','M','L'].map(t=>`<div style="margin-top:6px"><span class="chip${t==='H'?' b':''}">${tierName[t]}</span>${qa.filter(r=>r[3]===t).map(r=>qRow(r,true)).join('')}</div>`).join('')+'<p class="note">Same six alerts, nothing hidden. Three reviews now reach the two riskiest first.</p>';
+const parts=[['Risk tiers in the queue','Alerts sorted into Review first, Medium and Lower risk; oldest first within each, so older alerts aren’t left behind. Nothing is hidden or auto-closed.','First release'],['“Why it’s here” label','Plain-language reason on each alert, e.g. “When reviewed carefully, manual card entries are confirmed 44% of the time.”','First release'],['Tiers from Brightwater’s own data','Hardcoded to Brightwater’s confirmed outcomes from the 8 weeks; nobody can change them in the first release.','First release'],['On-time coverage table for the LP director','For each store: high-risk alerts reviewed, and reviewed on time within 48 hours, with late, pending and 30-seconds-or-less reviews shown alongside, beside the old review rate.','First release'],['Per-store switch','The LP director turns it on for some stores to pilot and prove the impact. Switching off is the rollback.','First release'],['Nudge on Review first alerts unmarked after 24h','Pushes more of the riskiest alerts to be reviewed on time.','Fast follow'],['District view for district managers','Where each store’s review time goes and how many real issues it finds.','Fast follow'],['Tier settings page (read-only)','A read-only page for the LP director showing each tier and the data behind it.','Fast follow'],['“My review time” page for store managers','Review time before and after the switch, for one store.','Good to have'],['Automatic tier recalculation','Weekly recalculation of the tiers, and tiering for new vendor alert types.','Later'],['Per-alert model, dismissal reasons, evidence','Learns from outcomes; adds receipt and video context.','Later']];
+const relC={'First release':'chip b','Fast follow':'chip','Good to have':'chip','Later':'chip'};
+$('#cParts tbody').innerHTML=parts.map(r=>`<tr><td style="font-weight:500">${esc(r[0])}</td><td>${esc(r[1])}</td><td><span class="${relC[r[2]]}">${esc(r[2])}</span></td></tr>`).join('');
+const whyC=[['For store managers and Marcus','The same number of reviews, pointed at the alerts most likely to be real. In a simulation on 8 weeks of data, that finds up to 48% more real issues, if managers work from the top and review carefully.'],['For Dana','A table that answers “which stores?”: high-risk alerts reviewed, and reviewed on time within 48 hours. Today: 50.7% and 31.5% across the chain; 19.3% and 11.8% in D6 and D7. Reviews of 30 seconds or less are shown, not hidden.'],['For Priya and Engineering','Designed so nobody is asked to review more alerts. Built on the alert type every alert already carries, scoped to one sprint.'],['For Agilence','More confirmed issues per location is the ROI story; visible coverage is the renewal story; more careful reviews on high-risk alerts is better data for the AI.']];
+$('#cWhy').innerHTML=whyC.map(([h,p])=>`<div class="card"><h3>${esc(h)}</h3><p>${esc(p)}</p></div>`).join('');
+
+
+/* ================= PROTOTYPE ================= */
+const G=typeof gsap!=='undefined', ST=G&&typeof ScrollTrigger!=='undefined', SPLIT=G&&typeof SplitText!=='undefined';
+if(G){gsap.registerPlugin(...[ST?ScrollTrigger:null,SPLIT?SplitText:null].filter(Boolean));}
+const RATE={'Manual card entry':44,'No-receipt refund':31,'Post-void':24,'Employee discount':19,'Price override':5};
+const TIER={'Manual card entry':'H','No-receipt refund':'H','Post-void':'M','Employee discount':'M','Price override':'L'};
+const PLUR={'Manual card entry':'manual card entries','No-receipt refund':'no-receipt refunds','Post-void':'post-voids','Employee discount':'employee discounts','Price override':'price overrides'};
+const TN={H:'Review first',M:'Medium',L:'Lower risk'};
+const TW={H:'When reviewed carefully, confirmed 31–44% of the time at Brightwater',M:'When reviewed carefully, confirmed 19–24% of the time at Brightwater',L:'When reviewed carefully, confirmed about 5% of the time. Still listed, still yours to review'};
+const whyT=t=>TIER[t]==='L'?'When reviewed carefully, price overrides are rarely confirmed (about 5%)':`When reviewed carefully, ${PLUR[t]} are confirmed ${RATE[t]}% of the time`;
+const NOW=new Date(2026,9,26,23,55);const NOWS='Mon Oct 26, 11:55pm';
+const AL=[['A105587',21,7,57,'No-receipt refund',108.36,'E05702'],['A105584',21,8,36,'Price override',13.48,'E05711'],['A105614',21,9,20,'Price override',26.39,'E05718'],['A105563',22,19,26,'Manual card entry',20.56,'E05710'],['A105575',23,11,19,'No-receipt refund',147.96,'E05717'],['A105609',23,16,50,'Price override',18.89,'E05709'],['A105556',23,20,13,'Price override',34.54,'E05725'],['A105590',24,16,32,'Manual card entry',195.39,'E05702'],['A105547',24,16,59,'Price override',36.40,'E05703'],['A105554',24,19,10,'No-receipt refund',195.26,'E05704'],['A105560',24,20,48,'Employee discount',57.22,'E05702']].map(r=>({id:r[0],t:new Date(2026,9,r[1],r[2],r[3]),type:r[4],amt:r[5],emp:r[6]}));
+const DAYS=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+const fmt=d=>{let h=d.getHours(),m=String(d.getMinutes()).padStart(2,'0'),ap=h<12?'am':'pm';h=h%12||12;return `${DAYS[d.getDay()]} Oct ${d.getDate()}, ${h}:${m}${ap}`};
+const age=d=>{const hr=(NOW-d)/36e5;return hr<24?`${Math.round(hr)}h ago`:`${Math.floor(hr/24)}d ago`};
+const NOTES={1:['Tiers, not filters','Alerts are grouped by how often each type is confirmed at Brightwater. The order changes; nothing is removed.','Story 1'],2:['A reason on every alert','A plain confirm rate tells the manager why an alert sits where it does. It says “when reviewed carefully”, because that is what the rate measures.','Story 2'],3:['Lower risk stays reachable','Price overrides are listed and can be marked as before. Nothing is auto-closed, so a real override pattern can still surface.','Story 1 · guardrail'],4:['Oldest first within a tier','Inside each tier the oldest alert comes first, so older high-risk alerts aren’t left behind. In the data, no alert was reviewed more than about 6 days after it was flagged.','Story 1'],5:['Marking works exactly as today','The same two outcomes in the same place, so there is nothing new to learn. These outcomes are also what the tiers were calculated from.','Story 1'],6:['On-time coverage for the LP director','For each store: high-risk alerts reviewed, and reviewed on time within 48 hours, with late reviews, pending alerts and reviews of 30 seconds or less shown alongside. Every figure is defined on screen; nothing is subtracted.','Story 3'],7:['The risk-first switch','Only the LP director can switch a store on or off. Switching off is the rollback: the queue goes back to oldest first and every alert and outcome stays as it was.','Story 4']};
+const pin=n=>`<i class="pin" data-n="${n}" role="button" tabindex="0" aria-label="Design note ${n}">${n}</i>`;
+let openIds=new Set(AL.map(a=>a.id)),nRev=0,nConf=0,curId=null,role='sm',pane='queue';
+const COV=[{"s":"S001","d":"D1","n":26,"on":11,"late":7,"lc":3,"nr":8,"pend":0,"fast":3,"rr":56.6},{"s":"S002","d":"D1","n":24,"on":9,"late":9,"lc":2,"nr":6,"pend":0,"fast":3,"rr":66.7},{"s":"S003","d":"D1","n":26,"on":7,"late":7,"lc":6,"nr":12,"pend":0,"fast":1,"rr":52.1},{"s":"S004","d":"D1","n":26,"on":8,"late":4,"lc":1,"nr":13,"pend":1,"fast":4,"rr":60.2},{"s":"S005","d":"D1","n":34,"on":10,"late":6,"lc":4,"nr":18,"pend":0,"fast":3,"rr":51.9},{"s":"S006","d":"D1","n":21,"on":7,"late":6,"lc":1,"nr":8,"pend":0,"fast":5,"rr":55.1},{"s":"S007","d":"D1","n":35,"on":10,"late":9,"lc":2,"nr":16,"pend":0,"fast":2,"rr":62.2},{"s":"S008","d":"D1","n":33,"on":12,"late":4,"lc":0,"nr":17,"pend":0,"fast":12,"rr":59.4},{"s":"S009","d":"D1","n":35,"on":14,"late":7,"lc":1,"nr":13,"pend":1,"fast":2,"rr":56.9},{"s":"S010","d":"D1","n":29,"on":12,"late":6,"lc":3,"nr":11,"pend":0,"fast":3,"rr":58.8},{"s":"S011","d":"D1","n":45,"on":17,"late":8,"lc":0,"nr":20,"pend":0,"fast":21,"rr":57.3},{"s":"S012","d":"D1","n":46,"on":20,"late":6,"lc":2,"nr":19,"pend":1,"fast":3,"rr":59.0},{"s":"S013","d":"D1","n":31,"on":12,"late":6,"lc":0,"nr":13,"pend":0,"fast":8,"rr":59.8},{"s":"S014","d":"D1","n":36,"on":8,"late":10,"lc":4,"nr":18,"pend":0,"fast":1,"rr":53.2},{"s":"S015","d":"D1","n":36,"on":14,"late":11,"lc":0,"nr":11,"pend":0,"fast":18,"rr":64.3},{"s":"S016","d":"D2","n":23,"on":6,"late":10,"lc":5,"nr":7,"pend":0,"fast":2,"rr":60.7},{"s":"S017","d":"D2","n":36,"on":14,"late":10,"lc":1,"nr":12,"pend":0,"fast":19,"rr":62.1},{"s":"S018","d":"D2","n":28,"on":16,"late":3,"lc":0,"nr":9,"pend":0,"fast":14,"rr":64.9},{"s":"S019","d":"D2","n":26,"on":10,"late":7,"lc":2,"nr":9,"pend":0,"fast":3,"rr":60.0},{"s":"S020","d":"D2","n":54,"on":26,"late":10,"lc":4,"nr":18,"pend":0,"fast":3,"rr":60.1},{"s":"S021","d":"D2","n":28,"on":12,"late":8,"lc":2,"nr":8,"pend":0,"fast":4,"rr":64.6},{"s":"S022","d":"D2","n":28,"on":14,"late":10,"lc":1,"nr":4,"pend":0,"fast":15,"rr":64.5},{"s":"S023","d":"D2","n":34,"on":7,"late":7,"lc":1,"nr":20,"pend":0,"fast":3,"rr":51.3},{"s":"S024","d":"D2","n":23,"on":9,"late":6,"lc":1,"nr":8,"pend":0,"fast":3,"rr":56.7},{"s":"S025","d":"D2","n":22,"on":9,"late":6,"lc":0,"nr":7,"pend":0,"fast":4,"rr":60.2},{"s":"S026","d":"D2","n":37,"on":18,"late":6,"lc":3,"nr":13,"pend":0,"fast":2,"rr":69.6},{"s":"S027","d":"D2","n":24,"on":10,"late":6,"lc":3,"nr":8,"pend":0,"fast":6,"rr":66.7},{"s":"S028","d":"D2","n":33,"on":15,"late":6,"lc":1,"nr":12,"pend":0,"fast":15,"rr":64.0},{"s":"S029","d":"D2","n":25,"on":9,"late":9,"lc":3,"nr":7,"pend":0,"fast":3,"rr":67.6},{"s":"S030","d":"D2","n":27,"on":9,"late":7,"lc":1,"nr":11,"pend":0,"fast":3,"rr":53.2},{"s":"S031","d":"D3","n":55,"on":25,"late":14,"lc":8,"nr":15,"pend":1,"fast":4,"rr":61.4},{"s":"S032","d":"D3","n":27,"on":13,"late":7,"lc":0,"nr":7,"pend":0,"fast":17,"rr":73.0},{"s":"S033","d":"D3","n":32,"on":13,"late":8,"lc":4,"nr":11,"pend":0,"fast":4,"rr":59.8},{"s":"S034","d":"D3","n":34,"on":9,"late":9,"lc":2,"nr":16,"pend":0,"fast":2,"rr":64.5},{"s":"S035","d":"D3","n":33,"on":9,"late":10,"lc":3,"nr":13,"pend":1,"fast":5,"rr":65.9},{"s":"S036","d":"D3","n":40,"on":15,"late":8,"lc":1,"nr":17,"pend":0,"fast":11,"rr":61.8},{"s":"S037","d":"D3","n":21,"on":9,"late":2,"lc":1,"nr":8,"pend":2,"fast":7,"rr":56.9},{"s":"S038","d":"D3","n":30,"on":10,"late":5,"lc":2,"nr":15,"pend":0,"fast":4,"rr":56.5},{"s":"S039","d":"D3","n":40,"on":12,"late":9,"lc":0,"nr":18,"pend":1,"fast":2,"rr":58.3},{"s":"S040","d":"D3","n":29,"on":13,"late":5,"lc":2,"nr":11,"pend":0,"fast":3,"rr":58.8},{"s":"S041","d":"D3","n":45,"on":11,"late":9,"lc":3,"nr":25,"pend":0,"fast":6,"rr":55.3},{"s":"S042","d":"D3","n":37,"on":11,"late":14,"lc":3,"nr":12,"pend":0,"fast":5,"rr":66.7},{"s":"S043","d":"D3","n":27,"on":12,"late":6,"lc":2,"nr":8,"pend":1,"fast":4,"rr":55.6},{"s":"S044","d":"D3","n":34,"on":8,"late":10,"lc":1,"nr":16,"pend":0,"fast":1,"rr":64.0},{"s":"S045","d":"D3","n":43,"on":15,"late":12,"lc":4,"nr":14,"pend":2,"fast":5,"rr":58.1},{"s":"S046","d":"D4","n":27,"on":9,"late":6,"lc":2,"nr":12,"pend":0,"fast":2,"rr":56.2},{"s":"S047","d":"D4","n":31,"on":16,"late":4,"lc":0,"nr":10,"pend":1,"fast":2,"rr":55.3},{"s":"S048","d":"D4","n":24,"on":9,"late":5,"lc":0,"nr":9,"pend":1,"fast":1,"rr":65.8},{"s":"S049","d":"D4","n":24,"on":10,"late":7,"lc":1,"nr":7,"pend":0,"fast":1,"rr":62.7},{"s":"S050","d":"D4","n":38,"on":14,"late":8,"lc":6,"nr":16,"pend":0,"fast":2,"rr":56.3},{"s":"S051","d":"D4","n":39,"on":16,"late":10,"lc":1,"nr":13,"pend":0,"fast":19,"rr":62.6},{"s":"S052","d":"D4","n":21,"on":8,"late":6,"lc":0,"nr":7,"pend":0,"fast":9,"rr":63.9},{"s":"S053","d":"D4","n":42,"on":16,"late":9,"lc":3,"nr":17,"pend":0,"fast":4,"rr":69.2},{"s":"S054","d":"D4","n":33,"on":9,"late":4,"lc":0,"nr":20,"pend":0,"fast":4,"rr":46.2},{"s":"S055","d":"D4","n":51,"on":22,"late":11,"lc":2,"nr":18,"pend":0,"fast":7,"rr":62.3},{"s":"S056","d":"D4","n":42,"on":15,"late":10,"lc":2,"nr":16,"pend":1,"fast":19,"rr":58.7},{"s":"S057","d":"D4","n":21,"on":6,"late":4,"lc":2,"nr":11,"pend":0,"fast":1,"rr":62.8},{"s":"S058","d":"D4","n":26,"on":7,"late":7,"lc":3,"nr":12,"pend":0,"fast":8,"rr":55.4},{"s":"S059","d":"D4","n":27,"on":11,"late":6,"lc":1,"nr":10,"pend":0,"fast":3,"rr":62.5},{"s":"S060","d":"D4","n":33,"on":20,"late":9,"lc":4,"nr":4,"pend":0,"fast":5,"rr":69.8},{"s":"S061","d":"D5","n":39,"on":12,"late":12,"lc":4,"nr":14,"pend":1,"fast":3,"rr":62.9},{"s":"S062","d":"D5","n":33,"on":16,"late":9,"lc":2,"nr":8,"pend":0,"fast":4,"rr":62.8},{"s":"S063","d":"D5","n":37,"on":14,"late":3,"lc":0,"nr":19,"pend":1,"fast":2,"rr":59.0},{"s":"S064","d":"D5","n":24,"on":6,"late":7,"lc":0,"nr":11,"pend":0,"fast":11,"rr":64.4},{"s":"S065","d":"D5","n":32,"on":15,"late":5,"lc":2,"nr":11,"pend":1,"fast":1,"rr":61.1},{"s":"S066","d":"D5","n":21,"on":9,"late":5,"lc":0,"nr":5,"pend":2,"fast":2,"rr":58.8},{"s":"S067","d":"D5","n":26,"on":7,"late":7,"lc":3,"nr":12,"pend":0,"fast":1,"rr":62.2},{"s":"S068","d":"D5","n":13,"on":3,"late":2,"lc":0,"nr":8,"pend":0,"fast":1,"rr":52.4},{"s":"S069","d":"D5","n":26,"on":11,"late":7,"lc":2,"nr":8,"pend":0,"fast":3,"rr":62.8},{"s":"S070","d":"D5","n":32,"on":13,"late":10,"lc":3,"nr":9,"pend":0,"fast":6,"rr":57.3},{"s":"S071","d":"D5","n":21,"on":6,"late":4,"lc":0,"nr":10,"pend":1,"fast":6,"rr":54.4},{"s":"S072","d":"D5","n":28,"on":10,"late":6,"lc":4,"nr":12,"pend":0,"fast":2,"rr":57.9},{"s":"S073","d":"D5","n":26,"on":9,"late":1,"lc":0,"nr":16,"pend":0,"fast":3,"rr":50.0},{"s":"S074","d":"D5","n":36,"on":16,"late":7,"lc":5,"nr":11,"pend":2,"fast":2,"rr":66.3},{"s":"S075","d":"D5","n":32,"on":11,"late":9,"lc":3,"nr":12,"pend":0,"fast":4,"rr":59.7},{"s":"S076","d":"D6","n":35,"on":4,"late":4,"lc":1,"nr":27,"pend":0,"fast":0,"rr":23.1},{"s":"S077","d":"D6","n":21,"on":3,"late":1,"lc":0,"nr":17,"pend":0,"fast":0,"rr":19.0},{"s":"S078","d":"D6","n":33,"on":3,"late":0,"lc":0,"nr":30,"pend":0,"fast":0,"rr":18.1},{"s":"S079","d":"D6","n":26,"on":2,"late":3,"lc":1,"nr":21,"pend":0,"fast":1,"rr":16.4},{"s":"S080","d":"D6","n":40,"on":6,"late":4,"lc":1,"nr":29,"pend":1,"fast":4,"rr":25.2},{"s":"S081","d":"D6","n":42,"on":8,"late":4,"lc":2,"nr":30,"pend":0,"fast":3,"rr":21.3},{"s":"S082","d":"D6","n":27,"on":4,"late":4,"lc":1,"nr":18,"pend":1,"fast":0,"rr":20.7},{"s":"S083","d":"D6","n":28,"on":2,"late":0,"lc":0,"nr":26,"pend":0,"fast":0,"rr":20.4},{"s":"S084","d":"D6","n":32,"on":6,"late":2,"lc":0,"nr":23,"pend":1,"fast":2,"rr":35.2},{"s":"S085","d":"D6","n":23,"on":1,"late":3,"lc":2,"nr":19,"pend":0,"fast":1,"rr":21.7},{"s":"S086","d":"D6","n":33,"on":3,"late":2,"lc":0,"nr":28,"pend":0,"fast":2,"rr":18.3},{"s":"S087","d":"D6","n":26,"on":5,"late":4,"lc":2,"nr":17,"pend":0,"fast":0,"rr":25.3},{"s":"S088","d":"D6","n":39,"on":7,"late":6,"lc":2,"nr":26,"pend":0,"fast":3,"rr":26.6},{"s":"S089","d":"D6","n":41,"on":6,"late":1,"lc":1,"nr":34,"pend":0,"fast":1,"rr":17.3},{"s":"S090","d":"D6","n":37,"on":5,"late":6,"lc":1,"nr":25,"pend":1,"fast":4,"rr":29.1},{"s":"S091","d":"D7","n":28,"on":3,"late":3,"lc":0,"nr":21,"pend":1,"fast":4,"rr":22.1},{"s":"S092","d":"D7","n":30,"on":7,"late":1,"lc":0,"nr":20,"pend":2,"fast":2,"rr":18.4},{"s":"S093","d":"D7","n":32,"on":5,"late":2,"lc":2,"nr":25,"pend":0,"fast":1,"rr":12.2},{"s":"S094","d":"D7","n":25,"on":0,"late":1,"lc":0,"nr":22,"pend":2,"fast":1,"rr":11.5},{"s":"S095","d":"D7","n":36,"on":1,"late":0,"lc":0,"nr":35,"pend":0,"fast":0,"rr":11.7},{"s":"S096","d":"D7","n":29,"on":4,"late":1,"lc":0,"nr":24,"pend":0,"fast":1,"rr":23.0},{"s":"S097","d":"D7","n":18,"on":1,"late":0,"lc":0,"nr":16,"pend":1,"fast":0,"rr":15.9},{"s":"S098","d":"D7","n":20,"on":3,"late":3,"lc":3,"nr":14,"pend":0,"fast":1,"rr":23.3},{"s":"S099","d":"D7","n":1,"on":0,"late":0,"lc":0,"nr":1,"pend":0,"fast":0,"rr":0.0},{"s":"S100","d":"D7","n":46,"on":2,"late":4,"lc":1,"nr":39,"pend":1,"fast":4,"rr":16.4},{"s":"S101","d":"D7","n":47,"on":6,"late":3,"lc":1,"nr":37,"pend":1,"fast":3,"rr":18.1},{"s":"S102","d":"D7","n":51,"on":5,"late":3,"lc":1,"nr":40,"pend":3,"fast":3,"rr":18.0},{"s":"S103","d":"D7","n":48,"on":6,"late":2,"lc":0,"nr":38,"pend":2,"fast":3,"rr":16.1},{"s":"S104","d":"D7","n":22,"on":0,"late":2,"lc":0,"nr":19,"pend":1,"fast":1,"rr":11.3},{"s":"S105","d":"D7","n":23,"on":1,"late":0,"lc":0,"nr":22,"pend":0,"fast":0,"rr":20.0},{"s":"S106","d":"D8","n":41,"on":9,"late":12,"lc":5,"nr":20,"pend":0,"fast":5,"rr":58.3},{"s":"S107","d":"D8","n":24,"on":16,"late":2,"lc":0,"nr":6,"pend":0,"fast":13,"rr":62.8},{"s":"S108","d":"D8","n":20,"on":12,"late":3,"lc":1,"nr":4,"pend":1,"fast":2,"rr":68.0},{"s":"S109","d":"D8","n":36,"on":11,"late":11,"lc":4,"nr":14,"pend":0,"fast":2,"rr":64.4},{"s":"S110","d":"D8","n":25,"on":7,"late":7,"lc":3,"nr":11,"pend":0,"fast":0,"rr":53.4},{"s":"S111","d":"D8","n":50,"on":19,"late":6,"lc":1,"nr":24,"pend":1,"fast":2,"rr":61.0},{"s":"S112","d":"D8","n":33,"on":16,"late":5,"lc":1,"nr":10,"pend":2,"fast":14,"rr":64.8},{"s":"S113","d":"D8","n":34,"on":13,"late":8,"lc":4,"nr":13,"pend":0,"fast":2,"rr":53.6},{"s":"S114","d":"D8","n":27,"on":13,"late":5,"lc":0,"nr":9,"pend":0,"fast":0,"rr":56.5},{"s":"S115","d":"D8","n":40,"on":20,"late":10,"lc":2,"nr":10,"pend":0,"fast":21,"rr":62.4},{"s":"S116","d":"D8","n":33,"on":14,"late":6,"lc":2,"nr":13,"pend":0,"fast":3,"rr":61.5},{"s":"S117","d":"D8","n":47,"on":14,"late":14,"lc":4,"nr":19,"pend":0,"fast":7,"rr":63.2},{"s":"S118","d":"D8","n":51,"on":15,"late":16,"lc":6,"nr":20,"pend":0,"fast":16,"rr":61.2},{"s":"S119","d":"Unassigned","n":18,"on":5,"late":1,"lc":0,"nr":12,"pend":0,"fast":0,"rr":43.8},{"s":"S120","d":"Unassigned","n":26,"on":5,"late":4,"lc":0,"nr":17,"pend":0,"fast":1,"rr":27.4}];const ON=new Set(['S057','S012','S081','S095','S074']);let covF='all';
+const riskOn=()=>ON.has('S057');
+const aList=$('#aList'),drawer=$('#drawer'),pop=$('#pop'),frame=$('#appFrame');
+const row=(a,lab,p2)=>`<button class="arow" data-id="${a.id}"><span class="t"><b>${esc(a.type)}</b>${lab?`<small class="${TIER[a.type]}">${esc(whyT(a.type))}</small>`:`<small>${a.id}</small>`}</span><span class="amt">$${a.amt.toFixed(2)}</span><span class="meta">${fmt(a.t)} · ${age(a.t)}<br>Cashier ${a.emp}</span><span class="chev" aria-hidden="true">›</span>${p2?pin(2):''}</button>`;
+const renderQ=()=>{const items=AL.filter(a=>openIds.has(a.id)).sort((x,y)=>x.t-y.t);let h='';
+ if(riskOn()){h=['H','M','L'].map(t=>{const xs=items.filter(a=>TIER[a.type]===t);return `<div class="tsec"><div class="tsh"><span class="tchip ${t}">${TN[t]}</span><span class="cnt">${xs.length} open</span><span class="why">${TW[t]}</span>${t==='H'?pin(1):t==='M'?pin(4):pin(3)}</div>${xs.length?xs.map((a,i)=>row(a,true,t==='H'&&i===0)).join(''):'<div class="empty">No open alerts</div>'}</div>`}).join('');}
+ else h=`<div class="tsec"><div class="tsh"><h4>All alerts · oldest first</h4><span class="cnt">${items.length} open</span></div>${items.length?items.map(a=>row(a,false,false)).join(''):'<div class="empty">No open alerts</div>'}</div>`;
+ aList.innerHTML=h;$('#qCount').textContent=items.length;$('#aSub').textContent=`${items.length} open · ${NOWS} · risk-first ${riskOn()?'on':'off'} for S057`;$('#sRev').textContent=nRev;$('#sConf').textContent=nConf;
+ $$('[data-view]').forEach(x=>x.setAttribute('aria-pressed',(x.dataset.view==='risk')===riskOn()));};
+const slide=(el,show)=>{if(G)gsap.to(el,{xPercent:show?0:105,duration:.45,ease:show?'power3.out':'power3.in'});else el.style.transform=show?'none':'translateX(105%)';el.setAttribute('aria-hidden',!show)};
+if(G)gsap.set(drawer,{x:0,xPercent:105});
+const openDrawer=id=>{const a=AL.find(x=>x.id===id);if(!a)return;curId=id;const t=TIER[a.type];
+ drawer.innerHTML=`<div class="dh"><div>${riskOn()?`<span class="tchip ${t}">${TN[t]}</span>`:''}<h4>${esc(a.type)} · $${a.amt.toFixed(2)}</h4></div><button class="dx" aria-label="Close">×</button></div>
+ <div class="db">${riskOn()?`<div class="dwhy">Why it’s here: <b>${esc(whyT(a.type))}</b>. Based on 8 weeks of careful reviews at Brightwater.</div>`:''}
+ <div class="dkv"><span>Alert</span><b>${a.id}</b><span>Flagged</span><b>${fmt(a.t)}</b><span>Waiting</span><b>${age(a.t)}</b><span>Store</span><b>S057 · District 4</b><span>Cashier</span><b>${a.emp}</b><span>Amount</span><b>$${a.amt.toFixed(2)}</b></div></div>
+ <div class="da"><button class="bno" data-o="0">No issue</button><button class="bconf" data-o="1">Confirmed issue</button>${pin(5)}</div>`;
+ slide(drawer,true);drawer.querySelector('.dx').focus({preventScroll:true});};
+const toast=msg=>{const t=document.createElement('div');t.className='toast';t.textContent=msg;frame.appendChild(t);if(G)gsap.fromTo(t,{y:20,opacity:0},{y:0,opacity:1,duration:.35,onComplete:()=>gsap.to(t,{opacity:0,delay:1.6,duration:.4,onComplete:()=>t.remove()})});else setTimeout(()=>t.remove(),2000)};
+const mark=o=>{const id=curId;slide(drawer,false);curId=null;const el=aList.querySelector(`[data-id="${id}"]`);
+ const done=()=>{openIds.delete(id);nRev++;if(o)nConf++;renderQ();toast(o?'Marked as confirmed issue':'Marked as no issue')};
+ if(G&&el)gsap.to(el,{opacity:0,x:40,height:0,marginTop:0,marginBottom:0,paddingTop:0,paddingBottom:0,duration:.45,ease:'power2.in',onComplete:done});else done();};
+aList.addEventListener('click',e=>{if(e.target.closest('.pin'))return;const r=e.target.closest('.arow');if(r)openDrawer(r.dataset.id)});
+drawer.addEventListener('click',e=>{if(e.target.closest('.pin'))return;if(e.target.closest('.dx'))slide(drawer,false);const b=e.target.closest('[data-o]');if(b)mark(b.dataset.o==='1')});
+/* risk-first switch: one state per store; S057 drives the queue */
+const setStore=(s,on,quiet)=>{on?ON.add(s):ON.delete(s);if(s==='S057'){slide(drawer,false);renderQ();if(G&&!quiet)gsap.from('#aList .arow',{opacity:0,y:14,stagger:.03,duration:.35});}renderCov();if(!quiet)toast(`Risk-first switched ${on?'on':'off'} for ${s}`);};
+$$('[data-view]').forEach(b=>b.addEventListener('click',()=>{const want=b.dataset.view==='risk';if(want!==riskOn())setStore('S057',want,true);if(G)gsap.from('#aList .arow',{opacity:0,y:14,stagger:.03,duration:.35});}));
+/* coverage view (LP director) */
+const p1=(a,b)=>b?Math.round(a/b*1000)/10:0;
+const covRow=c=>{const j=c.on+c.late+c.nr,rv=c.on+c.late,on=ON.has(c.s);
+ const sw=`<button class="rsw" role="switch" aria-checked="${on}" data-s="${c.s}" aria-label="Risk-first for ${c.s}"><i></i><span>${on?'On':'Off'}</span></button>`;
+ const st=`<span><b>${c.s}</b> · ${c.d}</span>`;
+ if(!c.n)return `<div class="crow">${st}<span class="cmsg">No high-risk alerts</span><span class="o">${c.rr.toFixed(1)}%</span>${sw}</div>`;
+ if(!j)return `<div class="crow">${st}<span class="cmsg">No result yet · ${c.pend} pending</span><span class="o">${c.rr.toFixed(1)}%</span>${sw}</div>`;
+ const R=p1(rv,j),T=p1(c.on,j);
+ return `<div class="crow">${st}<span class="cv"><span class="bar"><i class="rv" style="width:${R}%"></i><i class="ot${T<15?' low':''}" style="width:${T}%"></i></span><span class="nums"><b>${R}%</b> reviewed · <b>${T}%</b> on time</span><span class="sm">${c.late} late${c.lc?` (${c.lc} confirmed)`:''} · ${c.nr} not reviewed · ${c.pend} pending · ${c.fast} of ${rv} fast</span></span><span class="o">${c.rr.toFixed(1)}%</span>${sw}</div>`;};
+const renderCov=()=>{const xs=COV.filter(c=>covF==='all'||(covF==='on')===ON.has(c.s)).sort((a,b)=>{const ja=a.on+a.late+a.nr,jb=b.on+b.late+b.nr;return (ja?a.on/ja:2)-(jb?b.on/jb:2)});
+ $('#covList').innerHTML=`<div class="crow h"><span>Store</span><span>High-risk alerts · lowest on time first</span><span class="o">Old rate</span><span>Risk-first ${pin(7)}</span></div>`+xs.map(covRow).join('');};
+$('#covList').addEventListener('click',e=>{const b=e.target.closest('.rsw');if(!b||role!=='lp')return;setStore(b.dataset.s,b.getAttribute('aria-checked')!=='true');});
+$$('.covF button').forEach(b=>b.addEventListener('click',()=>{covF=b.dataset.f;$$('.covF button').forEach(x=>x.setAttribute('aria-pressed',x===b));renderCov()}));
+/* roles */
+const ROLES={sm:{name:'Store manager',store:['Store','S057 · District 4'],panes:['queue']},dm:{name:'District manager',store:['District','District 4 · viewing S057'],panes:['queue']},lp:{name:'Loss-prevention director',store:['Scope','All 120 stores'],panes:['cov']}};
+const showPane=p=>{pane=p;$$('.anav button').forEach(x=>x.classList.toggle('on',x.dataset.pane===p));$('#paneQueue').hidden=p!=='queue';$('#paneCov').hidden=p!=='cov';slide(drawer,false);pop.hidden=true;if(p==='cov'&&G)gsap.from('#covList .crow:not(.h) .bar i',{width:0,duration:.8,stagger:{amount:.6},ease:'power2.out'})};
+const setRole=r=>{role=r;const R=ROLES[r];$$('.anav button').forEach(x=>x.hidden=!R.panes.includes(x.dataset.pane));$('#aStoreK').textContent=R.store[0];$('#aStoreV').textContent=R.store[1];$$('#roleSeg button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.role===r));if(!R.panes.includes(pane))showPane(R.panes[0]);};
+$$('.anav button').forEach(b=>b.addEventListener('click',e=>{if(e.target.closest('.pin'))return;if(ROLES[role].panes.includes(b.dataset.pane))showPane(b.dataset.pane)}));
+$$('#roleSeg button').forEach(b=>b.addEventListener('click',()=>setRole(b.dataset.role)));
+/* design-note pins */
+const showPop=p=>{const n=p.dataset.n,[h,t,s]=NOTES[n];pop.innerHTML=`<b>${n} · ${esc(h)}</b>${esc(t)}<small>${esc(s)}</small>`;pop.hidden=false;const fr=frame.getBoundingClientRect(),r=p.getBoundingClientRect();let x=r.left-fr.left-130,y=r.bottom-fr.top+10;x=Math.max(10,Math.min(x,fr.width-290));if(y+150>fr.height)y=r.top-fr.top-160;pop.style.left=x+'px';pop.style.top=y+'px';if(G)gsap.fromTo(pop,{opacity:0,y:6},{opacity:1,y:0,duration:.2})};
+frame.addEventListener('click',e=>{const p=e.target.closest('.pin');if(p){e.stopPropagation();e.preventDefault();showPop(p);return;}if(!e.target.closest('#pop'))pop.hidden=true});
+frame.addEventListener('keydown',e=>{const p=e.target.closest('.pin');if(p&&(e.key==='Enter'||e.key===' ')){e.preventDefault();showPop(p)}if(e.key==='Escape'){pop.hidden=true;slide(drawer,false)}});
+$('#notesT').addEventListener('change',e=>{document.body.classList.toggle('notes-on',e.target.checked);pop.hidden=true;if(e.target.checked&&G)gsap.from('.pin',{scale:0,duration:.4,stagger:.05,ease:'back.out(3)'})});
+$('#pNotes').innerHTML=Object.entries(NOTES).map(([n,[h,t,s]])=>`<div class="card pNote"><span class="nn">${n}</span><h3>${esc(h)}</h3><p>${esc(t)}</p><span class="st">${esc(s)}</span></div>`).join('');
+
+renderQ();renderCov();setRole('sm');
+/* reorder stack */
+const RQ=[['Price override','$18','Mon 9:02am','L'],['Post-void','$64','Mon 11:40am','M'],['Price override','$31','Mon 2:15pm','L'],['Manual card entry','$240','Mon 4:51pm','H'],['Employee discount','$47','Tue 8:30am','M'],['No-receipt refund','$129','Tue 10:05am','H']];
+const CH=62,GP=10,LH=32,listY=RQ.map((_,i)=>i*(CH+GP)),tierY=[],labY={};
+{let y=0;['H','M','L'].forEach(t=>{labY[t]=y+6;y+=LH;RQ.forEach((r,i)=>{if(r[3]===t){tierY[i]=y;y+=CH+GP}})})}
+$('#rStack').innerHTML=`<div class="rBand" id="rBand" style="height:${3*CH+2*GP+20}px"><span>Three reviews</span></div>`+['H','M','L'].map(t=>`<div class="rLab" style="top:${labY[t]}px">${TN[t]}</div>`).join('')+RQ.map(r=>`<div class="rCard"><div><b>${r[0]} · ${r[1]}</b><small>${r[2]}</small></div><span class="tchip ${r[3]}">${TN[r[3]]}</span></div>`).join('');
+const rCards=$$('#rStack .rCard');rCards.forEach((c,i)=>c.style.transform=`translateY(${listY[i]}px)`);
+const setStep=p=>{const i=p<.3?0:p<.62?1:2;$$('.rStep').forEach(s=>s.classList.toggle('on',+s.dataset.i===i))};
+/* motion, built only while the prototype view is shown */
+let pctx=null,pmm=null,vanta=null;
+const vantaOn=()=>{if(vanta||reduce||typeof VANTA==='undefined'||$('#prototype').hidden)return;try{vanta=VANTA.NET({el:'#vanta',mouseControls:true,touchControls:true,gyroControls:false,minHeight:200,minWidth:200,scale:1,scaleMobile:1,color:0x1a73e8,backgroundColor:0xffffff,points:9,maxDistance:21,spacing:17,showDots:true})}catch(err){console.warn(err)}};
+const vantaOff=()=>{if(vanta){try{vanta.destroy()}catch(e){}vanta=null}};
+const heroIO=new IntersectionObserver(es=>es.forEach(e=>{e.isIntersecting?vantaOn():vantaOff()}),{threshold:0.02});heroIO.observe($('#pHero'));
+const countUp=()=>$$('.pStats b').forEach(el=>{const to=+el.dataset.to,d=+(el.dataset.dec||0),f=v=>(el.dataset.pre||'')+(d?v.toFixed(d):Math.round(v))+(el.dataset.suf||'');if(!G||reduce){el.textContent=f(to);return}const o={v:0};gsap.to(o,{v:to,duration:1.6,ease:'power2.out',onUpdate:()=>el.textContent=f(o.v)})});
+function buildProto(){
+ if(!G||!ST){countUp();$('#rCount').textContent='1.00';rCards.forEach((c,i)=>c.style.transform=`translateY(${tierY[i]}px)`);$$('.rLab,.rCard .tchip').forEach(x=>x.style.opacity=1);$('#rBand').style.height=(tierY[1]+CH+20)+'px';setStep(1);return;}
+ pctx=gsap.context(()=>{
+  if(!reduce){
+   if(SPLIT){const sp=SplitText.create('#pTitle',{type:'lines,words,chars',mask:'lines'});gsap.from(sp.chars,{yPercent:115,duration:1.15,ease:'power4.out',stagger:.022,delay:.1});}
+   gsap.from(['#pKick','#pSub','#pCta'],{y:26,opacity:0,duration:.9,ease:'power3.out',stagger:.12,delay:.35});
+   gsap.to('.pHeroIn',{yPercent:-22,opacity:0,ease:'none',scrollTrigger:{trigger:'#pHero',start:'top top',end:'bottom top',scrub:true}});
+   gsap.fromTo('#appFrame',{rotateX:14,scale:.93,y:70,opacity:.4},{rotateX:0,scale:1,y:0,opacity:1,ease:'none',scrollTrigger:{trigger:'.appStage',start:'top 95%',end:'top 30%',scrub:.6}});
+   gsap.set('#pNotes .card',{opacity:0,y:40});
+   ScrollTrigger.batch('#pNotes .card',{once:true,start:'top 88%',onEnter:b=>gsap.to(b,{opacity:1,y:0,stagger:.08,duration:.8,ease:'power3.out'})});
+  }
+  ScrollTrigger.create({trigger:'#p-stats',start:'top 85%',once:true,onEnter:countUp});
+  const prox={v:.34};
+  const tl=gsap.timeline({defaults:{ease:'power2.inOut'},paused:true})
+   .to({},{duration:.25})
+   .addLabel('mv')
+   .to(rCards,{y:i=>tierY[i],duration:1,stagger:.05},'mv')
+   .to('#rBand',{height:tierY[1]+CH+20,duration:1},'mv')
+   .to('.rLab',{opacity:1,duration:.4},'mv+=.45')
+   .to('#rStack .rCard .tchip',{opacity:1,duration:.4},'mv+=.6')
+   .to(prox,{v:1,duration:1,onUpdate:()=>$('#rCount').textContent=prox.v.toFixed(2)},'mv')
+   .to({},{duration:.35});
+  pmm=gsap.matchMedia();
+  pmm.add('(min-width: 901px) and (prefers-reduced-motion: no-preference)',()=>{ScrollTrigger.create({trigger:'#p-reorder',start:'top top',end:'+=1500',pin:true,scrub:.8,animation:tl,onUpdate:s=>setStep(s.progress)});});
+  pmm.add('(max-width: 900px), (prefers-reduced-motion: reduce)',()=>{if(reduce){tl.progress(1);setStep(.9);return}ScrollTrigger.create({trigger:'#rStack',start:'top 70%',once:true,onEnter:()=>{setStep(.5);tl.play().then(()=>setStep(.9))}});});
+ });
+}
+function protoEnter(){const go=()=>{if(!pctx)buildProto();if(ST)ScrollTrigger.refresh();vantaOn();};(document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(go);}
+function protoLeave(){if(pmm){pmm.revert();pmm=null}if(pctx){pctx.revert();pctx=null}vantaOff();pop.hidden=true;}
+$$('.pcta a').forEach(a=>a.addEventListener('click',e=>{const t=$(a.getAttribute('href'));if(t){e.preventDefault();lenis?lenis.scrollTo(t,{offset:-10,duration:1.4}):t.scrollIntoView({behavior:'smooth'})}}));
+/* boot */
+show(fromHash(location.hash.slice(1)),false);
+addEventListener('load',()=>{document.body.classList.add('ready');if(lenis)lenis.resize()});
+setTimeout(()=>document.body.classList.add('ready'),300);
+}
+</script>
+</body>
+</html>
